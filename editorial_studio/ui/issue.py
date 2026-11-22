@@ -67,31 +67,76 @@ def render_issues(store, project):
         result = next(r for r in results if r.id == key)
         st.write("**" + result.blueprint.title + "**")
         st.caption(result.blueprint.throughline + " · " + result.state.replace("_", " "))
-        st.image(
-            store.read_blob(project, result.contact_sheet_asset_id),
-            caption="Cover wrap, then facing pairs 2/3 through 10/11",
-            width="stretch",
+        view = st.radio(
+            "Magazine view",
+            ["Facing pages", "Single page", "Overview"],
+            horizontal=True,
+            key="issue-view-" + result.id,
         )
-        st.dataframe(
-            [
-                {
-                    "pages": f"{e.slot.left_page}/{e.slot.right_page}",
-                    "phase": e.slot.phase,
-                    "energy": e.slot.visual_energy,
-                    "photo frame coverage": round(e.image_area_fraction, 3),
-                    "display ink coverage": round(e.headline_ink_fraction, 3),
-                    "Bible version": e.bible_after.version,
-                    "source": e.source,
-                }
-                for e in result.spreads
-            ],
-            hide_index=True,
-            width="stretch",
-        )
-        st.write("Issue coherence · " + result.coherence.verdict.value)
-        st.caption(result.coherence.rationale)
-        for finding in result.coherence.findings:
-            st.write(finding.description + " " + finding.actionable_fix)
+        if view == "Overview":
+            st.image(
+                store.read_blob(project, result.contact_sheet_asset_id),
+                caption="Cover wrap, then facing pairs 2/3 through 10/11",
+                width="stretch",
+            )
+        elif view == "Single page":
+            from io import BytesIO
+
+            from PIL import Image
+
+            page_number = st.select_slider(
+                "Page", options=list(range(1, 13)), key="issue-page-" + result.id
+            )
+            entry = next(
+                e for e in result.spreads if page_number in (e.slot.left_page, e.slot.right_page)
+            )
+            image = Image.open(BytesIO(store.read_blob(project, entry.spread.png_asset_id)))
+            half = image.width // 2
+            bounds = (
+                (0, 0, half, image.height)
+                if page_number == entry.slot.left_page
+                else (half, 0, image.width, image.height)
+            )
+            st.image(image.crop(bounds), caption=f"Page {page_number}", width="stretch")
+        else:
+            selected = st.selectbox(
+                "View spread",
+                list(range(len(result.spreads))),
+                format_func=lambda i: (
+                    "Front and back cover"
+                    if i == 0
+                    else f"Pages {result.spreads[i].slot.left_page}–{result.spreads[i].slot.right_page} · {result.spreads[i].slot.phase}"
+                ),
+                key="issue-spread-" + result.id,
+            )
+            entry = result.spreads[selected]
+            st.image(
+                store.read_blob(project, entry.spread.png_asset_id),
+                caption=f"Pages {entry.slot.left_page} / {entry.slot.right_page}",
+                width="stretch",
+            )
+        with st.expander("Page plan and design history"):
+            st.dataframe(
+                [
+                    {
+                        "pages": f"{e.slot.left_page}/{e.slot.right_page}",
+                        "phase": e.slot.phase,
+                        "energy": e.slot.visual_energy,
+                        "photo frame coverage": round(e.image_area_fraction, 3),
+                        "display ink coverage": round(e.headline_ink_fraction, 3),
+                        "Bible version": e.bible_after.version,
+                        "source": e.source,
+                    }
+                    for e in result.spreads
+                ],
+                hide_index=True,
+                width="stretch",
+            )
+        with st.expander("Editorial review", expanded=bool(result.coherence.findings)):
+            st.write("Issue coherence · " + result.coherence.verdict.value)
+            st.caption(result.coherence.rationale)
+            for finding in result.coherence.findings:
+                st.write(finding.description + " " + finding.actionable_fix)
         with st.expander("Physical page and printer mapping"):
             st.json(result.page_map.model_dump(mode="json"))
             st.json([s.model_dump(mode="json") for s in result.printer_sheets])

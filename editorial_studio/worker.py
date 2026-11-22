@@ -31,7 +31,7 @@ from editorial_studio.core.jobs import (
 from editorial_studio.core.storage import Store
 from editorial_studio.llm.contracts import CallContext, ProviderFailure
 from editorial_studio.llm.gateway import Gateway, UnreconciledCall
-from editorial_studio.llm.provider import OpenAIProvider
+from editorial_studio.llm.provider import LocalOnlyProvider, OpenAIProvider
 from editorial_studio.settings import load_settings
 from editorial_studio.telemetry.pricing import PricingTable
 from editorial_studio.telemetry.redaction import Redactor
@@ -481,7 +481,9 @@ def main():
         )
         gateway = Gateway(
             store,
-            OpenAIProvider(settings),
+            OpenAIProvider(settings)
+            if settings.api_key.get_secret_value()
+            else LocalOnlyProvider(),
             PricingTable.load(settings.pricing_path),
             Redactor([settings.api_key.get_secret_value()]),
         )

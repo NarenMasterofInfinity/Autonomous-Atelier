@@ -126,6 +126,13 @@ class Store:
             ).fetchall()
         return [model.model_validate_json(row[0]) for row in rows]
 
+    def projects(self):
+        with self.connection() as db:
+            rows = db.execute(
+                "SELECT project_id FROM records UNION SELECT project_id FROM commands ORDER BY project_id"
+            ).fetchall()
+        return [row[0] for row in rows]
+
     def put_blob(self, project_id: str, data: bytes, media_type: str) -> AssetRef:
         if self.readonly:
             raise PermissionError("viewer cannot create assets")

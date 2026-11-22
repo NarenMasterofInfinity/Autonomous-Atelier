@@ -31,6 +31,20 @@ class Provider(Protocol):
     def retrieve(self, response_id: str) -> ProviderResult: ...
 
 
+class LocalOnlyProvider:
+    """Keep local jobs available when external-provider credentials are absent."""
+
+    namespace = "local-only"
+
+    def execute(self, request, progress):
+        raise ProviderFailure(
+            "Provider credentials are missing. Configure .env and restart the worker before requesting AI generation or review."
+        )
+
+    def retrieve(self, response_id):
+        raise ProviderFailure("Provider credentials are required to retrieve a model response.")
+
+
 def normalize_text_usage(raw: dict | None) -> UsageRecord | None:
     if raw is None:
         return None

@@ -21,6 +21,19 @@ def reference_composition_inputs(store, project):
         st.write(
             "Keep a reference's typography, image relationships and reading areas while fitting your story. Incompatible designs are rejected. Layout and rendering run locally; optional art-direction selection sends the proof images to the configured provider and incurs API charges."
         )
+        review_mode = st.radio(
+            "Selection and review",
+            ["Local fit only", "AI selection and review"],
+            index=1,
+            horizontal=True,
+            key="composition-mode:" + project,
+        )
+        art_director = review_mode == "AI selection and review"
+        st.caption(
+            "Fits and checks the design locally; no model calls."
+            if not art_director
+            else "Fits locally, then sends proof images for paid AI selection and review."
+        )
         with st.form("reference-program-composition"):
             story = st.selectbox(
                 "Story for reference composition",
@@ -46,7 +59,6 @@ def reference_composition_inputs(store, project):
                     r.design_id + " · " + r.title for r in examples if r.id == key
                 ),
             )
-            art_director = st.checkbox("Let the art director choose a preview", value=True)
             submit = st.form_submit_button("Queue reference composition", disabled=not selected)
         if submit:
             Queue(store).submit(
@@ -89,7 +101,14 @@ def render_reference_compositions(store, project):
                 "No reference fits this story under the readability and scale constraints. No winner was selected."
             )
         else:
-            st.image(store.read_blob(project, result.contact_sheet_asset_id), width="stretch")
+            display = st.radio(
+                "Composition view",
+                ["Selected spread", "Compare candidates"],
+                horizontal=True,
+                key="composition-view-" + result.id,
+            )
+            if display == "Compare candidates":
+                st.image(store.read_blob(project, result.contact_sheet_asset_id), width="stretch")
             labels = {c.program_id: c.family_id + " · " + c.reference_id for c in admitted}
             selected = st.selectbox(
                 "Composition to inspect",

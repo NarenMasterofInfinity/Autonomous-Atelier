@@ -108,11 +108,15 @@ Use the two-terminal commands in [Quick start](#quick-start-after-setup). A succ
 ## First use
 
 1. In the sidebar, choose a project identifier, such as `my-magazine`. Use that same project while adding its stories and identity.
-2. In **Inputs → Ingest a photo story**, enter the title, short introduction, body, author, photographs, source and credit. Click **Queue story ingestion** and let the worker process it.
-3. In **Inputs → Provisional identity**, choose a font pairing, palette and references, then click **Build provisional identity**. Inspect the result in **Spread Studio**.
-4. Use **Compose a creative spread** or **Explore new layout directions** to try generation. These workflows make provider calls. Inspect their jobs in **Logs & Telemetry** and their saved results in **Spread Studio**.
-5. For reference-based composition, first restore or author an editable reference library. **Compose from the editorial reference library** appears when stories, an identity and authored references are available. Turn off **Let the art director choose a preview** for local fitting without model selection/review calls.
-6. To build a complete issue, add six distinct stories and use **Build a twelve-page issue**. Inspect the result, then download it from **Export**. Production checking is a separate queued operation.
+2. In **Inputs → Add material → Add a story**, enter the title, short introduction, body, author, photographs, source and credit. Click **Save story and analyse images** and let the worker process it.
+3. In **Inputs → Design → Publication style**, choose a font pairing, palette and references, then click **Build provisional identity**. Inspect the result in **Spread Studio**.
+4. Under **Inputs → Design**, choose **Creative spread** or **Compare directions** to try generation. These workflows make provider calls. Inspect their jobs in **Logs & Telemetry** and their saved results in **Spread Studio**.
+5. For reference-based composition, first restore or author an editable reference library. **Compose from the editorial reference library** appears when stories, an identity and authored references are available. Choose **Local fit only** for local fitting without model selection/review calls. Choose **AI selection and review** when you want paid model feedback.
+6. To build a complete issue, add six distinct stories and choose **Inputs → Design → Magazine issue**. Inspect the result, then download it from **Export**. Production checking is a separate queued operation.
+
+You can paste the body or import UTF-8 `.txt`/`.md`, attach up to 20 images (25 MB each, 100 MB total), preview them and set individual credits. Drafts survive tab and project changes. **Use a sample story** loads local demonstration material without model calls when its pinned assets are installed. **Workspace activity** reports queued, running, completed and failed jobs; use **Refresh workspace** after completion to update the forms.
+
+In **Spread Studio**, choose one view at a time. Magazines support facing spreads, individual pages and a complete overview. Export offers a separate selector for reader PDFs, composition books, canvas files and production checks.
 
 A fresh clone has no saved authored atlas. The curated reference catalog alone does not create one. [build_m10a_references.py](scripts/build_m10a_references.py) reproduces an existing acceptance project and needs its earlier saved issue; it is not an empty-database bootstrap command. To reuse the existing studio library, restore a consistent copy of its project data and required local assets.
 
@@ -152,7 +156,7 @@ Working data is under `data/projects/` by default: the SQLite database and proje
 | Reference composition controls are absent | Add a story and identity, and restore or author a reference library. |
 | Missing checkpoint or tracing executable | Supply the workflow's configured local asset and verify its hash. |
 | Provider authentication or unavailable-model error | Check `.env`, endpoint and model names; restart the worker. |
-| `needs_reconciliation` | Use **Inputs → Recover a known response** when a response ID was saved; review the call record before retrying. |
+| `needs_reconciliation` | Use **Logs & Telemetry → Provider checks and response recovery** when a response ID was saved; review the call record before retrying. |
 | Port 8501 is occupied | Use the running studio, or start the UI with `--server.port 8502` and open that port. |
 
 For the concepts behind these steps, see the [domain architecture](architecture_domain.md) and [technical architecture](architecture_technical.md).

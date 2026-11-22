@@ -183,6 +183,15 @@ class Job(StrictModel):
     error: str | None = None
 
 
+class JobActivity(StrictModel):
+    id: str
+    kind: str
+    status: Literal["queued", "running", "completed", "failed", "needs_reconciliation"]
+    created_at: datetime
+    error: str | None = None
+    label: str | None = None
+
+
 class StepOutput(StrictModel):
     asset_ids: list[str] = Field(default_factory=list)
     call_id: str | None = None
@@ -215,6 +224,57 @@ class Queue:
                 ),
             )
         return command.id
+
+    def submit_once(self, command: Command):
+        """Use a caller-owned stable ID without duplicating an identical command."""
+        identifier(command.project_id)
+        with sqlite3.connect(self.store.db_path, timeout=5) as db:
+            db.execute("PRAGMA busy_timeout=5000")
+            db.execute("BEGIN IMMEDIATE")
+            previous = db.execute(
+                "SELECT payload FROM commands WHERE id=?", (command.id,)
+            ).fetchone()
+            if previous:
+                prior = Command.model_validate_json(previous[0])
+                if (prior.project_id, prior.payload) != (command.project_id, command.payload):
+                    raise ValueError("Submission ID is bound to different inputs")
+                return False
+            db.execute(
+                "INSERT INTO commands(id,project_id,payload,created_at) VALUES(?,?,?,?)",
+                (
+                    command.id,
+                    command.project_id,
+                    command.model_dump_json(),
+                    command.created_at.isoformat(),
+                ),
+            )
+        return True
+
+    def activity(self, project_id, *, limit=12):
+        """Read progress without loading uploaded image payloads into the viewer."""
+        with self.store.connection() as db:
+            rows = db.execute(
+                "SELECT id,json_extract(payload,'$.payload.kind') AS kind,status,created_at,error,coalesce(json_extract(payload,'$.payload.story.title'),json_extract(payload,'$.payload.story_id')) AS label FROM commands WHERE project_id=? ORDER BY created_at DESC,id DESC LIMIT ?",
+                (project_id, limit),
+            ).fetchall()
+        return [JobActivity.model_validate(dict(row)) for row in rows]
+
+    def retry_ingestion(self, job_id, project_id):
+        """Only explicitly retry failed local preparation; never replay model jobs."""
+        with sqlite3.connect(self.store.db_path, timeout=5) as db:
+            db.execute("BEGIN IMMEDIATE")
+            row = db.execute(
+                "SELECT payload,status,project_id FROM commands WHERE id=?", (job_id,)
+            ).fetchone()
+            if row is None or row[2] != project_id:
+                raise PermissionError("Job outside project")
+            command = Command.model_validate_json(row[0])
+            if row[1] != "failed" or not isinstance(command.payload, IngestStoryCommand):
+                raise ValueError("Only failed local story preparation can be retried here")
+            db.execute(
+                "UPDATE commands SET status='queued',worker_id=NULL,lease_until=NULL,error=NULL WHERE id=?",
+                (job_id,),
+            )
 
     def list(self, project_id: str | None = None) -> list[Job]:
         with self.store.connection() as db:

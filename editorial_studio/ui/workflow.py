@@ -1,59 +1,14 @@
 """Queued publication inputs and saved image-analysis/cutout evidence."""
 
-import base64
-from uuid import uuid4
-
 import streamlit as st
 
 from editorial_studio.content.ledger import ProvenanceLedger
 from editorial_studio.contracts.models import BoundsMM, NormalizedRegion
-from editorial_studio.core.jobs import Command, IngestStoryCommand, Queue, SegmentSubjectCommand
-from editorial_studio.photos.models import IngestedStory, PhotoAssessment, PhotoInput, StoryInput
+from editorial_studio.core.jobs import Command, Queue, SegmentSubjectCommand
+from editorial_studio.photos.models import IngestedStory, PhotoAssessment
 from editorial_studio.photos.pipeline import assess_placement
 from editorial_studio.segmentation.models import SegmentationResult, SegmentPrompt
-
-
-def workflow_inputs(store, project_id):
-    with st.expander("Ingest a photo story"):
-        with st.form("ingest-story"):
-            story_id = st.text_input("Story identifier", value="story-" + uuid4().hex[:8])
-            title = st.text_input("Story title")
-            deck = st.text_area("Story deck")
-            body = st.text_area("Story body")
-            author = st.text_input("Story author")
-            photos = st.file_uploader(
-                "Story photographs", type=["png", "jpg", "jpeg", "webp"], accept_multiple_files=True
-            )
-            source = st.text_input("Photo source", value="User upload")
-            credit = st.text_input("Photo credit")
-            submit = st.form_submit_button("Queue story ingestion")
-        if submit:
-            if (
-                not all(x.strip() for x in (story_id, title, deck, body, author, source, credit))
-                or not photos
-            ):
-                st.error("Provide the story, photographs, source, and credit.")
-            else:
-                value = StoryInput(
-                    id=story_id,
-                    title=title,
-                    deck=deck,
-                    body=body,
-                    author=author,
-                    photos=[
-                        PhotoInput(
-                            filename=p.name,
-                            data_base64=base64.b64encode(p.getvalue()).decode(),
-                            source_uri=source,
-                            credit=credit,
-                        )
-                        for p in photos
-                    ],
-                )
-                Queue(store).submit(
-                    Command(project_id=project_id, payload=IngestStoryCommand(story=value))
-                )
-                st.success("Story queued for source-preserving ingestion and photo analysis.")
+from editorial_studio.ui.story_editor import workflow_inputs as workflow_inputs
 
 
 def render_workflow(store, project_id):

@@ -33,7 +33,10 @@ def test_all_telemetry_views_render_without_issuing_calls(
         "Logs & Telemetry",
         "Export",
     ]
+    app.session_state["workspace_tab"] = "Logs & Telemetry"
+    app.run()
     for view in [
+        "Jobs and steps",
         "Live run",
         "Model calls",
         "Usage and pricing",
@@ -42,6 +45,7 @@ def test_all_telemetry_views_render_without_issuing_calls(
         "Decision journal",
         "Error and recovery",
     ]:
+        app.session_state["next_workspace_tab"] = "Logs & Telemetry"
         next(s for s in app.selectbox if s.label == "View").set_value(view).run()
         assert not app.exception, view
     assert provider.calls == 1 and Queue(store).list() == []
@@ -49,6 +53,9 @@ def test_all_telemetry_views_render_without_issuing_calls(
 
 def test_ui_submit_queues_one_command_without_executing_it(store):
     app = AppTest.from_string(app_source(store.root), default_timeout=10).run()
+    app.session_state["workspace_tab"] = "Logs & Telemetry"
+    app.run()
+    app.session_state["next_workspace_tab"] = "Logs & Telemetry"
     next(b for b in app.button if b.label == "Queue check").click().run()
     jobs = Queue(store).list()
     assert len(jobs) == 1 and jobs[0].status == "queued"
@@ -76,8 +83,11 @@ def test_canvas_view_queues_edits_and_downloads_existing_outputs(store, pricing,
     )
     app = AppTest.from_string(app_source(store.root), default_timeout=10).run()
     app.sidebar.text_input[0].set_value("m1-proof").run()
+    app.session_state["workspace_tab"] = "Spread Studio"
+    app.run()
     assert not app.exception
     next(slider for slider in app.slider if slider.label == "Opacity").set_value(0.5)
+    app.session_state["next_workspace_tab"] = "Spread Studio"
     next(button for button in app.button if button.label == "Queue layer edit").click().run()
     assert not app.exception
     jobs = Queue(store).list("m1-proof")
@@ -88,6 +98,7 @@ def test_identity_form_queues_tokens_without_rendering_or_model_calls(store):
     from editorial_studio.core.jobs import BuildIdentityCommand
 
     app = AppTest.from_string(app_source(store.root), default_timeout=10).run()
+    next(r for r in app.radio if r.label == "Workspace step").set_value("Design").run()
     next(
         button for button in app.button if button.label == "Build provisional identity"
     ).click().run()
@@ -110,10 +121,13 @@ def test_identity_review_ui_is_explicit_and_binds_current_revision(store):
     identity = build_identity(store, context, dpi=72)
     app = AppTest.from_string(app_source(store.root), default_timeout=15).run()
     app.sidebar.text_input[0].set_value("m2-proof").run()
+    app.session_state["workspace_tab"] = "Spread Studio"
+    app.run()
     assert not app.exception
     next(field for field in app.text_input if field.label == "Reviewer name").set_value(
         "UI test reviewer"
     )
+    app.session_state["next_workspace_tab"] = "Spread Studio"
     next(
         button for button in app.button if button.label == "Record provisional review"
     ).click().run()

@@ -358,7 +358,8 @@ def test_multiple_letter_windows_share_the_same_native_photo_plane(store, contex
     assert fields[0].source_asset_id == fields[1].source_asset_id
 
 
-def test_reference_composition_form_queues_without_provider_calls(store, authored):
+@pytest.mark.parametrize("art_director", [True, False])
+def test_reference_composition_form_queues_without_provider_calls(store, authored, art_director):
     from streamlit.testing.v1 import AppTest
 
     from editorial_studio.core.jobs import BuildReferenceCompositionCommand, Queue
@@ -372,11 +373,15 @@ import editorial_studio.app as app
 import editorial_studio.ui.reference_composition as reference_ui
 from editorial_studio.settings import Settings
 app.load_settings=lambda:Settings(data_root=Path({str(store.root)!r}))
-with patch.object(reference_ui,"references",lambda store:[SimpleNamespace(id="reference-1",design_id="01",title="Reference",status="authored_for_review")]):
+library=lambda store:[SimpleNamespace(id="reference-1",design_id="01",title="Reference",status="authored_for_review")]
+with patch.object(reference_ui,"references",library), patch.object(app,"references",library):
     app.main()
 """
     app = AppTest.from_string(source, default_timeout=20).run()
     app.sidebar.text_input[0].set_value(story.project_id).run()
+    next(r for r in app.radio if r.label == "Selection and review").set_value(
+        "AI selection and review" if art_director else "Local fit only"
+    ).run()
     next(b for b in app.button if b.label == "Queue reference composition").click().run()
     assert not app.exception
     jobs = Queue(store).list(story.project_id)
@@ -384,7 +389,7 @@ with patch.object(reference_ui,"references",lambda store:[SimpleNamespace(id="re
     command = jobs[0].command.payload
     assert isinstance(command, BuildReferenceCompositionCommand)
     assert command.story_id == story.id and command.identity_id == identity.id
-    assert command.reference_ids == ["reference-1"] and command.art_director
+    assert command.reference_ids == ["reference-1"] and command.art_director == art_director
     app.run()
     assert len(Queue(store).list(story.project_id)) == 1
 

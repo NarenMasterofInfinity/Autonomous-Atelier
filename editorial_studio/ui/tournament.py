@@ -91,7 +91,12 @@ def render_tournaments(store, project):
 
 
 def tournament_exports(store, project):
-    for result in store.list("tournament", TournamentResult, project):
+    results = store.list("tournament", TournamentResult, project)
+    if not results:
+        st.info("Candidate books appear here after a comparison run finishes.")
+        return
+    selected = st.selectbox("Candidate run to download", [r.id for r in reversed(results)])
+    for result in [r for r in results if r.id == selected]:
         with st.expander("Candidate proofs · " + result.id):
             st.download_button(
                 "Download six-candidate PDF",

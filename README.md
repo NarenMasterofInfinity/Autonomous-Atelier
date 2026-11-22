@@ -33,9 +33,9 @@ The reference workflow fits exact story text into measured designs, then checks 
 
 The application has four work areas:
 
-- **Inputs:** add material, choose a design direction and queue composition work.
-- **Spread Studio:** inspect references, candidates, complete issues and editable scenes.
-- **Logs & Telemetry:** follow jobs, model requests, usage, estimated costs and recoveries.
+- **Inputs:** paste or import article text, preview supporting images and credits, then choose a design workflow. Live activity shows preparation and generation progress.
+- **Spread Studio:** choose a focused view for references, candidates, magazine pages, images or the canvas editor.
+- **Logs & Telemetry:** inspect detailed jobs, model requests, usage, estimated costs and recoveries.
 - **Export:** download proofs and scenes, or request a production check.
 
 ## Run locally

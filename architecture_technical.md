@@ -21,7 +21,9 @@ flowchart TD
     Store -->|Read saved results| UI
 ```
 
-The interface lives in [app.py](app.py), [editorial_studio/app.py](editorial_studio/app.py) and [ui/](editorial_studio/ui/). It opens the store for reading and submits typed commands through `Queue.submit`. That queue method has its own database write connection. Domain work runs in [worker.py](editorial_studio/worker.py), outside Streamlit reruns.
+The interface lives in [app.py](app.py), [editorial_studio/app.py](editorial_studio/app.py) and [ui/](editorial_studio/ui/). After explicit first-use workspace initialisation, it opens the store for reading and submits typed commands through the queue. Story intake uses a stable submission ID to prevent duplicate preparation jobs. That queue method has its own database write connection. Tabs load only their active view, so hidden exports and proofs are not built on every rerun. Draft text and validated uploads persist across tab/project changes. A compact activity view reads job metadata and stored execution steps; detailed telemetry stays in its own tab.
+
+Domain work runs in [worker.py](editorial_studio/worker.py), outside Streamlit reruns.
 
 The worker holds a process lock and claims one queued job at a time. A **lease** is a temporary reservation: the job belongs to that worker until a deadline. Heartbeats renew the deadline while work continues. A saved step lets a restarted job reuse committed output. Recovery of an uncertain external call has an additional boundary, described below.
 

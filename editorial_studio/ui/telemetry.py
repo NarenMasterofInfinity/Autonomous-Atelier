@@ -10,6 +10,7 @@ from editorial_studio.contracts.models import (
     ToolExecutionRecord,
     WorkflowEvent,
 )
+from editorial_studio.core.jobs import Queue
 from editorial_studio.core.storage import Store
 from editorial_studio.llm.contracts import ProvisionalText
 
@@ -47,6 +48,7 @@ def render_logs(store: Store, project_id: str):
     view = st.selectbox(
         "View",
         [
+            "Jobs and steps",
             "Live run",
             "Model calls",
             "Usage and pricing",
@@ -56,7 +58,51 @@ def render_logs(store: Store, project_id: str):
             "Error and recovery",
         ],
     )
-    if view == "Live run":
+    if view == "Jobs and steps":
+        jobs = Queue(store).activity(project_id, limit=200)
+        if not jobs:
+            st.info("No jobs have been submitted in this project yet.")
+            return
+        st.dataframe([j.model_dump(mode="json") for j in jobs], width="stretch")
+        selected = st.selectbox(
+            "Inspect job",
+            [j.id for j in jobs],
+            format_func=lambda key: next(
+                j.kind.replace("_", " ") + " · " + j.status.replace("_", " ") + " · " + key[:8]
+                for j in jobs
+                if j.id == key
+            ),
+        )
+
+        def matches(run_id):
+            return run_id == selected or run_id.startswith(selected + "-")
+
+        tools = [
+            t for t in store.list("tool", ToolExecutionRecord, project_id) if matches(t.run_id)
+        ]
+        st.subheader("Local processing steps")
+        if tools:
+            st.dataframe([t.model_dump(mode="json") for t in tools], width="stretch")
+        else:
+            st.caption("No local processing step has been recorded for this job yet.")
+        model_steps = [c for c in calls if matches(c.run_id)]
+        st.subheader("Model steps")
+        if model_steps:
+            st.dataframe(
+                [
+                    {
+                        "agent": c.agent_name,
+                        "status": c.status,
+                        "model": c.model_requested,
+                        "call": c.call_id,
+                    }
+                    for c in model_steps
+                ],
+                width="stretch",
+            )
+        else:
+            st.caption("No model calls have been recorded for this job.")
+    elif view == "Live run":
         events = store.list("event", WorkflowEvent, project_id)
         st.dataframe(
             [
