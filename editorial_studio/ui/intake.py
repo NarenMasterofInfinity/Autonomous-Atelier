@@ -72,7 +72,12 @@ def import_body(raw):
     return text
 
 
-def story_from_draft(draft, images, credits):
+def story_from_draft(draft, images, credits=None):
+    credits = credits or {}
+    metadata = {
+        image.digest: credits.get(image.digest, (draft.get("source", "User upload"), ""))
+        for image in images
+    }
     missing = [
         label
         for key, label in (
@@ -86,9 +91,9 @@ def story_from_draft(draft, images, credits):
     if not images:
         missing.append("at least one supporting image")
     for image in images:
-        source, credit = credits[image.digest]
-        if not source.strip() or not credit.strip():
-            missing.append(f"a source and credit for {image.name}")
+        source, _ = metadata[image.digest]
+        if not source.strip():
+            missing.append(f"a source for {image.name}")
     if missing:
         raise ValueError("Please add " + ", ".join(missing) + ".")
     return StoryInput(
@@ -101,8 +106,8 @@ def story_from_draft(draft, images, credits):
             PhotoInput(
                 filename=image.name,
                 data_base64=base64.b64encode(image.raw).decode(),
-                source_uri=credits[image.digest][0],
-                credit=credits[image.digest][1],
+                source_uri=metadata[image.digest][0],
+                credit=metadata[image.digest][1],
             )
             for image in images
         ],

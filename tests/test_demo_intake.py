@@ -72,8 +72,8 @@ def test_missing_input_is_blocked_before_enqueue():
     with pytest.raises(ValueError, match="a title"):
         story_from_draft(draft, images, credits)
     draft["title"] = "Title"
-    credits[images[0].digest] = ("source", " ")
-    with pytest.raises(ValueError, match="source and credit"):
+    credits[images[0].digest] = ("", "")
+    with pytest.raises(ValueError, match="a source"):
         story_from_draft(draft, images, credits)
 
 
@@ -123,11 +123,14 @@ def test_demo_form_saves_once_and_preserves_draft_across_tabs(store):
     app.session_state[base + "images"] = images
     for key in ("title", "deck", "body", "author"):
         app.session_state[base + key] = draft[key]
-    app.session_state[base + "credit"] = "Shared credit"
     app.run()
     next(b for b in app.button if b.label == "Save story and analyse images").click().run()
     assert not app.exception
     assert len(Queue(store).list(project)) == 1
+    assert all(
+        photo.credit == "" for photo in Queue(store).list(project)[0].command.payload.story.photos
+    )
+    assert not any("credit" in field.label.lower() for field in app.text_input)
     next(b for b in app.button if b.label == "Save story and analyse images").click().run()
     assert len(Queue(store).list(project)) == 1
     app.session_state["next_workspace_tab"] = "Logs & Telemetry"
@@ -185,3 +188,18 @@ def test_worker_prepares_local_material_without_provider_credentials(store, pric
     assert process_one(queue, gateway, "offline-worker", Settings(data_root=store.root))
     job = queue.activity("offline-demo")[0]
     assert job.status == "failed" and "credentials are missing" in job.error
+
+
+def test_credit_is_optional_and_blank_metadata_survives_ingestion(store, context):
+    from editorial_studio.photos.models import PhotoAssessment, PhotoInput
+
+    draft, images, _ = prepared()
+    story = story_from_draft(draft, images)
+    assert all(photo.credit == "" for photo in story.photos)
+    payload = story.photos[0].model_dump()
+    payload.pop("credit")
+    assert PhotoInput.model_validate(payload).credit == ""
+    result = ingest_story(store, context, story)
+    assert all(
+        store.get("photo", key, PhotoAssessment).credit == "" for key in result.photo_assessment_ids
+    )

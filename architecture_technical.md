@@ -75,7 +75,7 @@ flowchart TD
 
 The [provenance ledger](editorial_studio/content/ledger.py) stores original text revisions and explicit derivations. The [compiler](editorial_studio/creative/compiler.py) reconciles each text layer against a source range. A story can spread its title or body across several frames while accounting for every source character exactly once. Visual readability is checked separately from this accounting.
 
-Photo assets retain source and credit information. A matching cutout must belong to the selected photograph. Project checks reject bindings to other projects' assets or story records. The reference workflow explicitly imports permitted reference evidence into the target project's asset store.
+Photo assets retain source information and any existing credits. Credits are optional and are not requested by the upload UI. A matching cutout must belong to the selected photograph. Project checks reject bindings to other projects' assets or story records. The reference workflow explicitly imports permitted reference evidence into the target project's asset store.
 
 ### Adapt a captured design
 

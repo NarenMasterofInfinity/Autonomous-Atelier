@@ -8,7 +8,7 @@ The studio is built around the relationship between photography and typography: 
 
 | Capability | What it provides |
 | --- | --- |
-| Story and photo preparation | Import titles, introductions, body copy and credited photographs; inspect image quality, faces, important subjects and useful space. |
+| Story and photo preparation | Import titles, introductions, body copy and photographs; inspect image quality, faces, important subjects and useful space. |
 | Editorial identity | Define fonts, colours, spacing, reading sizes and visual direction for a consistent publication. |
 | Reference-based composition | Adapt captured designs to new stories while retaining their typography, layering, image relationships and reading areas. |
 | Creative exploration | Generate and compare alternative concepts and layouts, with bounded repair attempts and recorded model feedback. |
@@ -33,7 +33,7 @@ The reference workflow fits exact story text into measured designs, then checks 
 
 The application has four work areas:
 
-- **Inputs:** paste or import article text, preview supporting images and credits, then choose a design workflow. Live activity shows preparation and generation progress.
+- **Inputs:** paste or import article text, preview supporting images, then choose a design workflow. Live activity shows preparation and generation progress.
 - **Spread Studio:** choose a focused view for references, candidates, magazine pages, images or the canvas editor.
 - **Logs & Telemetry:** inspect detailed jobs, model requests, usage, estimated costs and recoveries.
 - **Export:** download proofs and scenes, or request a production check.

@@ -58,7 +58,6 @@ def load_sample(project):
         st.session_state[base + key] = cfg["story"][key]
     st.session_state[base + "body"] = "\n\n".join(cfg["story"]["paragraphs"])
     st.session_state[base + "source"] = source["url"]
-    st.session_state[base + "credit"] = source["credit"]
     images, errors = inspect_uploads([(source["filename"], path.read_bytes())])
     st.session_state[base + "images"] = images
     st.session_state[base + "image_errors"] = errors
@@ -74,7 +73,6 @@ def workflow_inputs(store, project):
         "body": "",
         "author": "",
         "source": "User upload",
-        "credit": "",
         "images": [],
         "image_errors": [],
         "generation": 0,
@@ -83,7 +81,7 @@ def workflow_inputs(store, project):
         st.session_state.setdefault(base + key, value)
     with st.expander("Add a story", expanded=True):
         st.caption(
-            "Paste one article and add its supporting images. For a magazine, add six articles separately so each keeps its own pictures and credits."
+            "Paste one article and add its supporting images. For a magazine, add six articles separately so each keeps its own pictures."
         )
         buttons = st.columns([1, 1, 3])
         buttons[0].button("Use a sample story", on_click=load_sample, args=(project,))
@@ -140,18 +138,11 @@ def workflow_inputs(store, project):
         images = st.session_state[base + "images"]
         for error in st.session_state[base + "image_errors"]:
             st.error(error)
-        columns = st.columns(2)
-        columns[0].text_input(
+        st.text_input(
             "Photo source",
             key=base + "source",
-            help="The source used for all images, unless overridden below.",
+            help="Where the supporting images came from. This defaults to User upload.",
         )
-        columns[1].text_input(
-            "Photo credit",
-            key=base + "credit",
-            help="Photographer or image credit. Each image can have a different credit below.",
-        )
-        credits = {}
         if images:
             st.caption(
                 f"{len(images)} supporting image(s) · {len(st.session_state[base + 'body'].split())} body words · exact text and image order are kept"
@@ -161,28 +152,6 @@ def workflow_inputs(store, project):
                 with gallery[index % 3]:
                     st.image(image.thumbnail, width="stretch")
                     st.caption(f"{index + 1}. {image.name} · {image.width:,} × {image.height:,} px")
-                    with st.expander(f"Credits for image {index + 1}"):
-                        custom = st.checkbox(
-                            "Use separate image credits", key=base + image.digest + ":custom"
-                        )
-                        if custom:
-                            source = st.text_input(
-                                "Image source",
-                                value=st.session_state[base + "source"],
-                                key=base + image.digest + ":source",
-                            )
-                            credit = st.text_input(
-                                "Image credit",
-                                value=st.session_state[base + "credit"],
-                                key=base + image.digest + ":credit",
-                            )
-                        else:
-                            source, credit = (
-                                st.session_state[base + "source"],
-                                st.session_state[base + "credit"],
-                            )
-                            st.caption(source + " · " + (credit or "Add a photo credit above"))
-                    credits[image.digest] = (source, credit)
         if st.button("Save story and analyse images", type="primary"):
             try:
                 if st.session_state[base + "image_errors"] or st.session_state.get(
@@ -192,10 +161,9 @@ def workflow_inputs(store, project):
                 story = story_from_draft(
                     {
                         key: st.session_state[base + key]
-                        for key in ("id", "title", "deck", "body", "author")
+                        for key in ("id", "title", "deck", "body", "author", "source")
                     },
                     images,
-                    credits,
                 )
                 key = (
                     "intake-"

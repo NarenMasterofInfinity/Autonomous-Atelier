@@ -11,7 +11,7 @@ class PhotoInput(StrictModel):
     filename: str = Field(min_length=1)
     data_base64: str = Field(min_length=1, max_length=50000000)
     source_uri: str = Field(min_length=1)
-    credit: str = Field(min_length=1)
+    credit: str = ""
 
 
 class StoryInput(StrictModel):

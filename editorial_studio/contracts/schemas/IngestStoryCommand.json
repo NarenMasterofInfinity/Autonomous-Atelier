@@ -4,7 +4,7 @@
       "additionalProperties": false,
       "properties": {
         "credit": {
-          "minLength": 1,
+          "default": "",
           "title": "Credit",
           "type": "string"
         },
@@ -28,8 +28,7 @@
       "required": [
         "filename",
         "data_base64",
-        "source_uri",
-        "credit"
+        "source_uri"
       ],
       "title": "PhotoInput",
       "type": "object"

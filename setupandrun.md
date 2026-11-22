@@ -108,13 +108,13 @@ Use the two-terminal commands in [Quick start](#quick-start-after-setup). A succ
 ## First use
 
 1. In the sidebar, choose a project identifier, such as `my-magazine`. Use that same project while adding its stories and identity.
-2. In **Inputs → Add material → Add a story**, enter the title, short introduction, body, author, photographs, source and credit. Click **Save story and analyse images** and let the worker process it.
+2. In **Inputs → Add material → Add a story**, enter the title, short introduction, body, author, photographs and source. Click **Save story and analyse images** and let the worker process it.
 3. In **Inputs → Design → Publication style**, choose a font pairing, palette and references, then click **Build provisional identity**. Inspect the result in **Spread Studio**.
 4. Under **Inputs → Design**, choose **Creative spread** or **Compare directions** to try generation. These workflows make provider calls. Inspect their jobs in **Logs & Telemetry** and their saved results in **Spread Studio**.
 5. For reference-based composition, first restore or author an editable reference library. **Compose from the editorial reference library** appears when stories, an identity and authored references are available. Choose **Local fit only** for local fitting without model selection/review calls. Choose **AI selection and review** when you want paid model feedback.
 6. To build a complete issue, add six distinct stories and choose **Inputs → Design → Magazine issue**. Inspect the result, then download it from **Export**. Production checking is a separate queued operation.
 
-You can paste the body or import UTF-8 `.txt`/`.md`, attach up to 20 images (25 MB each, 100 MB total), preview them and set individual credits. Drafts survive tab and project changes. **Use a sample story** loads local demonstration material without model calls when its pinned assets are installed. **Workspace activity** reports queued, running, completed and failed jobs; use **Refresh workspace** after completion to update the forms.
+You can paste the body or import UTF-8 `.txt`/`.md`, attach up to 20 images (25 MB each, 100 MB total), preview them. Drafts survive tab and project changes. **Use a sample story** loads local demonstration material without model calls when its pinned assets are installed. **Workspace activity** reports queued, running, completed and failed jobs; use **Refresh workspace** after completion to update the forms.
 
 In **Spread Studio**, choose one view at a time. Magazines support facing spreads, individual pages and a complete overview. Export offers a separate selector for reader PDFs, composition books, canvas files and production checks.
 

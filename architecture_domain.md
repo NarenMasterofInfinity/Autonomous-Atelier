@@ -10,7 +10,7 @@ Imagine making a small magazine about space. You have six stories and several ph
 | --- | --- |
 | Project | A folder of related work, including its stories, images, designs and review history. |
 | Story | A title, a short introduction, the main text, author information and attached photographs. |
-| Photograph | An image with its source and credit, plus observations about quality, faces and important subjects. |
+| Photograph | An image with its source and any existing credit metadata, plus observations about quality, faces and important subjects. |
 | Editorial identity | The magazine's shared visual rules: fonts, colours, reading sizes, spacing and design direction. |
 | Reference | An example used to study a design idea. An authored reference also has an editable layout that the studio can capture. |
 | Composition program | A reusable design recipe captured from an authored reference. It records where words and pictures belong and how they interact. |
