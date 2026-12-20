@@ -4,6 +4,29 @@ Autonomous Atelier is a local Python application with a browser interface and a 
 
 The [domain architecture](architecture_domain.md) explains the editorial concepts. This guide explains how the code implements them.
 
+## Automatic magazine orchestration
+
+[magazine/service.py](editorial_studio/magazine/service.py) accepts a `CreateMagazineCommand` containing raw text and optional photos. It archives originals, processes consecutive source spans without context truncation, obtains an editorial plan and independently checks paraphrases against their source. It then builds an identity and composes a variable number of facing spreads. Missing provider access produces recorded findings and a source-preserving local route.
+
+```mermaid
+flowchart LR
+    A[Raw story and optional images] --> B[Archive and analyse]
+    B --> C[Editorial plan and source check]
+    C --> D[Photo assignment and local enhancement]
+    D --> E[Reference adaptation]
+    E -->|Fit failure| F[Measured copy repair or alternate family]
+    F --> E
+    E --> G[Physical pages and reader PDF]
+```
+
+[reference_studio/adaptive.py](editorial_studio/reference_studio/adaptive.py) scores the complete image collection, keeps photo/cutout bindings together and tries bounded assignment and geometry variants. [photos/preparation.py](editorial_studio/photos/preparation.py) runs pinned FSRCNN or compact Real-ESRGAN weights with caching and tiled inference. Source density, enhanced density and structural comparison findings remain separate. Uploaded alpha survives normalization. Existing strict reference fitting remains available for callers that need its original behavior.
+
+[magazine/layouts.py](editorial_studio/magazine/layouts.py) provides measured photographic, photo-essay and typographic recovery families. The typography engine remains responsible for native shaping, overflow and the body-size floor. Actual fitter failures can trigger a model copy edit followed by a separate factual check. Further overflow allocates more reading pages. Repair records and original source spans remain inspectable.
+
+`AutomaticMagazine` stores a variable physical page map: the first scene is back/front cover, followed by facing pairs. The reader PDF is ordered by physical page number. This reader-proof route is separate from the existing fixed-edition production certification path. It does not claim PDF/X or printer approval.
+
+The UI defaults to the automatic route and exposes manual controls separately. `MagazineProgress`, correlated tool records and stage events supply the sidebar and Logs & Telemetry. Final results distinguish model-reviewed output from local proofs with findings.
+
 ## Runtime structure
 
 ```mermaid
@@ -158,7 +181,7 @@ Prepare a new environment in this order:
 
 1. Provision the native libraries and Python dependencies described by the environment specification and dependency lock. The native specification records the tested workstation, so verify compatibility on the target machine.
 2. Install matching local assets. [install_fonts.py](scripts/install_fonts.py) copies the pinned base fonts from matching system fonts. [install_flagship_assets.py](scripts/install_flagship_assets.py) downloads pinned sample assets, and [install_m10a_font.py](scripts/install_m10a_font.py) installs the extra italic display face. These scripts cover named asset sets, not every dependency.
-3. Supply the checkpoint and tool files required by enabled workflows: [segmentation.yaml](config/segmentation.yaml) specifies MobileSAM, [photo_pipeline.yaml](config/photo_pipeline.yaml) specifies FSRCNN, and [artifacts.yaml](config/artifacts.yaml) specifies Potrace. Match each configured path and hash.
+3. Supply the checkpoint and tool files required by enabled workflows: [segmentation.yaml](config/segmentation.yaml) specifies MobileSAM, [photo_pipeline.yaml](config/photo_pipeline.yaml) specifies FSRCNN and small Real-ESRGAN restoration (install with `python -m scripts.install_restoration`), and [artifacts.yaml](config/artifacts.yaml) specifies Potrace. Match each configured path and hash.
 4. Set credentials, initialise storage and launch the interface and worker using the README commands. Add stories and create an identity, then author or restore references before using reference-based composition.
 
 Source tests run with `python -m pytest -q`. The optional sample-asset installers do not generate an authored library or restore an issue database.

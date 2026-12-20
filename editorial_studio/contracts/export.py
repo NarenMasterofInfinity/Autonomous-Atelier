@@ -20,8 +20,10 @@ from editorial_studio.creative import evidence, issue_models, recipes, tournamen
 from editorial_studio.creative import models as creative_models
 from editorial_studio.design_system import models as design_models
 from editorial_studio.llm import contracts
+from editorial_studio.magazine import models as magazine_models
 from editorial_studio.photos import models as photo_models
 from editorial_studio.production import models as production_models
+from editorial_studio.reference_studio import adaptive
 from editorial_studio.reference_studio import models as editorial_reference_models
 from editorial_studio.references import registry as reference_models
 from editorial_studio.segmentation import models as segmentation_models
@@ -37,6 +39,8 @@ def schemas() -> dict[str, dict]:
         jobs,
         storage,
         contracts,
+        magazine_models,
+        adaptive,
         settings,
         pricing,
         canvas_models,

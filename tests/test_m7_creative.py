@@ -638,6 +638,7 @@ app.main()
 """
     app = AppTest.from_string(source, default_timeout=20).run()
     app.sidebar.text_input[0].set_value("project").run()
+    next(r for r in app.radio if r.label == "Workspace step").set_value("Design").run()
     assert not app.exception
     next(
         button for button in app.button if button.label == "Queue creative composition"

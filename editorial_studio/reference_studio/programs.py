@@ -37,6 +37,14 @@ def capture_program(store, reference):
     concept = store.get("concept", reference.spread.concept_id, CompiledConcept)
     if concept.authorship != "authored":
         raise ValueError("Composition programs require explicit authored reference evidence")
+    cache_key = hashlib.sha256(
+        (reference.model_dump_json() + concept.model_dump_json() + "capture-v2").encode()
+    ).hexdigest()
+    cached = store.get("captured_program", cache_key, CompositionProgram)
+    if cached is not None:
+        if cached.source_project != reference.project_id or cached.reference_id != reference.id:
+            raise PermissionError("Captured program outside reference project")
+        return cached
     story = store.get("story", reference.story_id, IngestedStory)
     placements = source_partitions(store, project, story, concept.proposal)
     metadata = RenderMetadata.model_validate_json(
@@ -214,7 +222,7 @@ def capture_program(store, reference):
             + "reference-program-v1:.72:1.08"
         ).encode()
     ).hexdigest()[:16]
-    return CompositionProgram(
+    result = CompositionProgram(
         id="program-" + key,
         reference_id=reference.id,
         source_project=project,
@@ -225,3 +233,6 @@ def capture_program(store, reference):
         photo_fill_groups=groups,
         characteristics=characteristics,
     )
+    if not store.readonly:
+        store.put_records(("captured_program", cache_key, project, result))
+    return result

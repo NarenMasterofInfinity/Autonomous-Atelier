@@ -10,6 +10,7 @@ from editorial_studio.canvas.models import LayerPresentation
 from editorial_studio.canvas.typography.advanced import AdvancedTypography
 from editorial_studio.canvas.typography.advanced_models import ShapeFlowSpec
 from editorial_studio.canvas.typography.engine import TypographyEngine
+from editorial_studio.canvas.typography.fallbacks import with_font_coverage
 from editorial_studio.canvas.typography.fonts import FontRegistry
 from editorial_studio.contracts import models as m
 from editorial_studio.creative.compiler import node_bounds, source_partitions, story_sources
@@ -80,27 +81,41 @@ def story_images(store, project, story, index=0):
     return {"photo": source, "alpha": alpha}
 
 
-def fit_program(store, project, story, program, *, minimum_body_pt=11):
+def fit_program(
+    store, project, story, program, *, minimum_body_pt=11, image_assignment=None, image_assets=None
+):
     proposal = program.proposal.model_copy(deep=True)
     sources = dict(story_sources(store, project, story))
+    from editorial_studio.creative.models import ConceptTypography
+
+    proposal.typography = ConceptTypography.from_configuration(
+        with_font_coverage(
+            proposal.typography.freeze(), "\n".join(d.text for d in sources.values())
+        )
+    )
     image_sets = {}
     nodes = {n.id: n for n in proposal.graph.nodes}
     treatments = {t.node_id: t for t in proposal.treatments}
     engine = TypographyEngine(FontRegistry(configuration=proposal.typography.freeze()))
     advanced = AdvancedTypography(engine)
+    image_assignment = image_assignment or {}
+    image_assets = image_assets or {}
     for slot in program.slots:
         if slot.role in ("photo", "alpha"):
-            if slot.photo_index not in image_sets:
-                image_sets[slot.photo_index] = story_images(store, project, story, slot.photo_index)
-            images = image_sets[slot.photo_index]
+            photo_index = image_assignment.get(slot.photo_index, slot.photo_index)
+            if photo_index not in image_sets:
+                image_sets[photo_index] = story_images(store, project, story, photo_index)
+            images = image_sets[photo_index]
             selected_photo = store.get(
-                "photo", story.photo_assessment_ids[slot.photo_index], PhotoAssessment
+                "photo", story.photo_assessment_ids[photo_index], PhotoAssessment
             )
             if images[slot.role] is None:
                 raise ValueError(
                     "Program requires a passed alpha for the selected story photograph"
                 )
-            nodes[slot.node_id].source_asset_id = images[slot.role]
+            nodes[slot.node_id].source_asset_id = image_assets.get(
+                images[slot.role], images[slot.role]
+            )
             image = Image.open(BytesIO(store.read_blob(project, images[slot.role])))
             frame = node_bounds(nodes[slot.node_id], treatments[slot.node_id])
             aspect = image.width / image.height

@@ -1,6 +1,11 @@
 {
   "additionalProperties": false,
   "properties": {
+    "adaptive": {
+      "default": false,
+      "title": "Adaptive",
+      "type": "boolean"
+    },
     "art_director": {
       "default": false,
       "title": "Art Director",

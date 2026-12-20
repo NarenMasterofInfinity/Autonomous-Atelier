@@ -113,6 +113,7 @@ def build_compositions(
     origin="m10a-references",
     art_director=False,
     page_role="spread",
+    adaptive=False,
 ):
     store, project = gateway.store, context.project_id
     if (
@@ -127,6 +128,7 @@ def build_compositions(
             old.reference_project != origin
             or old.art_director_requested != art_director
             or old.page_role != page_role
+            or old.adaptive != adaptive
         ):
             raise ValueError("Composition run is bound to different selection settings")
         if (old.project_id, old.story_id, old.identity_id, old.reference_ids) != (
@@ -172,15 +174,23 @@ def build_compositions(
             "programs": [p.model_dump(mode="json") for p in programs],
             "story": story.model_dump(mode="json"),
             "identity": identity.model_dump(mode="json"),
+            "fitter": "adaptive-v1" if adaptive else "reference-v1",
         }
     )
     candidates = []
     sources = dict(story_sources(store, project, story))
     for index, program in enumerate(programs):
         try:
-            proposal, ratio = fit_program(
-                store, project, story, program, minimum_body_pt=identity.tokens.minimum_body_pt
-            )
+            if adaptive:
+                from editorial_studio.reference_studio.adaptive import fit_adaptive
+
+                proposal, ratio = fit_adaptive(
+                    store, context, story, program, minimum_body_pt=identity.tokens.minimum_body_pt
+                )
+            else:
+                proposal, ratio = fit_program(
+                    store, project, story, program, minimum_body_pt=identity.tokens.minimum_body_pt
+                )
             effective = identity.model_copy(deep=True)
             effective.bible.conceptual_identity = (
                 program.name + "; retain its captured image/type relationships."
@@ -307,6 +317,14 @@ def build_compositions(
         except ValueError as error:
             rejections.append(ProgramRejection(program_id=program.id, reason=str(error)))
     admitted = [c for c in candidates if c.quality.passed]
+    admitted.sort(
+        key=lambda c: (
+            -sum(f.severity == "review" for f in c.quality.findings),
+            c.minimum_display_ratio,
+            c.quality.display_ink_fraction,
+        ),
+        reverse=True,
+    )
     selected = admitted[0].program_id if admitted else None
     rationale = visual_review = None
     if art_director and admitted:
@@ -409,6 +427,7 @@ def build_compositions(
         identity_id=identity_id,
         reference_project=origin,
         art_director_requested=art_director,
+        adaptive=adaptive,
         page_role=page_role,
         reference_ids=reference_ids,
         program_asset_ids=program_assets,

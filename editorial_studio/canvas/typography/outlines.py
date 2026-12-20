@@ -30,6 +30,11 @@ class GeometryPen(BasePen):
         self.commands.append(m.QuadraticTo(control=self.p(a), p=self.p(b)))
 
     def _closePath(self):
+        # Some valid fonts contain a one-point contour (not visible ink).
+        # It cannot become a drawable path and must not fail the whole page.
+        if self.commands and isinstance(self.commands[-1], m.MoveTo):
+            self.commands.pop()
+            return
         self.commands.append(m.ClosePath())
 
     def _endPath(self):

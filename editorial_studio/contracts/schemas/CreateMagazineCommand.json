@@ -1,0 +1,65 @@
+{
+  "$defs": {
+    "PhotoInput": {
+      "additionalProperties": false,
+      "properties": {
+        "credit": {
+          "default": "",
+          "title": "Credit",
+          "type": "string"
+        },
+        "data_base64": {
+          "maxLength": 50000000,
+          "minLength": 1,
+          "title": "Data Base64",
+          "type": "string"
+        },
+        "filename": {
+          "minLength": 1,
+          "title": "Filename",
+          "type": "string"
+        },
+        "source_uri": {
+          "minLength": 1,
+          "title": "Source Uri",
+          "type": "string"
+        }
+      },
+      "required": [
+        "filename",
+        "data_base64",
+        "source_uri"
+      ],
+      "title": "PhotoInput",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "kind": {
+      "const": "create_magazine",
+      "default": "create_magazine",
+      "title": "Kind",
+      "type": "string"
+    },
+    "photos": {
+      "items": {
+        "$ref": "#/$defs/PhotoInput"
+      },
+      "maxItems": 20,
+      "title": "Photos",
+      "type": "array"
+    },
+    "text": {
+      "maxLength": 2000000,
+      "minLength": 1,
+      "title": "Text",
+      "type": "string"
+    }
+  },
+  "required": [
+    "text"
+  ],
+  "title": "CreateMagazineCommand",
+  "type": "object"
+}

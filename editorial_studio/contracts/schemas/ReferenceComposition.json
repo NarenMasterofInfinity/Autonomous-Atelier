@@ -440,6 +440,11 @@
   },
   "additionalProperties": false,
   "properties": {
+    "adaptive": {
+      "default": false,
+      "title": "Adaptive",
+      "type": "boolean"
+    },
     "art_direction_rationale": {
       "anyOf": [
         {

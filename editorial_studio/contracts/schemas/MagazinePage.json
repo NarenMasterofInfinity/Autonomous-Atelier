@@ -1,0 +1,28 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "number": {
+      "title": "Number",
+      "type": "integer"
+    },
+    "side": {
+      "enum": [
+        "left",
+        "right"
+      ],
+      "title": "Side",
+      "type": "string"
+    },
+    "spread_index": {
+      "title": "Spread Index",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "number",
+    "spread_index",
+    "side"
+  ],
+  "title": "MagazinePage",
+  "type": "object"
+}

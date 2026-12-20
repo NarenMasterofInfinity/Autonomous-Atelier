@@ -1,0 +1,49 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "body": {
+      "maxLength": 5000,
+      "minLength": 1,
+      "title": "Body",
+      "type": "string"
+    },
+    "deck": {
+      "maxLength": 350,
+      "minLength": 1,
+      "title": "Deck",
+      "type": "string"
+    },
+    "direction": {
+      "default": "photographic",
+      "enum": [
+        "photographic",
+        "literary",
+        "energetic",
+        "typographic"
+      ],
+      "title": "Direction",
+      "type": "string"
+    },
+    "image_indices": {
+      "items": {
+        "type": "integer"
+      },
+      "maxItems": 20,
+      "title": "Image Indices",
+      "type": "array"
+    },
+    "title": {
+      "maxLength": 180,
+      "minLength": 1,
+      "title": "Title",
+      "type": "string"
+    }
+  },
+  "required": [
+    "title",
+    "deck",
+    "body"
+  ],
+  "title": "EditorialSection",
+  "type": "object"
+}

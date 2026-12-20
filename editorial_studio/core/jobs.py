@@ -16,7 +16,7 @@ from editorial_studio.contracts.models import PaletteToken, ScenePatch, StrictMo
 from editorial_studio.core.storage import Store, identifier, utcnow
 from editorial_studio.creative.issue_models import IssueCorrection
 from editorial_studio.llm.contracts import ModelRequest
-from editorial_studio.photos.models import StoryInput
+from editorial_studio.photos.models import PhotoInput, StoryInput
 from editorial_studio.segmentation.models import SegmentPrompt
 
 
@@ -119,6 +119,13 @@ class BuildReferenceCompositionCommand(StrictModel):
     reference_ids: list[str] = Field(min_length=1, max_length=12)
     reference_project: str = "m10a-references"
     art_director: bool = False
+    adaptive: bool = False
+
+
+class CreateMagazineCommand(StrictModel):
+    kind: Literal["create_magazine"] = "create_magazine"
+    text: str = Field(min_length=1, max_length=2000000)
+    photos: list[PhotoInput] = Field(default_factory=list, max_length=20)
 
 
 class BuildIssueCommand(StrictModel):
@@ -163,7 +170,8 @@ CommandPayload = Annotated[
     | BuildReferenceCompositionCommand
     | BuildIssueCommand
     | ReviseIssueCommand
-    | ExportProductionCommand,
+    | ExportProductionCommand
+    | CreateMagazineCommand,
     Field(discriminator="kind"),
 ]
 

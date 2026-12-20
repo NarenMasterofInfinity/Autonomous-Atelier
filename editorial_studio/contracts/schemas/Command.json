@@ -688,6 +688,11 @@
     "BuildReferenceCompositionCommand": {
       "additionalProperties": false,
       "properties": {
+        "adaptive": {
+          "default": false,
+          "title": "Adaptive",
+          "type": "boolean"
+        },
         "art_director": {
           "default": false,
           "title": "Art Director",
@@ -1185,6 +1190,36 @@
         "member_layer_ids"
       ],
       "title": "CreateGroupOp",
+      "type": "object"
+    },
+    "CreateMagazineCommand": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "create_magazine",
+          "default": "create_magazine",
+          "title": "Kind",
+          "type": "string"
+        },
+        "photos": {
+          "items": {
+            "$ref": "#/$defs/PhotoInput"
+          },
+          "maxItems": 20,
+          "title": "Photos",
+          "type": "array"
+        },
+        "text": {
+          "maxLength": 2000000,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "CreateMagazineCommand",
       "type": "object"
     },
     "CreateProofCommand": {
@@ -2909,7 +2944,7 @@
       "additionalProperties": false,
       "properties": {
         "author": {
-          "minLength": 1,
+          "default": "",
           "title": "Author",
           "type": "string"
         },
@@ -2932,7 +2967,6 @@
             "$ref": "#/$defs/PhotoInput"
           },
           "maxItems": 20,
-          "minItems": 1,
           "title": "Photos",
           "type": "array"
         },
@@ -2946,9 +2980,7 @@
         "id",
         "title",
         "deck",
-        "body",
-        "author",
-        "photos"
+        "body"
       ],
       "title": "StoryInput",
       "type": "object"
@@ -3336,6 +3368,7 @@
           "build_issue": "#/$defs/BuildIssueCommand",
           "build_reference_composition": "#/$defs/BuildReferenceCompositionCommand",
           "build_tournament": "#/$defs/BuildTournamentCommand",
+          "create_magazine": "#/$defs/CreateMagazineCommand",
           "create_proof": "#/$defs/CreateProofCommand",
           "export_production": "#/$defs/ExportProductionCommand",
           "ingest_story": "#/$defs/IngestStoryCommand",
@@ -3405,6 +3438,9 @@
         },
         {
           "$ref": "#/$defs/ExportProductionCommand"
+        },
+        {
+          "$ref": "#/$defs/CreateMagazineCommand"
         }
       ],
       "title": "Payload"

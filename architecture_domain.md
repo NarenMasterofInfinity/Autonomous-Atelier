@@ -2,14 +2,14 @@
 
 This guide explains the editorial side of Autonomous Atelier. For the software that carries it out, see the [technical architecture](architecture_technical.md).
 
-Imagine making a small magazine about space. You have six stories and several photographs. You must choose which pictures work, decide how the pages should look, make the words readable, and arrange the stories into a satisfying sequence. Autonomous Atelier brings those jobs into one studio.
+Imagine making a small magazine about space. You have a story and perhaps several photographs. You must choose which pictures work, decide how the pages should look, make the words readable, and arrange the stories into a satisfying sequence. Autonomous Atelier brings those jobs into one studio.
 
 ## The things the studio works with
 
 | Thing | Everyday meaning |
 | --- | --- |
 | Project | A folder of related work, including its stories, images, designs and review history. |
-| Story | A title, a short introduction, the main text, author information and attached photographs. |
+| Story | The supplied text and optional photographs. Automatic creation prepares titles and introductions; it does not invent an author. |
 | Photograph | An image with its source and any existing credit metadata, plus observations about quality, faces and important subjects. |
 | Editorial identity | The magazine's shared visual rules: fonts, colours, reading sizes, spacing and design direction. |
 | Reference | An example used to study a design idea. An authored reference also has an editable layout that the studio can capture. |
@@ -39,11 +39,11 @@ flowchart TD
     I --> J[Run separate production checks]
 ```
 
-An editor can work on one spread without building an entire magazine. In the reference route, a candidate that passes its required checks is called **admitted**: it is available for selection and review. The exploratory route has its own execution checks and model reviews. The complete issue workflow currently brings six stories together into twelve physical pages. A revision creates a new saved result so earlier versions remain available.
+An editor can work on one spread without building an entire magazine. In the reference route, a candidate that passes its required checks is called **admitted**: it is available for selection and review. The exploratory route has its own execution checks and model reviews. Automatic creation chooses an appropriate number of spreads from one input story and its photographs. The advanced fixed-edition workflow brings six stories together into twelve physical pages. A revision creates a new saved result so earlier versions remain available.
 
 ## Prepare the material before designing
 
-The studio keeps a record of the original words and where each piece of text is placed. If a title is split into three large words, those three pieces must still account for the whole title. Body text can run across columns, but fitting must preserve its exact characters, including spaces.
+The studio keeps the original input. Automatic creation may paraphrase or condense it, then checks the edited meaning against the source and records those edits. Within each resulting page story, the layout records where each piece of text is placed. If a title is split into three large words, those three pieces must still account for the whole title. Body text can run across columns, but fitting must preserve its exact characters, including spaces.
 
 Photographs receive a different kind of inspection. The studio looks for quality problems, faces, important areas and places where type might fit. When a design needs depth, it can separate a subject from its background and create a cutout. The cutout must line up with the photograph so the person still belongs to the scene.
 
@@ -53,7 +53,7 @@ For our space magazine, a portrait and its cutout could put an astronaut in fron
 
 The studio has two composition routes. The reference route starts with an existing editable design and adapts it. The exploratory route asks for new concepts and layout alternatives. Both routes eventually produce saved scenes and rendered proofs.
 
-In the reference route, the reusable recipe keeps important characteristics such as font style, display scale, layers, colours, photo crops and reserved reading areas. New story inputs replace the old words and image bindings.
+In the adaptive reference route, photo assignment and permitted geometry can change to suit the new material. Small local models can enlarge images or isolate subjects when needed. The reusable recipe keeps important characteristics such as font style, display scale, layers, colours, photo crops and reserved reading areas. New story inputs replace the old words and image bindings.
 
 ```mermaid
 flowchart LR
@@ -74,7 +74,7 @@ The current library captures twelve authored spreads across ten visual families.
 
 Six attractive spreads can still make a repetitive magazine. Choosing every story's favourite independently may produce the same style several times in a row. The reference-based issue selector therefore considers admitted candidates together, favouring variety and avoiding neighbouring spreads from the same family when the available choices allow it.
 
-The cover also needs its own rules. One of the six stories supplies the cover scene; the other five supply the interior spreads. The cover scene contains the back cover on the left and the front cover on the right. The complete front headline and principal picture belong on the right; supporting reading copy can sit on the back. Treating this as an ordinary interior spread could put half the title on the back cover.
+The cover also needs its own rules. The first scene supplies the cover wrap; subsequent scenes supply the interior spreads. In the advanced fixed edition, six stories supply these scenes. The cover scene contains the back cover on the left and the front cover on the right. The complete front headline and principal picture belong on the right; supporting reading copy can sit on the back. Treating this as an ordinary interior spread could put half the title on the back cover.
 
 Inside the magazine, facing pages share one scene. A photograph can cross their centre without being positioned independently on each page. Physical page separation happens during export.
 

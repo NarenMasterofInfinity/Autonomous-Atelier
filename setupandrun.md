@@ -91,6 +91,7 @@ Other assets depend on the workflow you use:
 | Workflow | Required local files | Configuration or installer |
 | --- | --- | --- |
 | Subject cutouts | `data/models/mobile_sam.pt` | Supply the MobileSAM `vit_t` checkpoint matching [segmentation.yaml](config/segmentation.yaml); the prepared checkpoint is about 41 MB. |
+| Small Real-ESRGAN restoration | `data/models/realesr-general-x4v3.pth` | Run `python -m scripts.install_restoration`; the pinned model is about 4.9 MB. |
 | FSRCNN image upscaling | `data/models/FSRCNN_x2.pb` | Supply the weights matching [photo_pipeline.yaml](config/photo_pipeline.yaml). |
 | Raster-to-vector tracing | `.runtime/potrace/usr/bin/potrace` | Supply the executable matching [artifacts.yaml](config/artifacts.yaml). |
 | Authored sample fonts and photographs | `data/flagship/` | Run `python -m scripts.install_flagship_assets`. |
@@ -107,16 +108,17 @@ Use the two-terminal commands in [Quick start](#quick-start-after-setup). A succ
 
 ## First use
 
-1. In the sidebar, choose a project identifier, such as `my-magazine`. Use that same project while adding its stories and identity.
-2. In **Inputs → Add material → Add a story**, enter the title, short introduction, body, author, photographs and source. Click **Save story and analyse images** and let the worker process it.
-3. In **Inputs → Design → Publication style**, choose a font pairing, palette and references, then click **Build provisional identity**. Inspect the result in **Spread Studio**.
-4. Under **Inputs → Design**, choose **Creative spread** or **Compare directions** to try generation. These workflows make provider calls. Inspect their jobs in **Logs & Telemetry** and their saved results in **Spread Studio**.
-5. For reference-based composition, first restore or author an editable reference library. **Compose from the editorial reference library** appears when stories, an identity and authored references are available. Choose **Local fit only** for local fitting without model selection/review calls. Choose **AI selection and review** when you want paid model feedback.
-6. To build a complete issue, add six distinct stories and choose **Inputs → Design → Magazine issue**. Inspect the result, then download it from **Export**. Production checking is a separate queued operation.
+1. Open **Inputs → Create magazine**. The default project is ready to use; choosing another project is optional.
+2. Paste your story or import UTF-8 `.txt`/`.md`. Optionally upload supporting photographs. Titles, introductions, bylines, style and editorial programs are not required.
+3. Click **Create magazine**. The model prepares editorial copy and direction; local processing matches and enhances images, prepares cutouts and fits the pages. Original material and edits are retained. Model access and visual reviews use the configured provider and incur charges.
+4. Follow **Workspace activity**. After completion, click **Refresh workspace**, then open **Spread Studio → Automatic magazines** or **Latest result**. Inspect facing pages, single pages or the overview, and download the PDF there or in **Export → Magazine PDF**.
+5. Open **Logs & Telemetry → Jobs and steps** for processing details. If model access fails, the source-preserving local route can still produce a proof with explicit findings; it has not received a model visual review.
 
-You can paste the body or import UTF-8 `.txt`/`.md`, attach up to 20 images (25 MB each, 100 MB total), preview them. Drafts survive tab and project changes. **Use a sample story** loads local demonstration material without model calls when its pinned assets are installed. **Workspace activity** reports queued, running, completed and failed jobs; use **Refresh workspace** after completion to update the forms.
+The uploader currently accepts up to 20 images, 25 MB each and 100 MB total. It reports skipped invalid files and proceeds with usable material. No images are required. Automatic drafts survive tab and project changes.
 
-In **Spread Studio**, choose one view at a time. Magazines support facing spreads, individual pages and a complete overview. Export offers a separate selector for reader PDFs, composition books, canvas files and production checks.
+**Advanced workflows:** choose **Add material** for structured story entry or **Design** for manual identities, selected reference programs, individual creative spreads and design comparisons. The fixed twelve-page issue route still requires six stories. Subject isolation and production checks remain separately available. A rejected reference run offers **Automatically adapt this story**, reusing saved material without another upload.
+
+Small-model enhancement is placement-driven and cached. The system retains original resolution alongside enhanced output dimensions. Install the restoration weights before a demo; FSRCNN remains a lightweight fallback when installed. Without enhancement weights, the fitter can choose a smaller frame or deliberate graphic treatment.
 
 A fresh clone has no saved authored atlas. The curated reference catalog alone does not create one. [build_m10a_references.py](scripts/build_m10a_references.py) reproduces an existing acceptance project and needs its earlier saved issue; it is not an empty-database bootstrap command. To reuse the existing studio library, restore a consistent copy of its project data and required local assets.
 

@@ -36,11 +36,16 @@ def png(image: Image.Image) -> bytes:
     return out.getvalue()
 
 
-def decode(data: bytes) -> Image.Image:
+def decode(data: bytes, *, preserve_alpha=False) -> Image.Image:
     with Image.open(BytesIO(data)) as source:
         if source.width * source.height > configuration()["max_image_pixels"]:
             raise ValueError("image exceeds pixel limit")
-        return ImageOps.exif_transpose(source).convert("RGB")
+        mode = (
+            "RGBA"
+            if preserve_alpha and ("A" in source.getbands() or "transparency" in source.info)
+            else "RGB"
+        )
+        return ImageOps.exif_transpose(source).convert(mode)
 
 
 def assess_placement(photo: PhotoAssessment, frame: BoundsMM) -> PlacementAssessment:
@@ -238,7 +243,7 @@ def ingest_story(store: Store, context: CallContext, story: StoryInput) -> Inges
         assets = []
         for photo in story.photos:
             raw = base64.b64decode(photo.data_base64, validate=True)
-            normalized = png(decode(raw))
+            normalized = png(decode(raw, preserve_alpha=True))
             asset = store.put_blob(context.project_id, normalized, "image/png")
             assets.append(asset.id)
             photos.append(

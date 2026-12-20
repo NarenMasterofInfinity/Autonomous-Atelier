@@ -379,6 +379,7 @@ with patch.object(reference_ui,"references",library), patch.object(app,"referenc
 """
     app = AppTest.from_string(source, default_timeout=20).run()
     app.sidebar.text_input[0].set_value(story.project_id).run()
+    next(r for r in app.radio if r.label == "Workspace step").set_value("Design").run()
     next(r for r in app.radio if r.label == "Selection and review").set_value(
         "AI selection and review" if art_director else "Local fit only"
     ).run()

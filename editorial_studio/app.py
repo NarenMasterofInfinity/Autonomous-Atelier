@@ -13,6 +13,7 @@ from editorial_studio.photos.models import IngestedStory
 from editorial_studio.reference_studio.catalog import references
 from editorial_studio.reference_studio.models import ReferenceComposition
 from editorial_studio.settings import load_settings
+from editorial_studio.ui.automatic import automatic_inputs, render_automatic
 from editorial_studio.ui.creative import creative_inputs, render_creative
 from editorial_studio.ui.identity import identity_inputs, render_identity
 from editorial_studio.ui.issue import issue_exports, issue_inputs, render_issues
@@ -78,6 +79,7 @@ def design_inputs(store, project, settings):
 def studio_view(store, project):
     choices = [
         "Latest result",
+        "Automatic magazines",
         "Magazine issues",
         "Reference compositions",
         "Creative spreads",
@@ -91,17 +93,21 @@ def studio_view(store, project):
     if view == "Latest result":
         with store.connection() as db:
             latest = db.execute(
-                "SELECT kind FROM records WHERE project_id=? AND kind IN ('issue','reference_composition','creative_spread','tournament','identity') ORDER BY updated_at DESC,id DESC LIMIT 1",
+                "SELECT kind FROM records WHERE project_id=? AND kind IN ('automatic_magazine','issue','reference_composition','creative_spread','tournament','identity') ORDER BY updated_at DESC,id DESC LIMIT 1",
                 (project,),
             ).fetchone()
         view = {
+            "automatic_magazine": "Automatic magazines",
             "issue": "Magazine issues",
             "reference_composition": "Reference compositions",
             "creative_spread": "Creative spreads",
             "tournament": "Candidate comparisons",
             "identity": "Identity and proofs",
         }.get(latest[0] if latest else None, "Canvas editor")
-    if view == "Magazine issues":
+    if view == "Automatic magazines":
+        if not render_automatic(store, project):
+            st.info("Create a magazine in Inputs using your story and optional photographs.")
+    elif view == "Magazine issues":
         if store.list("issue", IssueResult, project):
             render_issues(store, project)
         else:
@@ -155,7 +161,9 @@ def export_view(store, project):
     ]
     selected = st.selectbox("What would you like to export?", choices, key="export-view-" + project)
     if selected == "Magazine PDF":
-        if store.list("issue", IssueResult, project):
+        if render_automatic(store, project, download_only=True):
+            pass
+        elif store.list("issue", IssueResult, project):
             issue_exports(store, project)
         else:
             st.info(
@@ -259,7 +267,9 @@ def main():
         live_activity(store, project)
     # Keep draft widget values when stateful tabs unmount the intake controls.
     for key in list(st.session_state):
-        if key.startswith(("intake:", "composition-mode:")):
+        if key.startswith(
+            ("intake:", "composition-mode:", "automatic:", "input-step-", "design-route-")
+        ):
             st.session_state[key] = st.session_state[key]
     requested = st.session_state.pop("next_workspace_tab", None)
     if requested:
@@ -272,15 +282,21 @@ def main():
     if tabs[0].open:
         with tabs[0]:
             readiness(store, project)
-            steps = ["Add material", "Design"]
+            steps = ["Create magazine", "Add material", "Design"]
             step = st.radio(
                 "Workspace step",
                 steps,
                 horizontal=True,
-                index=1 if store.list("story", IngestedStory, project) else 0,
+                index=0,
                 key="input-step-" + project,
             )
-            if step == "Add material":
+            if step == "Create magazine":
+                automatic_inputs(store, project)
+                with st.expander("Advanced workflows"):
+                    st.caption(
+                        "Use Add material and Design for manual publication styles, selected editorial programs and individual spread experiments."
+                    )
+            elif step == "Add material":
                 workflow_inputs(store, project)
             else:
                 design_inputs(store, project, settings)

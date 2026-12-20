@@ -1,0 +1,71 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "backend": {
+      "title": "Backend",
+      "type": "string"
+    },
+    "comparison_error": {
+      "title": "Comparison Error",
+      "type": "number"
+    },
+    "findings": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Findings",
+      "type": "array"
+    },
+    "height_px": {
+      "title": "Height Px",
+      "type": "integer"
+    },
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "model_sha256": {
+      "title": "Model Sha256",
+      "type": "string"
+    },
+    "output_asset_id": {
+      "title": "Output Asset Id",
+      "type": "string"
+    },
+    "project_id": {
+      "title": "Project Id",
+      "type": "string"
+    },
+    "scale": {
+      "title": "Scale",
+      "type": "integer"
+    },
+    "source_asset_id": {
+      "title": "Source Asset Id",
+      "type": "string"
+    },
+    "usable": {
+      "title": "Usable",
+      "type": "boolean"
+    },
+    "width_px": {
+      "title": "Width Px",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "id",
+    "project_id",
+    "source_asset_id",
+    "output_asset_id",
+    "backend",
+    "model_sha256",
+    "scale",
+    "width_px",
+    "height_px",
+    "comparison_error",
+    "usable"
+  ],
+  "title": "PreparedImage",
+  "type": "object"
+}

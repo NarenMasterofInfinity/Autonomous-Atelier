@@ -1,0 +1,180 @@
+{
+  "$defs": {
+    "EditorialCheck": {
+      "additionalProperties": false,
+      "properties": {
+        "accepted": {
+          "title": "Accepted",
+          "type": "boolean"
+        },
+        "issues": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Issues",
+          "type": "array"
+        }
+      },
+      "required": [
+        "accepted",
+        "issues"
+      ],
+      "title": "EditorialCheck",
+      "type": "object"
+    },
+    "EditorialPlan": {
+      "additionalProperties": false,
+      "properties": {
+        "accent": {
+          "default": "#b63d26",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "title": "Accent",
+          "type": "string"
+        },
+        "pairing": {
+          "default": "direct-sans",
+          "enum": [
+            "quiet-serif",
+            "direct-sans"
+          ],
+          "title": "Pairing",
+          "type": "string"
+        },
+        "rationale": {
+          "title": "Rationale",
+          "type": "string"
+        },
+        "sections": {
+          "items": {
+            "$ref": "#/$defs/EditorialSection"
+          },
+          "maxItems": 64,
+          "minItems": 1,
+          "title": "Sections",
+          "type": "array"
+        },
+        "title": {
+          "maxLength": 180,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "sections",
+        "rationale"
+      ],
+      "title": "EditorialPlan",
+      "type": "object"
+    },
+    "EditorialSection": {
+      "additionalProperties": false,
+      "properties": {
+        "body": {
+          "maxLength": 5000,
+          "minLength": 1,
+          "title": "Body",
+          "type": "string"
+        },
+        "deck": {
+          "maxLength": 350,
+          "minLength": 1,
+          "title": "Deck",
+          "type": "string"
+        },
+        "direction": {
+          "default": "photographic",
+          "enum": [
+            "photographic",
+            "literary",
+            "energetic",
+            "typographic"
+          ],
+          "title": "Direction",
+          "type": "string"
+        },
+        "image_indices": {
+          "items": {
+            "type": "integer"
+          },
+          "maxItems": 20,
+          "title": "Image Indices",
+          "type": "array"
+        },
+        "title": {
+          "maxLength": 180,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "deck",
+        "body"
+      ],
+      "title": "EditorialSection",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "check": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/EditorialCheck"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "findings": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Findings",
+      "type": "array"
+    },
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "model_edited": {
+      "title": "Model Edited",
+      "type": "boolean"
+    },
+    "original_asset_id": {
+      "title": "Original Asset Id",
+      "type": "string"
+    },
+    "plan": {
+      "$ref": "#/$defs/EditorialPlan"
+    },
+    "project_id": {
+      "title": "Project Id",
+      "type": "string"
+    },
+    "source_end": {
+      "title": "Source End",
+      "type": "integer"
+    },
+    "source_start": {
+      "title": "Source Start",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "id",
+    "project_id",
+    "original_asset_id",
+    "source_start",
+    "source_end",
+    "plan",
+    "model_edited"
+  ],
+  "title": "EditorialRevision",
+  "type": "object"
+}

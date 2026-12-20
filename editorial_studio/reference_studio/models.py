@@ -158,6 +158,7 @@ class ReferenceComposition(StrictModel):
     identity_id: str
     reference_project: str = "m10a-references"
     art_director_requested: bool = False
+    adaptive: bool = False
     page_role: Literal["spread", "cover"] = "spread"
     reference_ids: list[str]
     program_asset_ids: list[str] = Field(default_factory=list)

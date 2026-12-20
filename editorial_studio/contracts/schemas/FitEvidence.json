@@ -1,0 +1,65 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "assignments": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "title": "Assignments",
+      "type": "object"
+    },
+    "changes": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Changes",
+      "type": "array"
+    },
+    "failures": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Failures",
+      "type": "array"
+    },
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "output_ppi": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "title": "Output Ppi",
+      "type": "object"
+    },
+    "program_id": {
+      "title": "Program Id",
+      "type": "string"
+    },
+    "project_id": {
+      "title": "Project Id",
+      "type": "string"
+    },
+    "source_ppi": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "title": "Source Ppi",
+      "type": "object"
+    },
+    "story_id": {
+      "title": "Story Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "project_id",
+    "program_id",
+    "story_id",
+    "assignments"
+  ],
+  "title": "FitEvidence",
+  "type": "object"
+}

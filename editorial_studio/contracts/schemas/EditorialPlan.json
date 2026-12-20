@@ -1,0 +1,97 @@
+{
+  "$defs": {
+    "EditorialSection": {
+      "additionalProperties": false,
+      "properties": {
+        "body": {
+          "maxLength": 5000,
+          "minLength": 1,
+          "title": "Body",
+          "type": "string"
+        },
+        "deck": {
+          "maxLength": 350,
+          "minLength": 1,
+          "title": "Deck",
+          "type": "string"
+        },
+        "direction": {
+          "default": "photographic",
+          "enum": [
+            "photographic",
+            "literary",
+            "energetic",
+            "typographic"
+          ],
+          "title": "Direction",
+          "type": "string"
+        },
+        "image_indices": {
+          "items": {
+            "type": "integer"
+          },
+          "maxItems": 20,
+          "title": "Image Indices",
+          "type": "array"
+        },
+        "title": {
+          "maxLength": 180,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "deck",
+        "body"
+      ],
+      "title": "EditorialSection",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "accent": {
+      "default": "#b63d26",
+      "pattern": "^#[0-9a-fA-F]{6}$",
+      "title": "Accent",
+      "type": "string"
+    },
+    "pairing": {
+      "default": "direct-sans",
+      "enum": [
+        "quiet-serif",
+        "direct-sans"
+      ],
+      "title": "Pairing",
+      "type": "string"
+    },
+    "rationale": {
+      "title": "Rationale",
+      "type": "string"
+    },
+    "sections": {
+      "items": {
+        "$ref": "#/$defs/EditorialSection"
+      },
+      "maxItems": 64,
+      "minItems": 1,
+      "title": "Sections",
+      "type": "array"
+    },
+    "title": {
+      "maxLength": 180,
+      "minLength": 1,
+      "title": "Title",
+      "type": "string"
+    }
+  },
+  "required": [
+    "title",
+    "sections",
+    "rationale"
+  ],
+  "title": "EditorialPlan",
+  "type": "object"
+}

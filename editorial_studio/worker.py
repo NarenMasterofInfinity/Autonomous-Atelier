@@ -12,6 +12,7 @@ from editorial_studio.core.jobs import (
     BuildIssueCommand,
     BuildReferenceCompositionCommand,
     BuildTournamentCommand,
+    CreateMagazineCommand,
     CreateProofCommand,
     ExportProductionCommand,
     IngestStoryCommand,
@@ -56,6 +57,7 @@ def process_one(queue: Queue, gateway: Gateway, worker_id: str, settings) -> boo
             BuildIssueCommand,
             ReviseIssueCommand,
             ExportProductionCommand,
+            CreateMagazineCommand,
         ),
     )
     identity_command = isinstance(command.payload, (BuildIdentityCommand, ReviewIdentityCommand))
@@ -273,6 +275,13 @@ def process_pipeline_command(gateway, command):
     )
     if isinstance(command.payload, IngestStoryCommand):
         result = ingest_story(gateway.store, context, command.payload.story)
+    elif isinstance(command.payload, CreateMagazineCommand):
+        from editorial_studio.magazine.service import create_magazine, magazine_assets
+
+        context.stage = "automatic"
+        context.agent_name = "MagazineDirector"
+        result = create_magazine(gateway, context, command.payload)
+        return StepOutput(asset_ids=magazine_assets(gateway.store, result))
     elif isinstance(command.payload, SegmentSubjectCommand):
         from editorial_studio.segmentation.service import segment
 
@@ -322,6 +331,7 @@ def process_pipeline_command(gateway, command):
             command.payload.reference_ids,
             origin=command.payload.reference_project,
             art_director=command.payload.art_director,
+            adaptive=command.payload.adaptive,
         )
         return StepOutput(
             asset_ids=composition_assets(gateway.store, result)

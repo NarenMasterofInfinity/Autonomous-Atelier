@@ -1,0 +1,124 @@
+{
+  "$defs": {
+    "EditorialCheck": {
+      "additionalProperties": false,
+      "properties": {
+        "accepted": {
+          "title": "Accepted",
+          "type": "boolean"
+        },
+        "issues": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Issues",
+          "type": "array"
+        }
+      },
+      "required": [
+        "accepted",
+        "issues"
+      ],
+      "title": "EditorialCheck",
+      "type": "object"
+    },
+    "EditorialSection": {
+      "additionalProperties": false,
+      "properties": {
+        "body": {
+          "maxLength": 5000,
+          "minLength": 1,
+          "title": "Body",
+          "type": "string"
+        },
+        "deck": {
+          "maxLength": 350,
+          "minLength": 1,
+          "title": "Deck",
+          "type": "string"
+        },
+        "direction": {
+          "default": "photographic",
+          "enum": [
+            "photographic",
+            "literary",
+            "energetic",
+            "typographic"
+          ],
+          "title": "Direction",
+          "type": "string"
+        },
+        "image_indices": {
+          "items": {
+            "type": "integer"
+          },
+          "maxItems": 20,
+          "title": "Image Indices",
+          "type": "array"
+        },
+        "title": {
+          "maxLength": 180,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "deck",
+        "body"
+      ],
+      "title": "EditorialSection",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "check": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/EditorialCheck"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "failures": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Failures",
+      "type": "array"
+    },
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "model_edited": {
+      "default": false,
+      "title": "Model Edited",
+      "type": "boolean"
+    },
+    "original": {
+      "$ref": "#/$defs/EditorialSection"
+    },
+    "project_id": {
+      "title": "Project Id",
+      "type": "string"
+    },
+    "revised": {
+      "$ref": "#/$defs/EditorialSection"
+    }
+  },
+  "required": [
+    "id",
+    "project_id",
+    "original",
+    "revised",
+    "failures"
+  ],
+  "title": "CopyfitRepair",
+  "type": "object"
+}

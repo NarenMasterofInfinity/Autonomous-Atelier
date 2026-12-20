@@ -8,12 +8,14 @@ The studio is built around the relationship between photography and typography: 
 
 | Capability | What it provides |
 | --- | --- |
-| Story and photo preparation | Import titles, introductions, body copy and photographs; inspect image quality, faces, important subjects and useful space. |
+| Automatic creation | Paste a story and optionally upload photographs. The studio prepares editorial copy, chooses typography and references, prepares images and assembles a variable-length magazine. |
+| Story and photo preparation | Analyse image quality, faces, transparency, subjects and useful space; match photographs to design roles across the full collection. |
+| Local image enhancement | Use small, pinned super-resolution models and automatic subject cutouts, retaining originals and enhancement history. |
 | Editorial identity | Define fonts, colours, spacing, reading sizes and visual direction for a consistent publication. |
 | Reference-based composition | Adapt captured designs to new stories while retaining their typography, layering, image relationships and reading areas. |
 | Creative exploration | Generate and compare alternative concepts and layouts, with bounded repair attempts and recorded model feedback. |
 | Expressive page design | Use cutouts, masks, gradients, outlined or rotated type, text along paths, irregular text flow and image-filled letterforms. Available rendering techniques extend beyond the reference fitter's supported layouts. |
-| Issue assembly | Arrange six stories into a twelve-page magazine, handle front and back covers, choose a varied sequence of admitted designs, and preserve selected scenes during assembly. |
+| Magazine assembly | Allocate pages to the supplied material, retain front/back cover order and facing spreads, and export a reader PDF. The advanced issue workflow also supports a fixed twelve-page edition. |
 | Review and revision | Inspect full spreads and full-resolution detail crops, check source coverage and readability, edit scenes, restore earlier versions and revise individual issue spreads. |
 | Export and traceability | Export PDF proofs and editable scenes; run separate production checks; inspect provider requests, visible responses, usage, estimated costs and recovery history. |
 
@@ -21,19 +23,19 @@ The studio is built around the relationship between photography and typography: 
 
 ```mermaid
 flowchart LR
-    A[Stories and photos] --> B[Identity and references]
-    B --> C[Compose and review]
-    C --> D[Assemble and export]
-    C -->|Revise| C
+    A[Story and optional photos] --> B[Editorial direction and image preparation]
+    B --> C[Adaptive composition and review]
+    C --> D[Magazine preview and PDF]
+    C -->|Repair copy or layout| C
 ```
 
-The reference workflow fits exact story text into measured designs, then checks the rendered result. A design that cannot hold the copy or preserve required image relationships is rejected. AI selection and visual feedback help choose among candidates; editorial approval remains a human decision.
+Automatic creation can paraphrase and condense the story, with a separate factual comparison against the original. The fitter measures actual text, tries compatible photo assignments, prepares image derivatives and recovers through alternate geometry or publication layouts. Original material and editorial changes remain available. When model access fails, the local route retains source text and records the missing model review. Manual workflows remain available for exact-copy experiments.
 
 ## Explore the studio
 
 The application has four work areas:
 
-- **Inputs:** paste or import article text, preview supporting images, then choose a design workflow. Live activity shows preparation and generation progress.
+- **Inputs:** paste or import a story, optionally add photographs, and click **Create magazine**. Manual story and design controls remain available as advanced workflows. Live activity shows preparation and generation progress.
 - **Spread Studio:** choose a focused view for references, candidates, magazine pages, images or the canvas editor.
 - **Logs & Telemetry:** inspect detailed jobs, model requests, usage, estimated costs and recoveries.
 - **Export:** download proofs and scenes, or request a production check.

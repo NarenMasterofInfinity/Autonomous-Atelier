@@ -19,8 +19,8 @@ class StoryInput(StrictModel):
     title: str = Field(min_length=1)
     deck: str = Field(min_length=1)
     body: str = Field(min_length=1)
-    author: str = Field(min_length=1)
-    photos: list[PhotoInput] = Field(min_length=1, max_length=20)
+    author: str = ""
+    photos: list[PhotoInput] = Field(default_factory=list, max_length=20)
 
 
 class PhotoAssessment(StrictModel):
@@ -60,6 +60,21 @@ class UpscaleResult(StrictModel):
     scale: int
     placement: PlacementAssessment
     review_required: bool = True
+
+
+class PreparedImage(StrictModel):
+    id: str
+    project_id: str
+    source_asset_id: str
+    output_asset_id: str
+    backend: str
+    model_sha256: str
+    scale: int
+    width_px: int
+    height_px: int
+    comparison_error: float
+    usable: bool
+    findings: list[str] = Field(default_factory=list)
 
 
 class IngestedStory(StrictModel):

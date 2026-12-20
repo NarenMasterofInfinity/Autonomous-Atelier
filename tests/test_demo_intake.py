@@ -118,6 +118,7 @@ def test_repeated_submission_and_retry_are_scoped_to_local_preparation(store):
 def test_demo_form_saves_once_and_preserves_draft_across_tabs(store):
     draft, images, _ = prepared()
     app = AppTest.from_string(app_source(store.root), default_timeout=20).run()
+    next(r for r in app.radio if r.label == "Workspace step").set_value("Add material").run()
     project = app.sidebar.text_input[0].value
     base = f"intake:{project}:"
     app.session_state[base + "images"] = images
@@ -141,6 +142,7 @@ def test_demo_form_saves_once_and_preserves_draft_across_tabs(store):
     assert next(x for x in app.text_area if x.label == "Story body").value == draft["body"]
     assert len(app.session_state[base + "images"]) == 2
     app.sidebar.text_input[0].set_value("another-demo-project").run()
+    next(r for r in app.radio if r.label == "Workspace step").set_value("Add material").run()
     assert next(x for x in app.text_area if x.label == "Story body").value == ""
     app.sidebar.text_input[0].set_value(project).run()
     assert next(x for x in app.text_area if x.label == "Story body").value == draft["body"]

@@ -21,7 +21,7 @@ from editorial_studio.core.storage import utcnow
 from editorial_studio.creative.models import CompiledConcept, ConceptProposal
 from editorial_studio.design_system.models import PairingCatalog
 from editorial_studio.design_system.system import DesignSystem
-from editorial_studio.photos.models import IngestedStory, PhotoAssessment
+from editorial_studio.photos.models import IngestedStory, PhotoAssessment, PreparedImage
 from editorial_studio.photos.pipeline import png
 from editorial_studio.segmentation.geometry import silhouette_path
 from editorial_studio.segmentation.models import SegmentationResult
@@ -53,6 +53,13 @@ def photo_sources(store, project, story):
         row.cutout_asset_id
         for row in store.list("segmentation", SegmentationResult, project)
         if row.source_asset_id in originals and row.quality.passed
+    )
+    # Only verified, project-scoped derivatives of this story's own assets are executable.
+    permitted = set(result)
+    result.extend(
+        row.output_asset_id
+        for row in store.list("prepared_image", PreparedImage, project)
+        if row.source_asset_id in permitted and row.usable
     )
     return list(dict.fromkeys(result))
 

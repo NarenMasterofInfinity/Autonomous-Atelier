@@ -54,6 +54,8 @@ def render_logs(store: Store, project_id: str):
             "Usage and pricing",
             "Timing",
             "Generated assets",
+            "Image preparation",
+            "Editorial edits",
             "Decision journal",
             "Error and recovery",
         ],
@@ -212,6 +214,56 @@ def render_logs(store: Store, project_id: str):
                     st.json(ref.model_dump())
                 except (OSError, ValueError, KeyError):
                     st.error("Generated asset is unavailable.")
+    elif view == "Image preparation":
+        from editorial_studio.photos.models import PreparedImage
+        from editorial_studio.reference_studio.adaptive import FitEvidence
+
+        prepared = store.list("prepared_image", PreparedImage, project_id)
+        if prepared:
+            key = st.selectbox("Prepared image", [r.id for r in reversed(prepared)])
+            result = next(r for r in prepared if r.id == key)
+            st.json(result.model_dump(mode="json"))
+            columns = st.columns(2)
+            for column, asset, label in zip(
+                columns,
+                [result.source_asset_id, result.output_asset_id],
+                ["Original source", "Enhanced output"],
+                strict=True,
+            ):
+                from io import BytesIO
+
+                from PIL import Image
+
+                image = Image.open(BytesIO(store.read_blob(project_id, asset)))
+                image.thumbnail((700, 700))
+                column.image(image, caption=label, width="stretch")
+        else:
+            st.caption("No local image enhancement was needed or recorded yet.")
+        evidence = store.list("fit_evidence", FitEvidence, project_id)
+        if evidence:
+            key = st.selectbox("Reference fit attempt", [r.id for r in reversed(evidence)])
+            st.json(next(r for r in evidence if r.id == key).model_dump(mode="json"))
+    elif view == "Editorial edits":
+        from editorial_studio.magazine.models import CopyfitRepair, EditorialRevision
+
+        revisions = store.list("editorial_revision", EditorialRevision, project_id)
+        if not revisions:
+            st.caption(
+                "Editorial plans and source comparisons appear after automatic creation begins."
+            )
+        else:
+            key = st.selectbox("Editorial revision", [r.id for r in reversed(revisions)])
+            row = next(r for r in revisions if r.id == key)
+            st.json(row.model_dump(mode="json"))
+            st.download_button(
+                "Download original source",
+                store.read_blob(project_id, row.original_asset_id),
+                file_name="original-story.txt",
+                on_click="ignore",
+            )
+        for repair in store.list("copyfit_repair", CopyfitRepair, project_id):
+            with st.expander("Measured copy repair · " + repair.id[:12]):
+                st.json(repair.model_dump(mode="json"))
     elif view == "Decision journal":
         for event in store.list("event", WorkflowEvent, project_id):
             if event.payload.kind in {"decision", "scene", "stage"}:

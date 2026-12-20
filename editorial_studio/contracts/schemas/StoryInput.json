@@ -37,7 +37,7 @@
   "additionalProperties": false,
   "properties": {
     "author": {
-      "minLength": 1,
+      "default": "",
       "title": "Author",
       "type": "string"
     },
@@ -60,7 +60,6 @@
         "$ref": "#/$defs/PhotoInput"
       },
       "maxItems": 20,
-      "minItems": 1,
       "title": "Photos",
       "type": "array"
     },
@@ -74,9 +73,7 @@
     "id",
     "title",
     "deck",
-    "body",
-    "author",
-    "photos"
+    "body"
   ],
   "title": "StoryInput",
   "type": "object"

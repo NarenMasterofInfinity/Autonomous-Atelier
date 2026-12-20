@@ -14,6 +14,7 @@ from editorial_studio.photos.models import IngestedStory
 from editorial_studio.reference_studio.models import ReferenceComposition
 
 TASKS = {
+    "create_magazine": "Create magazine automatically",
     "ingest_story": "Prepare story and images",
     "build_identity": "Build publication style",
     "build_reference_composition": "Fit editorial references",
@@ -57,31 +58,34 @@ def open_tab(name):
 
 
 def readiness(store, project):
+    from editorial_studio.magazine.models import AutomaticMagazine
+
     stories = store.list("story", IngestedStory, project)
     identities = store.list("identity", ProvisionalIdentity, project)
     compositions = store.list("reference_composition", ReferenceComposition, project)
     spreads = store.list("creative_spread", CreativeSpread, project)
     issues = store.list("issue", IssueResult, project)
+    automatic = store.list("automatic_magazine", AutomaticMagazine, project)
     columns = st.columns(4)
     for column, title, value in zip(
         columns,
         ("Stories", "Supporting images", "Designed spreads", "Magazines"),
         (
             len(stories),
-            sum(len(s.photo_assessment_ids) for s in stories),
+            len({key for s in stories for key in s.photo_assessment_ids}),
             len(spreads),
-            len(issues),
+            len(issues) + len(automatic),
         ),
         strict=True,
     ):
         column.metric(title, value)
     if not stories:
         st.info(
-            "Start by adding one article and its supporting images below, or load the sample story. Saving and image analysis run locally."
+            "Paste your story and optionally add photographs below. Create magazine prepares the editorial direction and pages automatically."
         )
     elif not identities:
         st.info(
-            "Your material is ready. Create a publication style below, then choose how to design your spread."
+            "Your material is ready. Use Create magazine for automatic design, or open Design for manual controls."
         )
     elif not compositions and not spreads:
         st.info("Text, images and a publication style are ready. Choose a design workflow below.")
@@ -132,6 +136,12 @@ def live_activity(store, project):
                         )
                         st.caption(label)
                     if job.status == "running":
+                        if job.kind == "create_magazine":
+                            from editorial_studio.magazine.models import MagazineProgress
+
+                            progress = store.get("magazine_progress", job.id, MagazineProgress)
+                            if progress:
+                                st.caption(progress.phase + " · " + progress.detail)
                         with store.connection() as db:
                             row = db.execute(
                                 "SELECT kind,payload FROM records WHERE project_id=? AND kind IN ('tool','call') AND (json_extract(payload,'$.run_id')=? OR substr(json_extract(payload,'$.run_id'),1,?)=?) ORDER BY updated_at DESC LIMIT 1",

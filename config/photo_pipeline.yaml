@@ -12,3 +12,11 @@ upscaler:
   scale: 2
   path: data/models/FSRCNN_x2.pb
   sha256: 366b33f0084c7b3f2bf6724f0a2c77bca94fcec9d7b6d72389d330073b380d5c
+restoration:
+  backend: realesr-general-x4v3
+  path: data/models/realesr-general-x4v3.pth
+  sha256: 8dc7edb9ac80ccdc30c3a5dca6616509367f05fbc184ad95b731f05bece96292
+  tile_size: 192
+  tile_padding: 36
+  threads: 4
+  max_output_pixels: 24000000

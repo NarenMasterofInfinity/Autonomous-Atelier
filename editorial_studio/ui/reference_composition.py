@@ -69,6 +69,7 @@ def reference_composition_inputs(store, project):
                         identity_id=identity,
                         reference_ids=selected,
                         art_director=art_director,
+                        adaptive=True,
                     ),
                 )
             )
@@ -100,6 +101,39 @@ def render_reference_compositions(store, project):
             st.info(
                 "No reference fits this story under the readability and scale constraints. No winner was selected."
             )
+            st.caption(
+                "Automatic magazine creation can edit the copy, prepare images and choose a different composition using this saved material."
+            )
+            if st.button("Automatically adapt this story", key="recover-composition-" + result.id):
+                import base64
+
+                from editorial_studio.content.ledger import digest
+                from editorial_studio.core.jobs import CreateMagazineCommand
+                from editorial_studio.creative.compiler import story_sources
+                from editorial_studio.photos.models import PhotoAssessment, PhotoInput
+
+                story = store.get("story", result.story_id, IngestedStory)
+                text = "\n\n".join(d.text for _, d in story_sources(store, project, story))
+                photos = [
+                    store.get("photo", key, PhotoAssessment) for key in story.photo_assessment_ids
+                ]
+                payload = CreateMagazineCommand(
+                    text=text,
+                    photos=[
+                        PhotoInput(
+                            filename=f"photo-{i}.png",
+                            data_base64=base64.b64encode(
+                                store.read_blob(project, p.source_asset_id)
+                            ).decode(),
+                            source_uri=p.source_uri,
+                            credit=p.credit,
+                        )
+                        for i, p in enumerate(photos)
+                    ],
+                )
+                key = "magazine-" + digest(project + payload.model_dump_json())[:32]
+                Queue(store).submit_once(Command(id=key, project_id=project, payload=payload))
+                st.success("Automatic magazine queued. Follow Workspace activity for progress.")
         else:
             display = st.radio(
                 "Composition view",

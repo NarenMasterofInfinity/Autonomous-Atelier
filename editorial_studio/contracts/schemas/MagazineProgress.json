@@ -1,0 +1,39 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "completed_spreads": {
+      "default": 0,
+      "title": "Completed Spreads",
+      "type": "integer"
+    },
+    "detail": {
+      "title": "Detail",
+      "type": "string"
+    },
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "phase": {
+      "title": "Phase",
+      "type": "string"
+    },
+    "planned_spreads": {
+      "default": 0,
+      "title": "Planned Spreads",
+      "type": "integer"
+    },
+    "project_id": {
+      "title": "Project Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "project_id",
+    "phase",
+    "detail"
+  ],
+  "title": "MagazineProgress",
+  "type": "object"
+}
