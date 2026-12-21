@@ -1,0 +1,333 @@
+{
+  "publication": true,
+  "writing": "create",
+  "concept": "Orbit",
+  "direction": "Midnight blue and warm ivory carry the eye from the lights on the launch pad to the reflection in the visor and the distant stars.",
+  "spreads": [
+    {
+      "role": "Departure",
+      "heading": "Orbit",
+      "purpose": "Begin at the launch pad and establish the question that guides the sequence.",
+      "blocks": [
+        0
+      ],
+      "photos": [
+        0
+      ],
+      "scene": {
+        "name": "Across the night sky",
+        "reason": "A continuous, enlarged title occupies the sky beside the rocket; the question leads the copy below.",
+        "paper": "#111d35",
+        "layers": [
+          {
+            "kind": "photo",
+            "x": 0.0,
+            "y": 0.0,
+            "w": 100.0,
+            "h": 100.0,
+            "color": "#ffffff",
+            "font": "sans",
+            "size": 1.0,
+            "align": "left",
+            "opacity": 1.0,
+            "label": "",
+            "zoom": 1.3,
+            "anchorX": 100.0,
+            "anchorY": 100.0,
+            "fade": "none",
+            "feather": 1.0
+          },
+          {
+            "kind": "title",
+            "runs": [
+              {
+                "take": 5,
+                "x": 40.0,
+                "y": 5.0,
+                "w": 58.0,
+                "h": 40.0,
+                "font": "serif",
+                "color": "#fffaf0",
+                "size": 22.0,
+                "align": "left",
+                "tracking": -0.04,
+                "leading": 1.0,
+                "weight": 400,
+                "turn": "flat",
+                "art": {
+                  "curve": 0.0,
+                  "ink": "solid",
+                  "drawn": false,
+                  "width": 1.0,
+                  "cutout": []
+                }
+              }
+            ]
+          },
+          {
+            "kind": "body",
+            "runs": [
+              {
+                "take": 10,
+                "x": 56.0,
+                "y": 49.0,
+                "w": 37.0,
+                "h": 19.0,
+                "font": "serif",
+                "color": "#fffaf0",
+                "size": 3.0,
+                "align": "left",
+                "tracking": -0.015,
+                "leading": 1.15,
+                "weight": 400,
+                "turn": "flat"
+              },
+              {
+                "take": 100,
+                "x": 56.0,
+                "y": 67.45,
+                "w": 36.0,
+                "h": 21.0,
+                "font": "sans",
+                "color": "#fffaf0",
+                "size": 2.0,
+                "align": "left",
+                "tracking": 0.0,
+                "leading": 1.4,
+                "weight": 400,
+                "turn": "flat"
+              }
+            ]
+          }
+        ]
+      },
+      "text": "Launch night. What does home look like from up there? From the ground, the question has a shape: a narrow vehicle held upright against a wide, dark sky."
+    },
+    {
+      "role": "Encounter",
+      "heading": "Home",
+      "purpose": "Bring the question down to the scale of a face and a helmet.",
+      "blocks": [],
+      "photos": [
+        1
+      ],
+      "scene": {
+        "name": "The visor",
+        "reason": "The portrait keeps its soft transition into paper. A gently arched heading echoes the helmet, while the opening sentence sets a quieter reading rhythm.",
+        "paper": "#f2eee5",
+        "layers": [
+          {
+            "kind": "photo",
+            "x": 0.0,
+            "y": 0.0,
+            "w": 59.0,
+            "h": 100.0,
+            "color": "#ffffff",
+            "font": "sans",
+            "size": 1.0,
+            "align": "left",
+            "opacity": 1.0,
+            "label": "",
+            "zoom": 1.0,
+            "anchorX": 50.0,
+            "anchorY": 50.0,
+            "fade": "right",
+            "feather": 28.0
+          },
+          {
+            "kind": "title",
+            "runs": [
+              {
+                "take": 4,
+                "x": 58.0,
+                "y": 13.0,
+                "w": 38.0,
+                "h": 24.0,
+                "font": "serif",
+                "color": "#172237",
+                "size": 10.0,
+                "align": "left",
+                "tracking": -0.035,
+                "leading": 1.0,
+                "weight": 400,
+                "turn": "flat",
+                "art": {
+                  "curve": 8.0,
+                  "ink": "solid",
+                  "drawn": false,
+                  "width": 1.0,
+                  "cutout": []
+                }
+              }
+            ]
+          },
+          {
+            "kind": "body",
+            "runs": [
+              {
+                "take": 8,
+                "x": 60.0,
+                "y": 46.0,
+                "w": 34.0,
+                "h": 13.0,
+                "font": "serif",
+                "color": "#172237",
+                "size": 3.0,
+                "align": "left",
+                "tracking": -0.015,
+                "leading": 1.15,
+                "weight": 400,
+                "turn": "flat"
+              },
+              {
+                "take": 100,
+                "x": 60.0,
+                "y": 61.0,
+                "w": 34.0,
+                "h": 23.0,
+                "font": "sans",
+                "color": "#172237",
+                "size": 2.05,
+                "align": "left",
+                "tracking": 0.0,
+                "leading": 1.4,
+                "weight": 400,
+                "turn": "flat"
+              }
+            ]
+          }
+        ]
+      },
+      "text": "A face above the seal of the suit. Beside it, the helmet\u2019s dark visor catches the light: a small surface turned toward a vast view."
+    },
+    {
+      "role": "Distance",
+      "heading": "Up there",
+      "purpose": "End in open space, letting the original question remain unresolved.",
+      "blocks": [],
+      "photos": [
+        2
+      ],
+      "scene": {
+        "name": "Scattered light",
+        "reason": "The field remains immersive, with the opening thought enlarged in the dark area and the remaining copy set as a quiet continuation.",
+        "paper": "#05070a",
+        "layers": [
+          {
+            "kind": "photo",
+            "x": 0.0,
+            "y": 0.0,
+            "w": 100.0,
+            "h": 100.0,
+            "color": "#ffffff",
+            "font": "sans",
+            "size": 1.0,
+            "align": "left",
+            "opacity": 1.0,
+            "label": "",
+            "zoom": 1.0,
+            "anchorX": 50.0,
+            "anchorY": 50.0,
+            "fade": "left",
+            "feather": 55.0
+          },
+          {
+            "kind": "title",
+            "x": 6.0,
+            "y": 12.0,
+            "w": 41.0,
+            "h": 20.0,
+            "color": "#f6f3eb",
+            "font": "serif",
+            "size": 8.0,
+            "align": "left",
+            "opacity": 1.0,
+            "label": ""
+          },
+          {
+            "kind": "body",
+            "runs": [
+              {
+                "take": 7,
+                "x": 6.0,
+                "y": 48.0,
+                "w": 36.0,
+                "h": 13.0,
+                "font": "serif",
+                "color": "#f6f3eb",
+                "size": 3.0,
+                "align": "left",
+                "tracking": -0.015,
+                "leading": 1.15,
+                "weight": 400,
+                "turn": "flat"
+              },
+              {
+                "take": 100,
+                "x": 6.0,
+                "y": 63.0,
+                "w": 35.0,
+                "h": 24.0,
+                "font": "sans",
+                "color": "#f6f3eb",
+                "size": 2.05,
+                "align": "left",
+                "tracking": 0.0,
+                "leading": 1.4,
+                "weight": 400,
+                "turn": "flat"
+              }
+            ]
+          }
+        ]
+      },
+      "text": "Against this field, the question changes scale. Home is not visible here; the image offers no point to return to, only light scattered through the dark."
+    }
+  ],
+  "model": "gpt-6.1-terra",
+  "effort": "medium",
+  "attempts": [
+    {
+      "model": "gpt-6.1-terra",
+      "input": 4341,
+      "output": 2481,
+      "estimate": 0.016746,
+      "status": "ready"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "input": 9270,
+      "output": 2664,
+      "estimate": 0.02259,
+      "status": "ready"
+    }
+  ],
+  "input": 13611,
+  "output": 5145,
+  "estimate": 0.039335999999999996,
+  "references": [
+    "citizen-09",
+    "413-04",
+    "guggenheim-03"
+  ],
+  "printReview": {
+    "assessment": "The photographs and crops are strong. The revisions give the opening greater presence and bring more hierarchy and rhythm to the reading copy.",
+    "edited": [
+      0,
+      1,
+      2
+    ]
+  },
+  "theme": {
+    "heading": "serif",
+    "lead": "serif",
+    "reading": "sans",
+    "palette": [
+      "#111d35",
+      "#f2eee5",
+      "#05070a",
+      "#fffaf0",
+      "#172237"
+    ]
+  }
+}

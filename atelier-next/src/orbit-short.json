@@ -1,0 +1,1048 @@
+{
+  "book": {
+    "title": "Orbit",
+    "photos": [
+      {
+        "name": "rocket.jpg",
+        "url": "/sample/rocket.jpg"
+      },
+      {
+        "name": "astronaut.png",
+        "url": "/sample/astronaut.png"
+      },
+      {
+        "name": "hubble_deep_field.jpg",
+        "url": "/sample/hubble_deep_field.jpg"
+      }
+    ],
+    "story": "Launch night. What does home look like from up there?"
+  },
+  "trial": {
+    "exploration": true,
+    "beats": [
+      {
+        "role": "opening",
+        "heading": "Orbit",
+        "purpose": "Begin on the ground, looking up.",
+        "blocks": [
+          0
+        ],
+        "photos": [
+          0
+        ],
+        "text": "Launch night. On the pad, a rocket stands between towers, lit from below. From here, the sky is a destination. From up there, what does home look like?"
+      },
+      {
+        "role": "portrait",
+        "heading": "A face, a visor",
+        "purpose": "Bring the question down to a human scale.",
+        "blocks": [],
+        "photos": [
+          1
+        ],
+        "text": "A face meets the camera; a dark visor catches the light. Between a person and the sky is a shell made to travel."
+      },
+      {
+        "role": "closing",
+        "heading": "Farther still",
+        "purpose": "Let the distant field sharpen the question of home.",
+        "blocks": [],
+        "photos": [
+          2
+        ],
+        "text": "This distant field is not a view of home. The farther the eye travels, the harder it is to point back."
+      }
+    ],
+    "directions": [
+      {
+        "name": "The Distance Between",
+        "language": "A pale, spacious essay borrows the reference\u2019s dialogue of image and open field; a fine orbital loop changes from a horizon to a frame.",
+        "scenes": [
+          {
+            "name": "The pad at night",
+            "reason": "The rocket sits across an expanse from the question, with a thin arc carrying the eye between them.",
+            "paper": "#EEE3DF",
+            "layers": [
+              {
+                "kind": "photo",
+                "x": 54.0,
+                "y": 7.0,
+                "w": 40.0,
+                "h": 40.0,
+                "color": "#FFFFFF",
+                "font": "sans",
+                "size": 1.0,
+                "align": "left",
+                "opacity": 1.0,
+                "label": ""
+              },
+              {
+                "kind": "title",
+                "x": 5.0,
+                "y": 10.0,
+                "w": 39.0,
+                "h": 18.0,
+                "color": "#202938",
+                "font": "serif",
+                "size": 8.0,
+                "align": "left",
+                "opacity": 1.0,
+                "label": ""
+              },
+              {
+                "kind": "body",
+                "x": 5.0,
+                "y": 51.0,
+                "w": 38.0,
+                "h": 29.0,
+                "color": "#202938",
+                "font": "sans",
+                "size": 1.9,
+                "align": "left",
+                "opacity": 1.0,
+                "label": ""
+              },
+              {
+                "kind": "path",
+                "x": 48.0,
+                "y": 53.0,
+                "w": 47.0,
+                "h": 32.0,
+                "d": "M 3 49 C 17 5 77 3 96 48 C 83 91 25 99 3 49",
+                "color": "#5C6570",
+                "stroke": 0.8,
+                "filled": false,
+                "opacity": 0.8
+              },
+              {
+                "kind": "circle",
+                "x": 89.0,
+                "y": 67.0,
+                "w": 1.0,
+                "h": 1.5,
+                "color": "#C16D4E",
+                "font": "sans",
+                "size": 1.0,
+                "align": "left",
+                "opacity": 1.0,
+                "label": ""
+              },
+              {
+                "kind": "rule",
+                "x": 5.0,
+                "y": 43.0,
+                "w": 12.0,
+                "h": 0.25,
+                "color": "#202938",
+                "font": "sans",
+                "size": 1.0,
+                "align": "left",
+                "opacity": 1.0,
+                "label": ""
+              }
+            ]
+          },
+          {
+            "name": "The human interval",
+            "reason": "The portrait moves left while the loop opens into a partial frame around the words.",
+            "paper": "#EEE3DF",
+            "layers": [
+              {
+                "kind": "photo",
+                "x": 5.0,
+                "y": 13.0,
+                "w": 36.0,
+                "h": 54.0,
+                "color": "#FFFFFF",
+                "font": "sans",
+                "size": 1.0,
+                "align": "left",
+                "opacity": 1.0,
+                "label": ""
+              },
+              {
+                "kind": "title",
+                "x": 55.0,
+                "y": 12.0,
+                "w": 38.0,
+                "h": 24.0,
+                "color": "#202938",
+                "font": "serif",
+                "size": 5.2,
+                "align": "left",
+                "opacity": 1.0,
+                "label": ""
+              },
+              {
+                "kind": "body",
+                "x": 55.0,
+                "y": 51.0,
+                "w": 37.0,
+                "h": 25.0,
+                "color": "#202938",
+                "font": "sans",
+                "size": 1.9,
+                "align": "left",
+                "opacity": 1.0,
+                "label": ""
+              },
+              {
+                "kind": "path",
+                "x": 52.0,
+                "y": 40.0,
+                "w": 43.0,
+                "h": 45.0,
+                "d": "M 4 14 C 0 60 23 97 53 97 C 79 97 96 78 98 55",
+                "color": "#5C6570",
+                "stroke": 0.8,
+                "filled": false,
+                "opacity": 0.8
+              },
+              {
+                "kind": "circle",
+                "x": 40.5,
+                "y": 74.0,
+                "w": 1.0,
+                "h": 1.5,
+                "color": "#C16D4E",
+                "font": "sans",
+                "size": 1.0,
+                "align": "left",
+                "opacity": 1.0,
+                "label": ""
+              },
+              {
+                "kind": "rule",
+                "x": 5.0,
+                "y": 80.0,
+                "w": 17.0,
+                "h": 0.25,
+                "color": "#202938",
+                "font": "sans",
+                "size": 1.0,
+                "align": "left",
+                "opacity": 1.0,
+                "label": ""
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Night Suit",
+        "language": "Launch-pad darkness meets the astronaut\u2019s orange suit and oversized poster lettering; the image-filled opening word becomes a bright trajectory on the page turn.",
+        "scenes": [
+          {
+            "name": "Sky in the word",
+            "reason": "The launch photograph occupies the right page and fills the enormous title on the left.",
+            "paper": "#101928",
+            "layers": [
+              {
+                "kind": "block",
+                "x": 0.0,
+                "y": 0.0,
+                "w": 50.0,
+                "h": 43.0,
+                "color": "#F1E8D6",
+                "font": "sans",
+                "size": 1.0,
+                "align": "left",
+                "opacity": 1.0,
+                "label": ""
+              },
+              {
+                "kind": "photo",
+                "x": 54.0,
+                "y": 0.0,
+                "w": 46.0,
+                "h": 70.0,
+                "color": "#FFFFFF",
+                "font": "sans",
+                "size": 1.0,
+                "align": "left",
+                "opacity": 1.0,
+                "label": ""
+              },
+              {
+                "kind": "title",
+                "runs": [
+                  {
+                    "take": 5,
+                    "x": 3.0,
+                    "y": 9.0,
+                    "w": 44.0,
+                    "h": 25.0,
+                    "font": "poster",
+                    "color": "#17263D",
+                    "size": 11.0,
+                    "align": "left",
+                    "tracking": -0.04,
+                    "leading": 1.0,
+                    "weight": 400,
+                    "turn": "flat",
+                    "art": {
+                      "curve": 0.0,
+                      "ink": "photo",
+                      "drawn": false,
+                      "width": 1.0,
+                      "cutout": []
+                    }
+                  }
+                ]
+              },
+              {
+                "kind": "body",
+                "x": 5.0,
+                "y": 54.0,
+                "w": 38.0,
+                "h": 30.0,
+                "color": "#F8F1E5",
+                "font": "sans",
+                "size": 1.9,
+                "align": "left",
+                "opacity": 1.0,
+                "label": ""
+              },
+              {
+                "kind": "rule",
+                "x": 54.0,
+                "y": 78.0,
+                "w": 38.0,
+                "h": 0.6,
+                "color": "#ED6D38",
+                "font": "sans",
+                "size": 1.0,
+                "align": "left",
+                "opacity": 1.0,
+                "label": ""
+              },
+              {
+                "kind": "circle",
+                "x": 91.0,
+                "y": 77.0,
+                "w": 1.5,
+                "h": 2.25,
+                "color": "#ED6D38",
+                "font": "sans",
+                "size": 1.0,
+                "align": "left",
+                "opacity": 1.0,
+                "label": ""
+              }
+            ]
+          },
+          {
+            "name": "The suit and the sky",
+            "reason": "The portrait anchors the left page while a large, condensed heading rises against the dark right page.",
+            "paper": "#101928",
+            "layers": [
+              {
+                "kind": "photo",
+                "x": 4.0,
+                "y": 8.0,
+                "w": 36.0,
+                "h": 54.0,
+                "color": "#FFFFFF",
+                "font": "sans",
+                "size": 1.0,
+                "align": "left",
+                "opacity": 1.0,
+                "label": ""
+              },
+              {
+                "kind": "title",
+                "x": 55.0,
+                "y": 7.0,
+                "w": 40.0,
+                "h": 32.0,
+                "color": "#F8F1E5",
+                "font": "poster",
+                "size": 6.2,
+                "align": "left",
+                "opacity": 1.0,
+                "label": ""
+              },
+              {
+                "kind": "body",
+                "x": 55.0,
+                "y": 52.0,
+                "w": 37.0,
+                "h": 26.0,
+                "color": "#F8F1E5",
+                "font": "sans",
+                "size": 1.9,
+                "align": "left",
+                "opacity": 1.0,
+                "label": ""
+              },
+              {
+                "kind": "path",
+                "x": 5.0,
+                "y": 69.0,
+                "w": 38.0,
+                "h": 19.0,
+                "d": "M 1 89 C 25 90 53 70 67 37 C 75 20 86 10 98 9",
+                "color": "#ED6D38",
+                "stroke": 2.0,
+                "filled": false,
+                "opacity": 1.0
+              },
+              {
+                "kind": "circle",
+                "x": 41.5,
+                "y": 69.0,
+                "w": 1.4,
+                "h": 2.1,
+                "color": "#ED6D38",
+                "font": "sans",
+                "size": 1.0,
+                "align": "left",
+                "opacity": 1.0,
+                "label": ""
+              },
+              {
+                "kind": "rule",
+                "x": 55.0,
+                "y": 45.0,
+                "w": 13.0,
+                "h": 0.5,
+                "color": "#ED6D38",
+                "font": "sans",
+                "size": 1.0,
+                "align": "left",
+                "opacity": 1.0,
+                "label": ""
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "A Question in Flight",
+        "language": "The rocket\u2019s vertical climb breaks the title into ascending steps; on the turn, its trajectory becomes an open loop beside the portrait.",
+        "scenes": [
+          {
+            "name": "A word lifting off",
+            "reason": "A compact launch image holds the left page while the title climbs in three oversized pieces on the right.",
+            "paper": "#F4CC9F",
+            "layers": [
+              {
+                "kind": "photo",
+                "x": 5.0,
+                "y": 7.0,
+                "w": 37.0,
+                "h": 48.0,
+                "color": "#FFFFFF",
+                "font": "sans",
+                "size": 1.0,
+                "align": "left",
+                "opacity": 1.0,
+                "label": ""
+              },
+              {
+                "kind": "title",
+                "runs": [
+                  {
+                    "take": 1,
+                    "x": 56.0,
+                    "y": 5.0,
+                    "w": 19.0,
+                    "h": 22.0,
+                    "font": "poster",
+                    "color": "#8C2E22",
+                    "size": 12.0,
+                    "align": "left",
+                    "tracking": -0.04,
+                    "leading": 1.0,
+                    "weight": 400,
+                    "turn": "flat"
+                  },
+                  {
+                    "take": 1,
+                    "x": 72.0,
+                    "y": 28.0,
+                    "w": 14.0,
+                    "h": 20.0,
+                    "font": "poster",
+                    "color": "#8C2E22",
+                    "size": 10.0,
+                    "align": "left",
+                    "tracking": -0.04,
+                    "leading": 1.0,
+                    "weight": 400,
+                    "turn": "flat"
+                  },
+                  {
+                    "take": 3,
+                    "x": 57.0,
+                    "y": 50.0,
+                    "w": 37.0,
+                    "h": 24.0,
+                    "font": "poster",
+                    "color": "#8C2E22",
+                    "size": 10.0,
+                    "align": "left",
+                    "tracking": -0.04,
+                    "leading": 1.0,
+                    "weight": 400,
+                    "turn": "flat"
+                  }
+                ]
+              },
+              {
+                "kind": "body",
+                "x": 5.0,
+                "y": 63.0,
+                "w": 38.0,
+                "h": 29.0,
+                "color": "#29231F",
+                "font": "sans",
+                "size": 1.9,
+                "align": "left",
+                "opacity": 1.0,
+                "label": ""
+              },
+              {
+                "kind": "path",
+                "x": 53.0,
+                "y": 78.0,
+                "w": 42.0,
+                "h": 13.0,
+                "d": "M 2 80 C 26 95 69 95 97 15",
+                "color": "#8C2E22",
+                "stroke": 2.0,
+                "filled": false,
+                "opacity": 1.0
+              },
+              {
+                "kind": "circle",
+                "x": 92.0,
+                "y": 79.0,
+                "w": 1.5,
+                "h": 2.25,
+                "color": "#8C2E22",
+                "font": "sans",
+                "size": 1.0,
+                "align": "left",
+                "opacity": 1.0,
+                "label": ""
+              }
+            ]
+          },
+          {
+            "name": "An open circuit",
+            "reason": "The portrait shifts to the upper right; an open loop occupies the space left by the departing title.",
+            "paper": "#F4CC9F",
+            "layers": [
+              {
+                "kind": "photo",
+                "x": 64.0,
+                "y": 8.0,
+                "w": 27.0,
+                "h": 40.5,
+                "color": "#FFFFFF",
+                "font": "sans",
+                "size": 1.0,
+                "align": "left",
+                "opacity": 1.0,
+                "label": ""
+              },
+              {
+                "kind": "title",
+                "x": 5.0,
+                "y": 10.0,
+                "w": 39.0,
+                "h": 30.0,
+                "color": "#8C2E22",
+                "font": "poster",
+                "size": 6.0,
+                "align": "left",
+                "opacity": 1.0,
+                "label": ""
+              },
+              {
+                "kind": "body",
+                "x": 55.0,
+                "y": 61.0,
+                "w": 38.0,
+                "h": 27.0,
+                "color": "#29231F",
+                "font": "sans",
+                "size": 1.9,
+                "align": "left",
+                "opacity": 1.0,
+                "label": ""
+              },
+              {
+                "kind": "path",
+                "x": 6.0,
+                "y": 47.0,
+                "w": 37.0,
+                "h": 38.0,
+                "d": "M 83 13 C 58 0 15 12 9 46 C 3 78 37 98 68 86 C 84 80 93 67 94 55",
+                "color": "#8C2E22",
+                "stroke": 1.7,
+                "filled": false,
+                "opacity": 1.0
+              },
+              {
+                "kind": "circle",
+                "x": 39.5,
+                "y": 66.0,
+                "w": 1.5,
+                "h": 2.25,
+                "color": "#8C2E22",
+                "font": "sans",
+                "size": 1.0,
+                "align": "left",
+                "opacity": 1.0,
+                "label": ""
+              },
+              {
+                "kind": "rule",
+                "x": 55.0,
+                "y": 54.0,
+                "w": 12.0,
+                "h": 0.4,
+                "color": "#8C2E22",
+                "font": "sans",
+                "size": 1.0,
+                "align": "left",
+                "opacity": 1.0,
+                "label": ""
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "writing": "create",
+    "model": "gpt-6.1-terra",
+    "effort": "medium",
+    "attempts": [
+      {
+        "model": "gpt-6.1-terra",
+        "input": 4291,
+        "output": 5503,
+        "estimate": 0.031806,
+        "status": "ready"
+      }
+    ],
+    "input": 4291,
+    "output": 5503,
+    "estimate": 0.031806,
+    "source": "7962ac0ab7953f1f399cc8857745dec1c12ab2f628d3b85cbf9db12821cbaf16",
+    "references": [
+      "citizen-09",
+      "413-04",
+      "guggenheim-03"
+    ],
+    "verdict": {
+      "selected": 1,
+      "reason": "The dark launch-night palette and photograph-filled title give the opening a distinct identity, while the astronaut\u2019s portrait and orange trajectory carry it into the next spread.",
+      "observations": [
+        {
+          "index": 0,
+          "strength": "The curved line around the interior text echoes the astronaut\u2019s visor without obscuring the words.",
+          "weakness": "The eye-shaped orbit on the opening spread begins at the central fold, where its point could disappear into the binding."
+        },
+        {
+          "index": 1,
+          "strength": "Launch-tower silhouettes inside \u201cOrbit\u201d connect the title directly to the photograph beside it.",
+          "weakness": "The interior heading abandons the photographic lettering, leaving the opening\u2019s most distinctive idea behind."
+        },
+        {
+          "index": 2,
+          "strength": "The red trajectory curves across both spreads suggest movement and give the warm pages continuity.",
+          "weakness": "Breaking \u201cOrbit\u201d into widely separated pieces makes the title difficult to read before the opening text."
+        }
+      ],
+      "model": "gpt-6.1-terra",
+      "effort": "medium",
+      "attempts": [
+        {
+          "model": "gpt-6.1-terra",
+          "input": 11265,
+          "output": 280,
+          "estimate": 0.012665,
+          "status": "ready"
+        }
+      ],
+      "input": 11265,
+      "output": 280,
+      "estimate": 0.012665
+    }
+  },
+  "plan": {
+    "source": "7962ac0ab7953f1f399cc8857745dec1c12ab2f628d3b85cbf9db12821cbaf16",
+    "writing": "create",
+    "publication": true,
+    "concept": "Night Suit",
+    "direction": "Launch-pad darkness meets the astronaut\u2019s orange suit and oversized poster lettering; the image-filled opening word becomes a bright trajectory on the page turn.",
+    "spreads": [
+      {
+        "role": "opening",
+        "heading": "Orbit",
+        "purpose": "Begin on the ground, looking up.",
+        "blocks": [
+          0
+        ],
+        "photos": [
+          0
+        ],
+        "text": "Launch night. On the pad, a rocket stands between towers, lit from below. From here, the sky is a destination. From up there, what does home look like?",
+        "scene": {
+          "name": "Sky in the word",
+          "reason": "The launch photograph occupies the right page and fills the enormous title on the left.",
+          "paper": "#101928",
+          "layers": [
+            {
+              "kind": "block",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 50.0,
+              "h": 43.0,
+              "color": "#F1E8D6",
+              "font": "sans",
+              "size": 1.0,
+              "align": "left",
+              "opacity": 1.0,
+              "label": ""
+            },
+            {
+              "kind": "photo",
+              "x": 54.0,
+              "y": 0.0,
+              "w": 46.0,
+              "h": 70.0,
+              "color": "#FFFFFF",
+              "font": "sans",
+              "size": 1.0,
+              "align": "left",
+              "opacity": 1.0,
+              "label": ""
+            },
+            {
+              "kind": "title",
+              "runs": [
+                {
+                  "take": 5,
+                  "x": 3.0,
+                  "y": 9.0,
+                  "w": 44.0,
+                  "h": 25.0,
+                  "font": "poster",
+                  "color": "#17263D",
+                  "size": 11.0,
+                  "align": "left",
+                  "tracking": -0.04,
+                  "leading": 1.0,
+                  "weight": 400,
+                  "turn": "flat",
+                  "art": {
+                    "curve": 0.0,
+                    "ink": "photo",
+                    "drawn": false,
+                    "width": 1.0,
+                    "cutout": []
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "body",
+              "x": 5.0,
+              "y": 54.0,
+              "w": 38.0,
+              "h": 30.0,
+              "color": "#F8F1E5",
+              "font": "sans",
+              "size": 1.9,
+              "align": "left",
+              "opacity": 1.0,
+              "label": ""
+            },
+            {
+              "kind": "rule",
+              "x": 54.0,
+              "y": 78.0,
+              "w": 38.0,
+              "h": 0.6,
+              "color": "#ED6D38",
+              "font": "sans",
+              "size": 1.0,
+              "align": "left",
+              "opacity": 1.0,
+              "label": ""
+            },
+            {
+              "kind": "circle",
+              "x": 91.0,
+              "y": 77.0,
+              "w": 1.5,
+              "h": 2.25,
+              "color": "#ED6D38",
+              "font": "sans",
+              "size": 1.0,
+              "align": "left",
+              "opacity": 1.0,
+              "label": ""
+            }
+          ]
+        }
+      },
+      {
+        "role": "portrait",
+        "heading": "A face, a visor",
+        "purpose": "Bring the question down to a human scale.",
+        "blocks": [],
+        "photos": [
+          1
+        ],
+        "text": "A face meets the camera; a dark visor catches the light. Between a person and the sky is a shell made to travel.",
+        "scene": {
+          "name": "The suit and the sky",
+          "reason": "The portrait anchors the left page while a large, condensed heading rises against the dark right page.",
+          "paper": "#101928",
+          "layers": [
+            {
+              "kind": "photo",
+              "x": 4.0,
+              "y": 8.0,
+              "w": 36.0,
+              "h": 54.0,
+              "color": "#FFFFFF",
+              "font": "sans",
+              "size": 1.0,
+              "align": "left",
+              "opacity": 1.0,
+              "label": ""
+            },
+            {
+              "kind": "title",
+              "x": 55.0,
+              "y": 7.0,
+              "w": 40.0,
+              "h": 32.0,
+              "color": "#F8F1E5",
+              "font": "poster",
+              "size": 6.2,
+              "align": "left",
+              "opacity": 1.0,
+              "label": ""
+            },
+            {
+              "kind": "body",
+              "x": 55.0,
+              "y": 52.0,
+              "w": 37.0,
+              "h": 26.0,
+              "color": "#F8F1E5",
+              "font": "sans",
+              "size": 1.9,
+              "align": "left",
+              "opacity": 1.0,
+              "label": ""
+            },
+            {
+              "kind": "path",
+              "x": 5.0,
+              "y": 69.0,
+              "w": 38.0,
+              "h": 19.0,
+              "d": "M 1 89 C 25 90 53 70 67 37 C 75 20 86 10 98 9",
+              "color": "#ED6D38",
+              "stroke": 2.0,
+              "filled": false,
+              "opacity": 1.0
+            },
+            {
+              "kind": "circle",
+              "x": 41.5,
+              "y": 69.0,
+              "w": 1.4,
+              "h": 2.1,
+              "color": "#ED6D38",
+              "font": "sans",
+              "size": 1.0,
+              "align": "left",
+              "opacity": 1.0,
+              "label": ""
+            },
+            {
+              "kind": "rule",
+              "x": 55.0,
+              "y": 45.0,
+              "w": 13.0,
+              "h": 0.5,
+              "color": "#ED6D38",
+              "font": "sans",
+              "size": 1.0,
+              "align": "left",
+              "opacity": 1.0,
+              "label": ""
+            }
+          ]
+        }
+      },
+      {
+        "role": "closing",
+        "heading": "Farther still",
+        "purpose": "Let the distant field sharpen the question of home.",
+        "blocks": [],
+        "photos": [
+          2
+        ],
+        "text": "This distant field is not a view of home. The farther the eye travels, the harder it is to point back.",
+        "scene": {
+          "name": "The distant field",
+          "reason": "The star field fills both the left page and the closing words, returning to the opening\u2019s photographic lettering. A descending orange trajectory ends in open space.",
+          "paper": "#101928",
+          "layers": [
+            {
+              "kind": "photo",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 50.0,
+              "h": 78.0,
+              "color": "#FFFFFF",
+              "font": "sans",
+              "size": 1.0,
+              "align": "left",
+              "opacity": 1.0,
+              "label": ""
+            },
+            {
+              "kind": "block",
+              "x": 54.0,
+              "y": 0.0,
+              "w": 46.0,
+              "h": 43.0,
+              "color": "#F1E8D6",
+              "font": "sans",
+              "size": 1.0,
+              "align": "left",
+              "opacity": 1.0,
+              "label": ""
+            },
+            {
+              "kind": "title",
+              "runs": [
+                {
+                  "take": 1,
+                  "x": 57.0,
+                  "y": 5.0,
+                  "w": 39.0,
+                  "h": 15.0,
+                  "font": "poster",
+                  "color": "#17263D",
+                  "size": 6.5,
+                  "align": "left",
+                  "tracking": -0.04,
+                  "leading": 1.0,
+                  "weight": 400,
+                  "turn": "flat",
+                  "art": {
+                    "curve": 0.0,
+                    "ink": "photo",
+                    "drawn": false,
+                    "width": 1.0,
+                    "cutout": []
+                  }
+                },
+                {
+                  "take": 1,
+                  "x": 57.0,
+                  "y": 21.0,
+                  "w": 39.0,
+                  "h": 15.0,
+                  "font": "poster",
+                  "color": "#17263D",
+                  "size": 6.5,
+                  "align": "left",
+                  "tracking": -0.04,
+                  "leading": 1.0,
+                  "weight": 400,
+                  "turn": "flat",
+                  "art": {
+                    "curve": 0.0,
+                    "ink": "photo",
+                    "drawn": false,
+                    "width": 1.0,
+                    "cutout": []
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "body",
+              "x": 57.0,
+              "y": 54.0,
+              "w": 36.0,
+              "h": 25.0,
+              "color": "#F8F1E5",
+              "font": "sans",
+              "size": 1.9,
+              "align": "left",
+              "opacity": 1.0,
+              "label": ""
+            },
+            {
+              "kind": "path",
+              "x": 5.0,
+              "y": 83.0,
+              "w": 38.0,
+              "h": 12.0,
+              "d": "M 1 15 C 30 15 54 35 96 79",
+              "color": "#ED6D38",
+              "stroke": 1.8,
+              "filled": false,
+              "opacity": 1.0
+            },
+            {
+              "kind": "circle",
+              "x": 40.9,
+              "y": 91.6,
+              "w": 1.2,
+              "h": 1.8,
+              "color": "#ED6D38",
+              "font": "sans",
+              "size": 1.0,
+              "align": "left",
+              "opacity": 1.0,
+              "label": ""
+            }
+          ]
+        }
+      }
+    ],
+    "selected": 1,
+    "locked": 2,
+    "input": 8276,
+    "output": 6417,
+    "estimate": 0.040361,
+    "model": "gpt-6.1-terra",
+    "effort": "medium",
+    "attempts": [
+      {
+        "model": "gpt-6.1-terra",
+        "input": 4291,
+        "output": 5503,
+        "estimate": 0.031806,
+        "status": "ready"
+      },
+      {
+        "model": "gpt-6.1-terra",
+        "input": 3985,
+        "output": 914,
+        "estimate": 0.008555,
+        "status": "ready"
+      }
+    ],
+    "references": [
+      "citizen-09",
+      "413-04",
+      "guggenheim-03"
+    ]
+  }
+}

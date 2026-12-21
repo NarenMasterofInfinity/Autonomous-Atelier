@@ -1,0 +1,520 @@
+{
+  "sampleEdition": true,
+  "exploration": true,
+  "beats": [
+    {
+      "role": "opening",
+      "heading": "Orbit",
+      "purpose": "Begin on the launchpad, in the stillness before ascent.",
+      "blocks": [
+        0
+      ],
+      "photos": [
+        0
+      ],
+      "text": "Before the roar, there is a peculiar stillness. The tower lights come on one by one. A machine built for the sky waits patiently on the ground."
+    },
+    {
+      "role": "interior",
+      "heading": "From up here",
+      "purpose": "Move from the machine to the person who travels beyond home.",
+      "blocks": [
+        1
+      ],
+      "photos": [
+        1
+      ],
+      "text": "From up here, the horizon bends. Home becomes a wash of blue and white, close enough to touch and impossibly far away."
+    },
+    {
+      "role": "closing",
+      "heading": "Beyond the glass",
+      "purpose": "Turn outward from the traveler to the depth of the night sky.",
+      "blocks": [
+        2
+      ],
+      "photos": [
+        2
+      ],
+      "text": "Beyond the glass, each point of light holds a different history. To look out into the night is to look back in time."
+    }
+  ],
+  "directions": [
+    {
+      "name": "The Waiting Sky",
+      "language": "Immersive night photography borrows the reference\u2019s cinematic scale; a horizon arc moves from launchpad to portrait and onward into deep space.",
+      "scenes": [
+        {
+          "name": "Before the roar",
+          "reason": "The rocket remains at the fold while the words occupy the dark sky beside it.",
+          "paper": "#101b31",
+          "layers": [
+            {
+              "kind": "photo",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 100.0,
+              "h": 100.0,
+              "color": "#ffffff",
+              "font": "sans",
+              "size": 1.0,
+              "align": "left",
+              "opacity": 1.0,
+              "label": ""
+            },
+            {
+              "kind": "block",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 100.0,
+              "h": 100.0,
+              "color": "#07101f",
+              "font": "sans",
+              "size": 1.0,
+              "align": "left",
+              "opacity": 0.28,
+              "label": ""
+            },
+            {
+              "kind": "block",
+              "x": 0.0,
+              "y": 0.0,
+              "w": 48.0,
+              "h": 100.0,
+              "color": "#07101f",
+              "font": "sans",
+              "size": 1.0,
+              "align": "left",
+              "opacity": 0.48,
+              "label": ""
+            },
+            {
+              "kind": "title",
+              "x": 5.0,
+              "y": 10.0,
+              "w": 39.0,
+              "h": 20.0,
+              "color": "#fffaf0",
+              "font": "serif",
+              "size": 9.0,
+              "align": "left",
+              "opacity": 1.0,
+              "label": ""
+            },
+            {
+              "kind": "body",
+              "x": 5.0,
+              "y": 43.0,
+              "w": 37.0,
+              "h": 27.0,
+              "color": "#fffaf0",
+              "font": "sans",
+              "size": 1.9,
+              "align": "left",
+              "opacity": 1.0,
+              "label": ""
+            },
+            {
+              "kind": "path",
+              "x": 58.0,
+              "y": 81.0,
+              "w": 35.0,
+              "h": 10.0,
+              "d": "M 0 85 Q 50 10 100 85",
+              "color": "#fff2cf",
+              "stroke": 1.5,
+              "filled": false,
+              "opacity": 0.8
+            }
+          ]
+        },
+        {
+          "name": "Home at a distance",
+          "reason": "A quiet page turn brings the astronaut close, with her face safely away from the fold.",
+          "paper": "#101b31",
+          "layers": [
+            {
+              "kind": "photo",
+              "x": 52.0,
+              "y": 0.0,
+              "w": 48.0,
+              "h": 100.0,
+              "color": "#ffffff",
+              "font": "sans",
+              "size": 1.0,
+              "align": "left",
+              "opacity": 1.0,
+              "label": ""
+            },
+            {
+              "kind": "block",
+              "x": 50.0,
+              "y": 0.0,
+              "w": 2.0,
+              "h": 100.0,
+              "color": "#e8bd75",
+              "font": "sans",
+              "size": 1.0,
+              "align": "left",
+              "opacity": 1.0,
+              "label": ""
+            },
+            {
+              "kind": "title",
+              "x": 5.0,
+              "y": 12.0,
+              "w": 39.0,
+              "h": 22.0,
+              "color": "#fffaf0",
+              "font": "serif",
+              "size": 5.2,
+              "align": "left",
+              "opacity": 1.0,
+              "label": ""
+            },
+            {
+              "kind": "body",
+              "x": 5.0,
+              "y": 45.0,
+              "w": 38.0,
+              "h": 25.0,
+              "color": "#fffaf0",
+              "font": "sans",
+              "size": 1.9,
+              "align": "left",
+              "opacity": 1.0,
+              "label": ""
+            },
+            {
+              "kind": "path",
+              "x": 5.0,
+              "y": 81.0,
+              "w": 38.0,
+              "h": 12.0,
+              "d": "M 0 90 Q 50 0 100 90",
+              "color": "#e8bd75",
+              "stroke": 2.0,
+              "filled": false,
+              "opacity": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Launch Tower Press",
+      "language": "Condensed industrial type meets a trajectory drawn like a hand-plotted flight diagram, changing from a launch path to a bending horizon.",
+      "scenes": [
+        {
+          "name": "The word lifts off",
+          "reason": "A monumental title and a wide, low launch image make the spread feel built rather than decorated.",
+          "paper": "#e9e2d2",
+          "layers": [
+            {
+              "kind": "block",
+              "x": 20.0,
+              "y": 51.0,
+              "w": 76.0,
+              "h": 43.0,
+              "color": "#bf4c2d",
+              "font": "sans",
+              "size": 1.0,
+              "align": "left",
+              "opacity": 1.0,
+              "label": ""
+            },
+            {
+              "kind": "photo",
+              "x": 24.0,
+              "y": 54.0,
+              "w": 72.0,
+              "h": 37.0,
+              "color": "#ffffff",
+              "font": "sans",
+              "size": 1.0,
+              "align": "left",
+              "opacity": 1.0,
+              "label": ""
+            },
+            {
+              "kind": "title",
+              "x": 4.0,
+              "y": 4.0,
+              "w": 43.0,
+              "h": 35.0,
+              "color": "#162336",
+              "font": "poster",
+              "size": 22.0,
+              "align": "left",
+              "opacity": 1.0,
+              "label": ""
+            },
+            {
+              "kind": "body",
+              "x": 56.0,
+              "y": 8.0,
+              "w": 38.0,
+              "h": 30.0,
+              "color": "#162336",
+              "font": "sans",
+              "size": 1.8,
+              "align": "left",
+              "opacity": 1.0,
+              "label": ""
+            },
+            {
+              "kind": "path",
+              "x": 4.0,
+              "y": 43.0,
+              "w": 17.0,
+              "h": 49.0,
+              "d": "M 5 100 C 10 55 45 15 95 0",
+              "color": "#bf4c2d",
+              "stroke": 3.0,
+              "filled": false,
+              "opacity": 1.0
+            }
+          ]
+        },
+        {
+          "name": "A human scale",
+          "reason": "The portrait stands upright like a second tower while the trajectory opens into a horizon.",
+          "paper": "#f0c4a4",
+          "layers": [
+            {
+              "kind": "block",
+              "x": 60.0,
+              "y": 5.0,
+              "w": 36.0,
+              "h": 76.0,
+              "color": "#bf4c2d",
+              "font": "sans",
+              "size": 1.0,
+              "align": "left",
+              "opacity": 1.0,
+              "label": ""
+            },
+            {
+              "kind": "photo",
+              "x": 56.0,
+              "y": 9.0,
+              "w": 37.0,
+              "h": 70.0,
+              "color": "#ffffff",
+              "font": "sans",
+              "size": 1.0,
+              "align": "left",
+              "opacity": 1.0,
+              "label": ""
+            },
+            {
+              "kind": "title",
+              "x": 5.0,
+              "y": 8.0,
+              "w": 39.0,
+              "h": 27.0,
+              "color": "#182438",
+              "font": "poster",
+              "size": 8.0,
+              "align": "left",
+              "opacity": 1.0,
+              "label": ""
+            },
+            {
+              "kind": "body",
+              "x": 5.0,
+              "y": 43.0,
+              "w": 38.0,
+              "h": 27.0,
+              "color": "#182438",
+              "font": "sans",
+              "size": 1.9,
+              "align": "left",
+              "opacity": 1.0,
+              "label": ""
+            },
+            {
+              "kind": "path",
+              "x": 5.0,
+              "y": 84.0,
+              "w": 88.0,
+              "h": 11.0,
+              "d": "M 0 95 Q 50 0 100 95",
+              "color": "#182438",
+              "stroke": 1.5,
+              "filled": false,
+              "opacity": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Window in the Exhaust",
+      "language": "A pale plume becomes a curved viewing window, carrying the reader from the launchpad toward the astronaut and the night beyond.",
+      "scenes": [
+        {
+          "name": "Groundfall",
+          "reason": "An oversized exhaust shape rises beneath a suspended launch photograph rather than illustrating the rocket literally.",
+          "paper": "#f3a654",
+          "layers": [
+            {
+              "kind": "photo",
+              "x": 57.0,
+              "y": 7.0,
+              "w": 38.0,
+              "h": 50.0,
+              "color": "#ffffff",
+              "font": "sans",
+              "size": 1.0,
+              "align": "left",
+              "opacity": 1.0,
+              "label": ""
+            },
+            {
+              "kind": "path",
+              "x": 39.0,
+              "y": 58.0,
+              "w": 61.0,
+              "h": 42.0,
+              "d": "M 49 0 C 56 25 88 30 100 100 L 0 100 C 8 55 36 34 49 0 Z",
+              "color": "#fff0cf",
+              "stroke": 0.0,
+              "filled": true,
+              "opacity": 1.0
+            },
+            {
+              "kind": "path",
+              "x": 3.0,
+              "y": 78.0,
+              "w": 37.0,
+              "h": 22.0,
+              "d": "M 0 100 C 35 92 72 44 100 0 C 85 55 77 82 82 100 Z",
+              "color": "#d45438",
+              "stroke": 0.0,
+              "filled": true,
+              "opacity": 1.0
+            },
+            {
+              "kind": "title",
+              "x": 5.0,
+              "y": 8.0,
+              "w": 39.0,
+              "h": 20.0,
+              "color": "#24223d",
+              "font": "sans",
+              "size": 9.0,
+              "align": "left",
+              "opacity": 1.0,
+              "label": ""
+            },
+            {
+              "kind": "body",
+              "x": 5.0,
+              "y": 38.0,
+              "w": 37.0,
+              "h": 29.0,
+              "color": "#24223d",
+              "font": "sans",
+              "size": 1.9,
+              "align": "left",
+              "opacity": 1.0,
+              "label": ""
+            }
+          ]
+        },
+        {
+          "name": "Inside the window",
+          "reason": "The plume resolves into a great window behind the portrait, with the text floating independently on the facing page.",
+          "paper": "#202342",
+          "layers": [
+            {
+              "kind": "circle",
+              "x": 0.0,
+              "y": 3.0,
+              "w": 48.0,
+              "h": 88.0,
+              "color": "#f3a654",
+              "font": "sans",
+              "size": 1.0,
+              "align": "left",
+              "opacity": 1.0,
+              "label": ""
+            },
+            {
+              "kind": "photo",
+              "x": 7.0,
+              "y": 12.0,
+              "w": 35.0,
+              "h": 70.0,
+              "color": "#ffffff",
+              "font": "sans",
+              "size": 1.0,
+              "align": "left",
+              "opacity": 1.0,
+              "label": ""
+            },
+            {
+              "kind": "path",
+              "x": 52.0,
+              "y": 83.0,
+              "w": 44.0,
+              "h": 12.0,
+              "d": "M 0 100 C 24 20 76 20 100 100 L 100 100 L 0 100 Z",
+              "color": "#f3a654",
+              "stroke": 0.0,
+              "filled": true,
+              "opacity": 1.0
+            },
+            {
+              "kind": "title",
+              "x": 56.0,
+              "y": 12.0,
+              "w": 38.0,
+              "h": 23.0,
+              "color": "#fff0cf",
+              "font": "sans",
+              "size": 5.8,
+              "align": "left",
+              "opacity": 1.0,
+              "label": ""
+            },
+            {
+              "kind": "body",
+              "x": 56.0,
+              "y": 45.0,
+              "w": 37.0,
+              "h": 27.0,
+              "color": "#fff0cf",
+              "font": "sans",
+              "size": 1.9,
+              "align": "left",
+              "opacity": 1.0,
+              "label": ""
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "model": "gpt-6.1-terra",
+  "effort": "medium",
+  "attempts": [
+    {
+      "model": "gpt-6.1-terra",
+      "input": 3224,
+      "output": 4027,
+      "estimate": 0.023359,
+      "status": "ready"
+    }
+  ],
+  "input": 3224,
+  "output": 4027,
+  "estimate": 0.023359,
+  "references": [
+    "citizen-09",
+    "413-04",
+    "guggenheim-03"
+  ],
+  "source": "1db1493305f07f5a28fccf83730ffbce6fdfaa6395274445171fa476c4d1e228"
+}

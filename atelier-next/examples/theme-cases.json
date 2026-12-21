@@ -1,0 +1,1225 @@
+[
+  {
+    "photos": [
+      "horse.png"
+    ],
+    "story": "OUT OF THE GATE. Four beats. A blur. Then the last white line.",
+    "plan": {
+      "publication": true,
+      "theme": {
+        "heading": "poster",
+        "lead": "sans",
+        "reading": "sans",
+        "palette": [
+          "#000000",
+          "#FFFFFF"
+        ]
+      },
+      "writing": "original",
+      "concept": "The Last Line",
+      "direction": "Black and white, with monumental condensed lettering against a clean reading face; the horse’s silhouette is the recurring visual motif.",
+      "spreads": [
+        {
+          "role": "Opener and close",
+          "heading": "SPRINT",
+          "purpose": "Let the horse hold the whole sequence in one decisive image, with the passage set into its silhouette.",
+          "blocks": [
+            0
+          ],
+          "photos": [
+            0
+          ],
+          "scene": {
+            "name": "Across the stride",
+            "reason": "A single bold white word rides the horse’s dark torso; the passage sits in the white space beyond its legs, leaving the head clear.",
+            "paper": "#FFFFFF",
+            "layers": [
+              {
+                "kind": "photo",
+                "x": 0.0,
+                "y": 0.0,
+                "w": 100.0,
+                "h": 100.0,
+                "color": "#FFFFFF",
+                "font": "sans",
+                "size": 1.0,
+                "align": "left",
+                "opacity": 1.0,
+                "label": "",
+                "zoom": 1.0,
+                "anchorX": 50.0,
+                "anchorY": 50.0,
+                "fade": "none",
+                "feather": 1.0
+              },
+              {
+                "kind": "title",
+                "runs": [
+                  {
+                    "take": 6,
+                    "x": 19.0,
+                    "y": 23.0,
+                    "w": 56.0,
+                    "h": 34.0,
+                    "font": "poster",
+                    "color": "#FFFFFF",
+                    "size": 22.0,
+                    "align": "left",
+                    "tracking": -0.025,
+                    "leading": 1.0,
+                    "weight": 400,
+                    "turn": "flat",
+                    "art": {
+                      "curve": 0.0,
+                      "ink": "solid",
+                      "drawn": false,
+                      "width": 1.0,
+                      "cutout": []
+                    }
+                  }
+                ]
+              },
+              {
+                "kind": "body",
+                "runs": [
+                  {
+                    "take": 4,
+                    "x": 76.0,
+                    "y": 61.0,
+                    "w": 21.0,
+                    "h": 10.0,
+                    "font": "sans",
+                    "color": "#000000",
+                    "size": 2.8,
+                    "align": "left",
+                    "tracking": -0.015,
+                    "leading": 1.15,
+                    "weight": 700,
+                    "turn": "flat"
+                  },
+                  {
+                    "take": 100,
+                    "x": 76.0,
+                    "y": 73.43,
+                    "w": 21.0,
+                    "h": 20.0,
+                    "font": "sans",
+                    "color": "#000000",
+                    "size": 2.05,
+                    "align": "left",
+                    "tracking": 0.0,
+                    "leading": 1.4,
+                    "weight": 400,
+                    "turn": "flat"
+                  }
+                ]
+              }
+            ]
+          },
+          "text": "OUT OF THE GATE. Four beats. A blur. Then the last white line."
+        }
+      ],
+      "model": "gpt-6.1-terra",
+      "effort": "medium",
+      "attempts": [
+        {
+          "model": "gpt-6.1-terra",
+          "input": 3106,
+          "output": 1797,
+          "estimate": 0.012091,
+          "status": "ready"
+        },
+        {
+          "model": "gpt-6.1-terra",
+          "input": 5061,
+          "output": 1230,
+          "estimate": 0.011211,
+          "status": "ready"
+        }
+      ],
+      "input": 8167,
+      "output": 3027,
+      "estimate": 0.023302,
+      "printReview": {
+        "assessment": "The horse silhouette is a strong foundation; the opening title can carry more presence while the copy moves into the clear space beside the legs.",
+        "edited": [
+          0
+        ]
+      }
+    }
+  },
+  {
+    "photos": [
+      "coffee.png",
+      "chelsea.png"
+    ],
+    "story": "Coffee first. The cat has the warmest seat.",
+    "plan": {
+      "publication": true,
+      "theme": {
+        "heading": "serif",
+        "lead": "serif",
+        "reading": "sans",
+        "palette": [
+          "#F3E5D0",
+          "#291A13",
+          "#9D3B20",
+          "#B98950"
+        ]
+      },
+      "writing": "create",
+      "concept": "A Little Warmth",
+      "direction": "Crema, dark coffee, terracotta and honey; expressive display type meets a quiet reading face, with soft dissolves carrying warmth from cup to cat.",
+      "spreads": [
+        {
+          "role": "Opening",
+          "heading": "Slow Morning",
+          "purpose": "Begin with coffee, then turn attention toward the cat’s claim on the morning.",
+          "blocks": [
+            0
+          ],
+          "photos": [
+            0
+          ],
+          "scene": {
+            "name": "A slower start",
+            "reason": "A broader dissolve carries the coffee into the paper, giving the enlarged title and two-voice passage clearer contrast.",
+            "paper": "#F3E5D0",
+            "layers": [
+              {
+                "kind": "photo",
+                "x": 0.0,
+                "y": 0.0,
+                "w": 100.0,
+                "h": 100.0,
+                "color": "#F3E5D0",
+                "font": "sans",
+                "size": 1.0,
+                "align": "left",
+                "opacity": 1.0,
+                "label": "",
+                "zoom": 1.25,
+                "anchorX": 100.0,
+                "anchorY": 50.0,
+                "fade": "right",
+                "feather": 85.0
+              },
+              {
+                "kind": "title",
+                "runs": [
+                  {
+                    "take": 1,
+                    "x": 63.0,
+                    "y": 8.0,
+                    "w": 34.0,
+                    "h": 18.0,
+                    "font": "serif",
+                    "color": "#291A13",
+                    "size": 9.2,
+                    "align": "left",
+                    "tracking": -0.04,
+                    "leading": 1.0,
+                    "weight": 400,
+                    "turn": "flat"
+                  },
+                  {
+                    "take": 1,
+                    "x": 63.0,
+                    "y": 25.0,
+                    "w": 35.0,
+                    "h": 16.0,
+                    "font": "serif",
+                    "color": "#291A13",
+                    "size": 7.7,
+                    "align": "left",
+                    "tracking": -0.04,
+                    "leading": 1.0,
+                    "weight": 400,
+                    "turn": "flat"
+                  }
+                ]
+              },
+              {
+                "kind": "body",
+                "runs": [
+                  {
+                    "take": 2,
+                    "x": 64.0,
+                    "y": 59.0,
+                    "w": 32.0,
+                    "h": 7.0,
+                    "font": "serif",
+                    "color": "#291A13",
+                    "size": 3.3,
+                    "align": "left",
+                    "tracking": -0.015,
+                    "leading": 1.15,
+                    "weight": 400,
+                    "turn": "flat"
+                  },
+                  {
+                    "take": 17,
+                    "x": 64.0,
+                    "y": 68.0,
+                    "w": 32.0,
+                    "h": 23.0,
+                    "font": "sans",
+                    "color": "#291A13",
+                    "size": 2.05,
+                    "align": "left",
+                    "tracking": 0.0,
+                    "leading": 1.4,
+                    "weight": 400,
+                    "turn": "flat"
+                  }
+                ]
+              }
+            ]
+          },
+          "text": "Coffee first. The cup holds a small pause before the rest of the morning. The cat has the warmest seat."
+        },
+        {
+          "role": "Close",
+          "heading": "The warmest seat",
+          "purpose": "End on the cat’s gaze, giving the final image room to breathe.",
+          "blocks": [],
+          "photos": [
+            1
+          ],
+          "scene": {
+            "name": "The cat’s gaze",
+            "reason": "The portrait and clear eyes stay intact while a gently arched word picks up the curve of the face.",
+            "paper": "#F3E5D0",
+            "layers": [
+              {
+                "kind": "photo",
+                "x": 30.0,
+                "y": 0.0,
+                "w": 70.0,
+                "h": 100.0,
+                "color": "#F3E5D0",
+                "font": "sans",
+                "size": 1.0,
+                "align": "left",
+                "opacity": 1.0,
+                "label": "",
+                "zoom": 1.0,
+                "anchorX": 50.0,
+                "anchorY": 50.0,
+                "fade": "left",
+                "feather": 22.0
+              },
+              {
+                "kind": "title",
+                "runs": [
+                  {
+                    "take": 2,
+                    "x": 5.0,
+                    "y": 31.0,
+                    "w": 39.0,
+                    "h": 12.0,
+                    "font": "serif",
+                    "color": "#291A13",
+                    "size": 5.2,
+                    "align": "left",
+                    "tracking": -0.04,
+                    "leading": 1.0,
+                    "weight": 400,
+                    "turn": "flat",
+                    "art": {
+                      "curve": 8.0,
+                      "ink": "solid",
+                      "drawn": false,
+                      "width": 1.0,
+                      "cutout": []
+                    }
+                  },
+                  {
+                    "take": 1,
+                    "x": 5.0,
+                    "y": 44.0,
+                    "w": 29.0,
+                    "h": 11.0,
+                    "font": "serif",
+                    "color": "#291A13",
+                    "size": 5.2,
+                    "align": "left",
+                    "tracking": -0.04,
+                    "leading": 1.0,
+                    "weight": 400,
+                    "turn": "flat"
+                  }
+                ]
+              }
+            ]
+          },
+          "text": ""
+        }
+      ],
+      "model": "gpt-6.1-terra",
+      "effort": "medium",
+      "attempts": [
+        {
+          "model": "gpt-6.1-terra",
+          "input": 3562,
+          "output": 2799,
+          "estimate": 0.017557,
+          "status": "ready"
+        },
+        {
+          "model": "gpt-6.1-terra",
+          "input": 7403,
+          "output": 1560,
+          "estimate": 0.015203,
+          "status": "ready"
+        }
+      ],
+      "input": 10965,
+      "output": 4359,
+      "estimate": 0.03276,
+      "printReview": {
+        "assessment": "The cat portrait and coffee crop give the sequence a strong visual thread. The opening needs more typographic presence and a lighter reading area; the interior heading can echo the cat’s contours without disturbing the portrait.",
+        "edited": [
+          0,
+          1
+        ]
+      }
+    }
+  },
+  {
+    "photos": [],
+    "story": "I used to fold the corner of a page to mark a sentence I wanted to find again. The crease grew soft. The sentence moved, sometimes to the facing page, sometimes to a different book altogether.\n\nMy father used a pencil. A faint vertical stroke beside a paragraph was his way of staying in the room. There were no comments and very few underlines. Once, beside a description of a garden, he drew a small gate.\n\nA ticket fell out of the book this morning. The date was legible, the destination rubbed away. I put it back where I thought it belonged and closed the cover.",
+    "plan": {
+      "publication": true,
+      "theme": {
+        "heading": "serif",
+        "lead": "serif",
+        "reading": "sans",
+        "palette": [
+          "#F2EEE5",
+          "#292A27",
+          "#BDB5A5"
+        ]
+      },
+      "writing": "original",
+      "concept": "The Soft Crease",
+      "direction": "Warm paper, graphite and faded pencil; a display serif meets a quiet sans, with a folded corner recurring as a trace of reading.",
+      "spreads": [
+        {
+          "role": "Opening",
+          "heading": "Margins",
+          "purpose": "Introduce the book and the intimate habit of marking a sentence.",
+          "blocks": [
+            0
+          ],
+          "photos": [],
+          "scene": {
+            "name": "The open margin",
+            "reason": "A continuous monumental word opens the book; the folded corner and two reading voices preserve its tactile restraint.",
+            "paper": "#F2EEE5",
+            "layers": [
+              {
+                "kind": "path",
+                "x": 85.0,
+                "y": 78.0,
+                "w": 15.0,
+                "h": 22.0,
+                "d": "M 0 100 L 100 0 L 100 100 Z",
+                "color": "#BDB5A5",
+                "stroke": 0.0,
+                "filled": true,
+                "opacity": 0.3
+              },
+              {
+                "kind": "title",
+                "runs": [
+                  {
+                    "take": 7,
+                    "x": 7.0,
+                    "y": 8.0,
+                    "w": 86.0,
+                    "h": 44.0,
+                    "font": "serif",
+                    "color": "#292A27",
+                    "size": 22.0,
+                    "align": "left",
+                    "tracking": -0.04,
+                    "leading": 1.0,
+                    "weight": 400,
+                    "turn": "flat",
+                    "art": {
+                      "curve": 0.0,
+                      "ink": "solid",
+                      "drawn": false,
+                      "width": 1.0,
+                      "cutout": []
+                    }
+                  }
+                ]
+              },
+              {
+                "kind": "body",
+                "runs": [
+                  {
+                    "take": 18,
+                    "x": 8.0,
+                    "y": 53.0,
+                    "w": 38.0,
+                    "h": 24.0,
+                    "font": "serif",
+                    "color": "#292A27",
+                    "size": 3.0,
+                    "align": "left",
+                    "tracking": -0.015,
+                    "leading": 1.15,
+                    "weight": 400,
+                    "turn": "flat"
+                  },
+                  {
+                    "take": 100,
+                    "x": 8.0,
+                    "y": 71.45,
+                    "w": 38.0,
+                    "h": 19.0,
+                    "font": "sans",
+                    "color": "#292A27",
+                    "size": 2.0,
+                    "align": "left",
+                    "tracking": 0.0,
+                    "leading": 1.4,
+                    "weight": 400,
+                    "turn": "flat"
+                  }
+                ]
+              }
+            ]
+          },
+          "text": "I used to fold the corner of a page to mark a sentence I wanted to find again. The crease grew soft. The sentence moved, sometimes to the facing page, sometimes to a different book altogether."
+        },
+        {
+          "role": "Memory",
+          "heading": "a small gate",
+          "purpose": "Turn from the narrator’s marks to the father’s spare pencil gestures.",
+          "blocks": [
+            1
+          ],
+          "photos": [],
+          "scene": {
+            "name": "A small gate",
+            "reason": "The enlarged whole word gate gives the facing heading a distinct cadence; the pencil sentence opens the passage quietly.",
+            "paper": "#F2EEE5",
+            "layers": [
+              {
+                "kind": "title",
+                "runs": [
+                  {
+                    "take": 2,
+                    "x": 55.0,
+                    "y": 14.0,
+                    "w": 38.0,
+                    "h": 12.0,
+                    "font": "serif",
+                    "color": "#292A27",
+                    "size": 5.4,
+                    "align": "left",
+                    "tracking": -0.03,
+                    "leading": 1.05,
+                    "weight": 400,
+                    "turn": "flat"
+                  },
+                  {
+                    "take": 1,
+                    "x": 55.0,
+                    "y": 26.0,
+                    "w": 38.0,
+                    "h": 20.0,
+                    "font": "serif",
+                    "color": "#292A27",
+                    "size": 10.0,
+                    "align": "left",
+                    "tracking": -0.04,
+                    "leading": 1.0,
+                    "weight": 400,
+                    "turn": "flat"
+                  }
+                ]
+              },
+              {
+                "kind": "body",
+                "runs": [
+                  {
+                    "take": 5,
+                    "x": 8.0,
+                    "y": 51.0,
+                    "w": 38.0,
+                    "h": 8.0,
+                    "font": "serif",
+                    "color": "#292A27",
+                    "size": 3.2,
+                    "align": "left",
+                    "tracking": -0.015,
+                    "leading": 1.15,
+                    "weight": 400,
+                    "turn": "flat"
+                  },
+                  {
+                    "take": 100,
+                    "x": 8.0,
+                    "y": 60.0,
+                    "w": 38.0,
+                    "h": 34.0,
+                    "font": "sans",
+                    "color": "#292A27",
+                    "size": 2.0,
+                    "align": "left",
+                    "tracking": 0.0,
+                    "leading": 1.4,
+                    "weight": 400,
+                    "turn": "flat"
+                  }
+                ]
+              }
+            ]
+          },
+          "text": "My father used a pencil. A faint vertical stroke beside a paragraph was his way of staying in the room. There were no comments and very few underlines. Once, beside a description of a garden, he drew a small gate."
+        },
+        {
+          "role": "Closing",
+          "heading": "the destination rubbed away",
+          "purpose": "End with the returned ticket and the quiet uncertainty of its place.",
+          "blocks": [
+            2
+          ],
+          "photos": [],
+          "scene": {
+            "name": "Returning trace",
+            "reason": "The title returns to the left, with a larger closing phrase; the passage and folded corner settle on the facing page.",
+            "paper": "#F2EEE5",
+            "layers": [
+              {
+                "kind": "path",
+                "x": 88.0,
+                "y": 83.0,
+                "w": 12.0,
+                "h": 17.0,
+                "d": "M 0 100 L 100 0 L 100 100 Z",
+                "color": "#BDB5A5",
+                "stroke": 0.0,
+                "filled": true,
+                "opacity": 0.3
+              },
+              {
+                "kind": "title",
+                "runs": [
+                  {
+                    "take": 2,
+                    "x": 8.0,
+                    "y": 14.0,
+                    "w": 39.0,
+                    "h": 10.0,
+                    "font": "serif",
+                    "color": "#292A27",
+                    "size": 4.2,
+                    "align": "left",
+                    "tracking": -0.02,
+                    "leading": 1.05,
+                    "weight": 400,
+                    "turn": "flat"
+                  },
+                  {
+                    "take": 2,
+                    "x": 8.0,
+                    "y": 25.0,
+                    "w": 39.0,
+                    "h": 13.0,
+                    "font": "serif",
+                    "color": "#292A27",
+                    "size": 5.6,
+                    "align": "left",
+                    "tracking": -0.03,
+                    "leading": 1.05,
+                    "weight": 400,
+                    "turn": "flat"
+                  }
+                ]
+              },
+              {
+                "kind": "body",
+                "runs": [
+                  {
+                    "take": 9,
+                    "x": 55.0,
+                    "y": 51.0,
+                    "w": 38.0,
+                    "h": 14.0,
+                    "font": "serif",
+                    "color": "#292A27",
+                    "size": 3.1,
+                    "align": "left",
+                    "tracking": -0.015,
+                    "leading": 1.15,
+                    "weight": 400,
+                    "turn": "flat"
+                  },
+                  {
+                    "take": 100,
+                    "x": 55.0,
+                    "y": 66.0,
+                    "w": 38.0,
+                    "h": 24.0,
+                    "font": "sans",
+                    "color": "#292A27",
+                    "size": 2.0,
+                    "align": "left",
+                    "tracking": 0.0,
+                    "leading": 1.4,
+                    "weight": 400,
+                    "turn": "flat"
+                  }
+                ]
+              }
+            ]
+          },
+          "text": "A ticket fell out of the book this morning. The date was legible, the destination rubbed away. I put it back where I thought it belonged and closed the cover."
+        }
+      ],
+      "model": "gpt-6.1-terra",
+      "effort": "medium",
+      "attempts": [
+        {
+          "model": "gpt-6.1-terra",
+          "input": 3060,
+          "output": 1913,
+          "estimate": 0.012625,
+          "status": "ready"
+        },
+        {
+          "model": "gpt-6.1-terra",
+          "input": 9359,
+          "output": 1891,
+          "estimate": 0.018814,
+          "status": "ready"
+        }
+      ],
+      "input": 12419,
+      "output": 3804,
+      "estimate": 0.031439,
+      "printReview": {
+        "assessment": "The quiet paper palette is strong, but the three spreads repeat the same small body block and facing-page arrangement. The revisions enlarge the opening, give each passage a literary lead, and vary the page-to-page rhythm.",
+        "edited": [
+          0,
+          1,
+          2
+        ]
+      }
+    }
+  },
+  {
+    "photos": [
+      "camera.png",
+      "moon.png",
+      "rocket.jpg",
+      "hubble_deep_field.jpg"
+    ],
+    "story": "A camera on a tripod. A finger waits above the shutter. When it falls, a small square of time will be kept and all the time around it will be lost.\n\nThe light on the moon has already made a journey. Sunlight strikes the pale ground, scatters, and returns across the gap. In the camera it comes to rest as a patch of grey.\n\nAt the launch pad, lamps make stars of their own. Everything beyond their reach falls away. There is only the machine, the thin lattice of the towers, the deliberate counting down.\n\nLeave the shutter open. A point appears where there was nothing. Then another, and another. Our eyes give the dark a single name. The photograph takes it apart.",
+    "plan": {
+      "publication": true,
+      "theme": {
+        "heading": "serif",
+        "lead": "sans",
+        "reading": "sans",
+        "palette": [
+          "#C7C7C7",
+          "#17191B",
+          "#1B2B49",
+          "#F1EFEA"
+        ]
+      },
+      "writing": "original",
+      "concept": "A Journey of Light",
+      "direction": "Silver grey, deep navy and warm white carry a serif–sans pairing; luminous points and soft dissolves guide the eye from camera to cosmos.",
+      "spreads": [
+        {
+          "role": "Opening",
+          "heading": "How Light Travels",
+          "purpose": "Begin with the photographer and the act of preserving a moment.",
+          "blocks": [
+            0
+          ],
+          "photos": [
+            0
+          ],
+          "scene": {
+            "name": "The waiting shutter",
+            "reason": "The photographer and camera hold the left page; a larger, staggered title occupies the clear field beyond them.",
+            "paper": "#C7C7C7",
+            "layers": [
+              {
+                "kind": "photo",
+                "x": 0.0,
+                "y": 0.0,
+                "w": 72.0,
+                "h": 100.0,
+                "color": "#C7C7C7",
+                "font": "sans",
+                "size": 1.0,
+                "align": "left",
+                "opacity": 1.0,
+                "label": "",
+                "zoom": 1.0,
+                "anchorX": 50.0,
+                "anchorY": 50.0,
+                "fade": "right",
+                "feather": 25.0
+              },
+              {
+                "kind": "title",
+                "runs": [
+                  {
+                    "take": 1,
+                    "x": 58.0,
+                    "y": 7.0,
+                    "w": 37.0,
+                    "h": 15.0,
+                    "font": "serif",
+                    "color": "#17191B",
+                    "size": 8.0,
+                    "align": "left",
+                    "tracking": -0.035,
+                    "leading": 1.0,
+                    "weight": 400,
+                    "turn": "flat"
+                  },
+                  {
+                    "take": 1,
+                    "x": 61.0,
+                    "y": 22.0,
+                    "w": 35.0,
+                    "h": 15.0,
+                    "font": "serif",
+                    "color": "#17191B",
+                    "size": 8.0,
+                    "align": "left",
+                    "tracking": -0.035,
+                    "leading": 1.0,
+                    "weight": 400,
+                    "turn": "flat"
+                  },
+                  {
+                    "take": 1,
+                    "x": 58.0,
+                    "y": 37.0,
+                    "w": 39.0,
+                    "h": 15.0,
+                    "font": "serif",
+                    "color": "#17191B",
+                    "size": 7.5,
+                    "align": "left",
+                    "tracking": -0.035,
+                    "leading": 1.0,
+                    "weight": 400,
+                    "turn": "flat"
+                  }
+                ]
+              },
+              {
+                "kind": "body",
+                "runs": [
+                  {
+                    "take": 5,
+                    "x": 58.0,
+                    "y": 63.0,
+                    "w": 37.0,
+                    "h": 8.0,
+                    "font": "sans",
+                    "color": "#17191B",
+                    "size": 2.8,
+                    "align": "left",
+                    "tracking": -0.015,
+                    "leading": 1.15,
+                    "weight": 500,
+                    "turn": "flat"
+                  },
+                  {
+                    "take": 100,
+                    "x": 58.0,
+                    "y": 72.0,
+                    "w": 37.0,
+                    "h": 23.0,
+                    "font": "sans",
+                    "color": "#17191B",
+                    "size": 2.05,
+                    "align": "left",
+                    "tracking": 0.0,
+                    "leading": 1.4,
+                    "weight": 400,
+                    "turn": "flat"
+                  }
+                ]
+              }
+            ]
+          },
+          "text": "A camera on a tripod. A finger waits above the shutter. When it falls, a small square of time will be kept and all the time around it will be lost."
+        },
+        {
+          "role": "Reflection",
+          "heading": "a patch of grey",
+          "purpose": "Follow reflected sunlight from the lunar surface into the camera.",
+          "blocks": [
+            1
+          ],
+          "photos": [
+            1
+          ],
+          "scene": {
+            "name": "Pale ground",
+            "reason": "The lunar surface dissolves into grey paper; a subtly arched heading echoes the cratered terrain.",
+            "paper": "#C7C7C7",
+            "layers": [
+              {
+                "kind": "photo",
+                "x": 0.0,
+                "y": 0.0,
+                "w": 68.0,
+                "h": 100.0,
+                "color": "#C7C7C7",
+                "font": "sans",
+                "size": 1.0,
+                "align": "left",
+                "opacity": 1.0,
+                "label": "",
+                "zoom": 1.0,
+                "anchorX": 50.0,
+                "anchorY": 50.0,
+                "fade": "right",
+                "feather": 32.0
+              },
+              {
+                "kind": "title",
+                "runs": [
+                  {
+                    "take": 2,
+                    "x": 57.0,
+                    "y": 10.0,
+                    "w": 37.0,
+                    "h": 15.0,
+                    "font": "serif",
+                    "color": "#17191B",
+                    "size": 5.4,
+                    "align": "left",
+                    "tracking": -0.025,
+                    "leading": 1.0,
+                    "weight": 400,
+                    "turn": "flat",
+                    "art": {
+                      "curve": 5.0,
+                      "ink": "solid",
+                      "drawn": false,
+                      "width": 1.0,
+                      "cutout": []
+                    }
+                  },
+                  {
+                    "take": 2,
+                    "x": 61.0,
+                    "y": 24.0,
+                    "w": 34.0,
+                    "h": 14.0,
+                    "font": "serif",
+                    "color": "#17191B",
+                    "size": 5.6,
+                    "align": "left",
+                    "tracking": -0.025,
+                    "leading": 1.0,
+                    "weight": 400,
+                    "turn": "flat"
+                  }
+                ]
+              },
+              {
+                "kind": "body",
+                "runs": [
+                  {
+                    "take": 10,
+                    "x": 57.0,
+                    "y": 55.0,
+                    "w": 37.0,
+                    "h": 15.0,
+                    "font": "sans",
+                    "color": "#17191B",
+                    "size": 2.8,
+                    "align": "left",
+                    "tracking": -0.015,
+                    "leading": 1.15,
+                    "weight": 500,
+                    "turn": "flat"
+                  },
+                  {
+                    "take": 100,
+                    "x": 57.0,
+                    "y": 67.43,
+                    "w": 37.0,
+                    "h": 22.0,
+                    "font": "sans",
+                    "color": "#17191B",
+                    "size": 2.05,
+                    "align": "left",
+                    "tracking": 0.0,
+                    "leading": 1.4,
+                    "weight": 400,
+                    "turn": "flat"
+                  }
+                ]
+              }
+            ]
+          },
+          "text": "The light on the moon has already made a journey. Sunlight strikes the pale ground, scatters, and returns across the gap. In the camera it comes to rest as a patch of grey."
+        },
+        {
+          "role": "Launch",
+          "heading": "the deliberate counting down",
+          "purpose": "Turn from reflected light to the artificial stars around the launch pad.",
+          "blocks": [
+            2
+          ],
+          "photos": [
+            2
+          ],
+          "scene": {
+            "name": "Lamps and lattice",
+            "reason": "The rocket remains clear on the right, while the heading and two reading voices gather against the dark sky.",
+            "paper": "#1B2B49",
+            "layers": [
+              {
+                "kind": "photo",
+                "x": 40.0,
+                "y": 0.0,
+                "w": 60.0,
+                "h": 100.0,
+                "color": "#1B2B49",
+                "font": "sans",
+                "size": 1.0,
+                "align": "left",
+                "opacity": 1.0,
+                "label": "",
+                "zoom": 1.0,
+                "anchorX": 50.0,
+                "anchorY": 50.0,
+                "fade": "left",
+                "feather": 25.0
+              },
+              {
+                "kind": "title",
+                "runs": [
+                  {
+                    "take": 2,
+                    "x": 6.0,
+                    "y": 10.0,
+                    "w": 38.0,
+                    "h": 12.0,
+                    "font": "serif",
+                    "color": "#F1EFEA",
+                    "size": 4.2,
+                    "align": "left",
+                    "tracking": -0.02,
+                    "leading": 1.0,
+                    "weight": 400,
+                    "turn": "flat"
+                  },
+                  {
+                    "take": 2,
+                    "x": 6.0,
+                    "y": 23.0,
+                    "w": 38.0,
+                    "h": 14.0,
+                    "font": "serif",
+                    "color": "#F1EFEA",
+                    "size": 4.5,
+                    "align": "left",
+                    "tracking": -0.025,
+                    "leading": 1.0,
+                    "weight": 400,
+                    "turn": "flat"
+                  }
+                ]
+              },
+              {
+                "kind": "body",
+                "runs": [
+                  {
+                    "take": 10,
+                    "x": 6.0,
+                    "y": 54.0,
+                    "w": 38.0,
+                    "h": 16.0,
+                    "font": "sans",
+                    "color": "#F1EFEA",
+                    "size": 2.8,
+                    "align": "left",
+                    "tracking": -0.015,
+                    "leading": 1.15,
+                    "weight": 500,
+                    "turn": "flat"
+                  },
+                  {
+                    "take": 100,
+                    "x": 6.0,
+                    "y": 66.43,
+                    "w": 38.0,
+                    "h": 23.0,
+                    "font": "sans",
+                    "color": "#F1EFEA",
+                    "size": 2.05,
+                    "align": "left",
+                    "tracking": 0.0,
+                    "leading": 1.4,
+                    "weight": 400,
+                    "turn": "flat"
+                  }
+                ]
+              }
+            ]
+          },
+          "text": "At the launch pad, lamps make stars of their own. Everything beyond their reach falls away. There is only the machine, the thin lattice of the towers, the deliberate counting down."
+        },
+        {
+          "role": "Closing",
+          "heading": "The photograph takes it apart.",
+          "purpose": "End in the deep field, allowing the photograph to reveal light within darkness.",
+          "blocks": [
+            3
+          ],
+          "photos": [
+            3
+          ],
+          "scene": {
+            "name": "The dark opens",
+            "reason": "A closer title grouping and a generous opening sentence give the deep field a quieter final cadence.",
+            "paper": "#17191B",
+            "layers": [
+              {
+                "kind": "photo",
+                "x": 37.0,
+                "y": 0.0,
+                "w": 63.0,
+                "h": 100.0,
+                "color": "#17191B",
+                "font": "sans",
+                "size": 1.0,
+                "align": "left",
+                "opacity": 1.0,
+                "label": "",
+                "zoom": 1.0,
+                "anchorX": 50.0,
+                "anchorY": 50.0,
+                "fade": "left",
+                "feather": 25.0
+              },
+              {
+                "kind": "title",
+                "runs": [
+                  {
+                    "take": 2,
+                    "x": 6.0,
+                    "y": 10.0,
+                    "w": 38.0,
+                    "h": 12.0,
+                    "font": "serif",
+                    "color": "#F1EFEA",
+                    "size": 4.0,
+                    "align": "left",
+                    "tracking": -0.02,
+                    "leading": 1.05,
+                    "weight": 400,
+                    "turn": "flat"
+                  },
+                  {
+                    "take": 100,
+                    "x": 9.0,
+                    "y": 23.0,
+                    "w": 35.0,
+                    "h": 13.0,
+                    "font": "serif",
+                    "color": "#F1EFEA",
+                    "size": 4.0,
+                    "align": "left",
+                    "tracking": -0.02,
+                    "leading": 1.05,
+                    "weight": 400,
+                    "turn": "flat"
+                  }
+                ]
+              },
+              {
+                "kind": "body",
+                "runs": [
+                  {
+                    "take": 4,
+                    "x": 6.0,
+                    "y": 58.0,
+                    "w": 38.0,
+                    "h": 8.0,
+                    "font": "sans",
+                    "color": "#F1EFEA",
+                    "size": 2.8,
+                    "align": "left",
+                    "tracking": -0.015,
+                    "leading": 1.15,
+                    "weight": 500,
+                    "turn": "flat"
+                  },
+                  {
+                    "take": 100,
+                    "x": 6.0,
+                    "y": 68.0,
+                    "w": 38.0,
+                    "h": 25.0,
+                    "font": "sans",
+                    "color": "#F1EFEA",
+                    "size": 2.05,
+                    "align": "left",
+                    "tracking": 0.0,
+                    "leading": 1.4,
+                    "weight": 400,
+                    "turn": "flat"
+                  }
+                ]
+              }
+            ]
+          },
+          "text": "Leave the shutter open. A point appears where there was nothing. Then another, and another. Our eyes give the dark a single name. The photograph takes it apart."
+        }
+      ],
+      "model": "gpt-6.1-terra",
+      "effort": "medium",
+      "attempts": [
+        {
+          "model": "gpt-6.1-terra",
+          "input": 4193,
+          "output": 4301,
+          "estimate": 0.025698,
+          "status": "ready"
+        },
+        {
+          "model": "gpt-6.1-terra",
+          "input": 12844,
+          "output": 2453,
+          "estimate": 0.025109,
+          "status": "ready"
+        }
+      ],
+      "input": 17037,
+      "output": 6754,
+      "estimate": 0.050807,
+      "printReview": {
+        "assessment": "The sequence has a strong photographic progression, but the repeated title-and-caption treatment flattens its rhythm. These revisions preserve the crops and palette while improving contrast, scale and reading flow.",
+        "edited": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    }
+  }
+]

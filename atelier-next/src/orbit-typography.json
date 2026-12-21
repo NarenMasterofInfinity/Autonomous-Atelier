@@ -1,0 +1,368 @@
+{
+  "refinement": true,
+  "redesign": true,
+  "typography": true,
+  "before": {
+    "issues": [],
+    "metrics": [
+      {
+        "index": 2,
+        "kind": "title",
+        "ratio": 17.3,
+        "target": 3,
+        "best": "#ffffff",
+        "size": 111,
+        "overflow": false
+      },
+      {
+        "index": 3,
+        "kind": "body",
+        "ratio": 17.65,
+        "target": 4.5,
+        "best": "#ffffff",
+        "size": 28.5,
+        "overflow": false
+      }
+    ]
+  },
+  "assessment": "The existing centered arc separates the heading from the sky rather than making the passage beyond the glass feel spatial.",
+  "spread": 2,
+  "options": [
+    {
+      "scene": {
+        "name": "Horizon light",
+        "reason": "A full-bleed sky carries the title on the right, while a low dark horizon anchors the copy opposite the preceding portrait.",
+        "paper": "#101b31",
+        "layers": [
+          {
+            "kind": "photo",
+            "x": 0.0,
+            "y": 0.0,
+            "w": 100.0,
+            "h": 100.0,
+            "color": "#ffffff",
+            "font": "sans",
+            "size": 1.0,
+            "align": "left",
+            "opacity": 1.0,
+            "label": ""
+          },
+          {
+            "kind": "block",
+            "x": 0.0,
+            "y": 0.0,
+            "w": 100.0,
+            "h": 100.0,
+            "color": "#07101f",
+            "font": "sans",
+            "size": 1.0,
+            "align": "left",
+            "opacity": 0.5,
+            "label": ""
+          },
+          {
+            "kind": "block",
+            "x": 0.0,
+            "y": 72.0,
+            "w": 100.0,
+            "h": 28.0,
+            "color": "#07101f",
+            "font": "sans",
+            "size": 1.0,
+            "align": "left",
+            "opacity": 0.88,
+            "label": ""
+          },
+          {
+            "kind": "path",
+            "x": 0.0,
+            "y": 64.0,
+            "w": 100.0,
+            "h": 8.0,
+            "d": "M 0 100 Q 50 0 100 100",
+            "color": "#e8bd75",
+            "stroke": 0.8,
+            "filled": false,
+            "opacity": 0.9
+          },
+          {
+            "kind": "title",
+            "runs": [
+              {
+                "take": 1,
+                "x": 55.0,
+                "y": 8.0,
+                "w": 41.0,
+                "h": 16.0,
+                "font": "serif",
+                "color": "#fffaf0",
+                "size": 8.0,
+                "align": "left",
+                "tracking": -0.03,
+                "leading": 1.0,
+                "weight": 400,
+                "turn": "flat"
+              },
+              {
+                "take": 1,
+                "x": 56.0,
+                "y": 27.0,
+                "w": 12.0,
+                "h": 5.0,
+                "font": "sans",
+                "color": "#e8bd75",
+                "size": 2.2,
+                "align": "left",
+                "tracking": 0.1,
+                "leading": 1.0,
+                "weight": 400,
+                "turn": "flat"
+              },
+              {
+                "take": 1,
+                "x": 55.0,
+                "y": 34.0,
+                "w": 41.0,
+                "h": 20.0,
+                "font": "serif",
+                "color": "#fffaf0",
+                "size": 10.0,
+                "align": "left",
+                "tracking": -0.04,
+                "leading": 1.0,
+                "weight": 400,
+                "turn": "flat"
+              }
+            ]
+          },
+          {
+            "kind": "body",
+            "x": 5.0,
+            "y": 78.0,
+            "w": 38.0,
+            "h": 18.0,
+            "color": "#fffaf0",
+            "font": "sans",
+            "size": 1.9,
+            "align": "left",
+            "opacity": 1.0,
+            "label": ""
+          }
+        ]
+      },
+      "after": {
+        "issues": [],
+        "metrics": [
+          {
+            "index": 4,
+            "run": 0,
+            "kind": "title",
+            "ratio": 17.88,
+            "target": 3,
+            "best": "#ffffff",
+            "size": 120,
+            "overflow": false
+          },
+          {
+            "index": 4,
+            "run": 1,
+            "kind": "title",
+            "ratio": 10.5,
+            "target": 4.5,
+            "best": "#ffffff",
+            "size": 33,
+            "overflow": false
+          },
+          {
+            "index": 4,
+            "run": 2,
+            "kind": "title",
+            "ratio": 17.74,
+            "target": 3,
+            "best": "#ffffff",
+            "size": 150,
+            "overflow": false
+          },
+          {
+            "index": 5,
+            "kind": "body",
+            "ratio": 18.3,
+            "target": 4.5,
+            "best": "#ffffff",
+            "size": 28.5,
+            "overflow": false
+          }
+        ]
+      }
+    },
+    {
+      "scene": {
+        "name": "Through the frame",
+        "reason": "An inset field of galaxies becomes a window whose lower edge is crossed by the monumental final word.",
+        "paper": "#101b31",
+        "layers": [
+          {
+            "kind": "photo",
+            "x": 17.0,
+            "y": 26.0,
+            "w": 72.0,
+            "h": 55.0,
+            "color": "#ffffff",
+            "font": "sans",
+            "size": 1.0,
+            "align": "left",
+            "opacity": 1.0,
+            "label": ""
+          },
+          {
+            "kind": "block",
+            "x": 4.0,
+            "y": 64.0,
+            "w": 43.0,
+            "h": 27.0,
+            "color": "#07101f",
+            "font": "sans",
+            "size": 1.0,
+            "align": "left",
+            "opacity": 0.9,
+            "label": ""
+          },
+          {
+            "kind": "rule",
+            "x": 17.0,
+            "y": 81.0,
+            "w": 72.0,
+            "h": 0.25,
+            "color": "#e8bd75",
+            "font": "sans",
+            "size": 1.0,
+            "align": "left",
+            "opacity": 1.0,
+            "label": ""
+          },
+          {
+            "kind": "title",
+            "runs": [
+              {
+                "take": 1,
+                "x": 5.0,
+                "y": 4.0,
+                "w": 41.0,
+                "h": 18.0,
+                "font": "serif",
+                "color": "#fffaf0",
+                "size": 9.0,
+                "align": "left",
+                "tracking": -0.04,
+                "leading": 1.0,
+                "weight": 400,
+                "turn": "flat"
+              },
+              {
+                "take": 1,
+                "x": 5.0,
+                "y": 29.0,
+                "w": 10.0,
+                "h": 6.0,
+                "font": "sans",
+                "color": "#e8bd75",
+                "size": 2.4,
+                "align": "left",
+                "tracking": 0.12,
+                "leading": 1.0,
+                "weight": 400,
+                "turn": "flat"
+              },
+              {
+                "take": 1,
+                "x": 5.0,
+                "y": 67.0,
+                "w": 40.0,
+                "h": 22.0,
+                "font": "poster",
+                "color": "#fffaf0",
+                "size": 11.0,
+                "align": "left",
+                "tracking": 0.0,
+                "leading": 1.0,
+                "weight": 400,
+                "turn": "flat"
+              }
+            ]
+          },
+          {
+            "kind": "body",
+            "x": 56.0,
+            "y": 83.0,
+            "w": 38.0,
+            "h": 16.0,
+            "color": "#fffaf0",
+            "font": "sans",
+            "size": 1.8,
+            "align": "left",
+            "opacity": 1.0,
+            "label": ""
+          }
+        ]
+      },
+      "after": {
+        "issues": [],
+        "metrics": [
+          {
+            "index": 3,
+            "run": 0,
+            "kind": "title",
+            "ratio": 16.5,
+            "target": 3,
+            "best": "#ffffff",
+            "size": 135,
+            "overflow": false
+          },
+          {
+            "index": 3,
+            "run": 1,
+            "kind": "title",
+            "ratio": 9.78,
+            "target": 4.5,
+            "best": "#ffffff",
+            "size": 36,
+            "overflow": false
+          },
+          {
+            "index": 3,
+            "run": 2,
+            "kind": "title",
+            "ratio": 17.57,
+            "target": 3,
+            "best": "#ffffff",
+            "size": 165,
+            "overflow": false
+          },
+          {
+            "index": 4,
+            "kind": "body",
+            "ratio": 16.5,
+            "target": 4.5,
+            "best": "#ffffff",
+            "size": 27,
+            "overflow": false
+          }
+        ]
+      }
+    }
+  ],
+  "model": "gpt-6.1-terra",
+  "effort": "medium",
+  "attempts": [
+    {
+      "model": "gpt-6.1-terra",
+      "input": 9058,
+      "output": 2786,
+      "estimate": 0.022988,
+      "status": "ready"
+    }
+  ],
+  "input": 9058,
+  "output": 2786,
+  "estimate": 0.022988
+}

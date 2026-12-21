@@ -1,0 +1,175 @@
+{
+  "refinement": true,
+  "changes": [
+    {
+      "spread": 0,
+      "critique": "The rocket sits directly on the fold. Recompose the photograph to move it onto the right page while retaining its full height.",
+      "adjustments": [
+        {
+          "layer": 0,
+          "property": "zoom",
+          "value": 1.25
+        },
+        {
+          "layer": 0,
+          "property": "anchorX",
+          "value": 0.0
+        },
+        {
+          "layer": 0,
+          "property": "anchorY",
+          "value": 100.0
+        }
+      ],
+      "scene": {
+        "name": "Before the roar",
+        "reason": "The rocket sits directly on the fold. Recompose the photograph to move it onto the right page while retaining its full height.",
+        "paper": "#101b31",
+        "layers": [
+          {
+            "kind": "photo",
+            "x": 0.0,
+            "y": 0.0,
+            "w": 100.0,
+            "h": 100.0,
+            "color": "#ffffff",
+            "font": "sans",
+            "size": 1.0,
+            "align": "left",
+            "opacity": 1.0,
+            "label": "",
+            "zoom": 1.25,
+            "anchorX": 0.0,
+            "anchorY": 100.0
+          },
+          {
+            "kind": "block",
+            "x": 0.0,
+            "y": 0.0,
+            "w": 100.0,
+            "h": 100.0,
+            "color": "#07101f",
+            "font": "sans",
+            "size": 1.0,
+            "align": "left",
+            "opacity": 0.28,
+            "label": ""
+          },
+          {
+            "kind": "block",
+            "x": 0.0,
+            "y": 0.0,
+            "w": 48.0,
+            "h": 100.0,
+            "color": "#07101f",
+            "font": "sans",
+            "size": 1.0,
+            "align": "left",
+            "opacity": 0.48,
+            "label": ""
+          },
+          {
+            "kind": "title",
+            "x": 5.0,
+            "y": 10.0,
+            "w": 39.0,
+            "h": 20.0,
+            "color": "#fffaf0",
+            "font": "serif",
+            "size": 9.0,
+            "align": "left",
+            "opacity": 1.0,
+            "label": ""
+          },
+          {
+            "kind": "body",
+            "x": 5.0,
+            "y": 43.0,
+            "w": 37.0,
+            "h": 27.0,
+            "color": "#fffaf0",
+            "font": "sans",
+            "size": 1.9,
+            "align": "left",
+            "opacity": 1.0,
+            "label": ""
+          },
+          {
+            "kind": "path",
+            "x": 58.0,
+            "y": 81.0,
+            "w": 35.0,
+            "h": 10.0,
+            "d": "M 0 85 Q 50 10 100 85",
+            "color": "#fff2cf",
+            "stroke": 1.5,
+            "filled": false,
+            "opacity": 0.8
+          }
+        ]
+      },
+      "before": {
+        "issues": [],
+        "metrics": [
+          {
+            "index": 3,
+            "kind": "title",
+            "ratio": 16.07,
+            "target": 3,
+            "best": "#ffffff",
+            "size": 135,
+            "overflow": false
+          },
+          {
+            "index": 4,
+            "kind": "body",
+            "ratio": 14.16,
+            "target": 4.5,
+            "best": "#ffffff",
+            "size": 28.5,
+            "overflow": false
+          }
+        ]
+      },
+      "after": {
+        "issues": [],
+        "metrics": [
+          {
+            "index": 3,
+            "kind": "title",
+            "ratio": 15.24,
+            "target": 3,
+            "best": "#ffffff",
+            "size": 135,
+            "overflow": false
+          },
+          {
+            "index": 4,
+            "kind": "body",
+            "ratio": 13.48,
+            "target": 4.5,
+            "best": "#ffffff",
+            "size": 28.5,
+            "overflow": false
+          }
+        ]
+      }
+    }
+  ],
+  "skipped": 0,
+  "assessment": "The sequence moves clearly from launchpad to traveler to deep space, unified by the restrained palette and recurring arc. The portrait and sky spreads are successful as rendered.",
+  "model": "gpt-6.1-terra",
+  "effort": "medium",
+  "attempts": [
+    {
+      "model": "gpt-6.1-terra",
+      "input": 7393,
+      "output": 372,
+      "estimate": 0.009253,
+      "status": "ready"
+    }
+  ],
+  "input": 7393,
+  "output": 372,
+  "estimate": 0.009253
+}

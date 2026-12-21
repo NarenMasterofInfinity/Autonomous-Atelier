@@ -1,0 +1,278 @@
+{
+  "publication": true,
+  "concept": "Orbit: a journey from the launchpad to the depths of the night.",
+  "direction": "Quiet Trajectory \u2014 midnight blue, warm ivory and a small amber accent; expressive serif titles with consistent sans-serif body copy. A fine baseline and orbit-like dot recur across the book.",
+  "spreads": [
+    {
+      "role": "Opener",
+      "heading": "Orbit",
+      "purpose": "Begin with the stillness of the rocket on the ground.",
+      "blocks": [
+        0
+      ],
+      "photos": [
+        0
+      ],
+      "scene": {
+        "name": "Before the roar",
+        "reason": "A large title balances the complete launchpad image, keeping the rocket clear of the fold.",
+        "paper": "#F2EFE7",
+        "layers": [
+          {
+            "kind": "photo",
+            "x": 38.0,
+            "y": 12.0,
+            "w": 58.0,
+            "h": 58.0,
+            "color": "#FFFFFF",
+            "font": "sans",
+            "size": 0.0,
+            "align": "left",
+            "opacity": 1.0,
+            "label": ""
+          },
+          {
+            "kind": "title",
+            "x": 4.0,
+            "y": 12.0,
+            "w": 30.0,
+            "h": 18.0,
+            "color": "#101C30",
+            "font": "serif",
+            "size": 10.0,
+            "align": "left",
+            "opacity": 1.0,
+            "label": ""
+          },
+          {
+            "kind": "body",
+            "x": 4.0,
+            "y": 40.0,
+            "w": 30.0,
+            "h": 29.0,
+            "color": "#101C30",
+            "font": "sans",
+            "size": 1.9,
+            "align": "left",
+            "opacity": 1.0,
+            "label": ""
+          },
+          {
+            "kind": "rule",
+            "x": 4.0,
+            "y": 88.0,
+            "w": 92.0,
+            "h": 0.15,
+            "color": "#101C30",
+            "font": "sans",
+            "size": 0.0,
+            "align": "left",
+            "opacity": 0.5,
+            "label": ""
+          },
+          {
+            "kind": "circle",
+            "x": 4.0,
+            "y": 83.0,
+            "w": 1.0,
+            "h": 1.5,
+            "color": "#C68B45",
+            "font": "sans",
+            "size": 0.0,
+            "align": "left",
+            "opacity": 1.0,
+            "label": ""
+          }
+        ]
+      },
+      "text": "Before the roar, there is a peculiar stillness. The tower lights come on one by one. A machine built for the sky waits patiently on the ground."
+    },
+    {
+      "role": "Perspective",
+      "heading": "the horizon bends",
+      "purpose": "Shift from the machine to a human presence and the distant view of home.",
+      "blocks": [
+        1
+      ],
+      "photos": [
+        1
+      ],
+      "scene": {
+        "name": "From up here",
+        "reason": "The uncropped portrait anchors the left page while generous type opens the right.",
+        "paper": "#F2EFE7",
+        "layers": [
+          {
+            "kind": "photo",
+            "x": 5.0,
+            "y": 13.0,
+            "w": 39.0,
+            "h": 58.5,
+            "color": "#FFFFFF",
+            "font": "sans",
+            "size": 0.0,
+            "align": "left",
+            "opacity": 1.0,
+            "label": ""
+          },
+          {
+            "kind": "title",
+            "x": 54.0,
+            "y": 16.0,
+            "w": 40.0,
+            "h": 22.0,
+            "color": "#101C30",
+            "font": "serif",
+            "size": 5.2,
+            "align": "left",
+            "opacity": 1.0,
+            "label": ""
+          },
+          {
+            "kind": "body",
+            "x": 54.0,
+            "y": 45.0,
+            "w": 37.0,
+            "h": 25.0,
+            "color": "#101C30",
+            "font": "sans",
+            "size": 1.9,
+            "align": "left",
+            "opacity": 1.0,
+            "label": ""
+          },
+          {
+            "kind": "rule",
+            "x": 4.0,
+            "y": 88.0,
+            "w": 92.0,
+            "h": 0.15,
+            "color": "#101C30",
+            "font": "sans",
+            "size": 0.0,
+            "align": "left",
+            "opacity": 0.5,
+            "label": ""
+          },
+          {
+            "kind": "circle",
+            "x": 54.0,
+            "y": 83.0,
+            "w": 1.0,
+            "h": 1.5,
+            "color": "#C68B45",
+            "font": "sans",
+            "size": 0.0,
+            "align": "left",
+            "opacity": 1.0,
+            "label": ""
+          }
+        ]
+      },
+      "text": "From up here, the horizon bends. Home becomes a wash of blue and white, close enough to touch and impossibly far away."
+    },
+    {
+      "role": "Close",
+      "heading": "look back in time",
+      "purpose": "End on the deep field and the idea of light carrying history.",
+      "blocks": [
+        2
+      ],
+      "photos": [
+        2
+      ],
+      "scene": {
+        "name": "Beyond the glass",
+        "reason": "A dark ground gives the expansive galaxy image the final word.",
+        "paper": "#0B1527",
+        "layers": [
+          {
+            "kind": "photo",
+            "x": 43.0,
+            "y": 10.0,
+            "w": 53.0,
+            "h": 69.2,
+            "color": "#FFFFFF",
+            "font": "sans",
+            "size": 0.0,
+            "align": "left",
+            "opacity": 1.0,
+            "label": ""
+          },
+          {
+            "kind": "title",
+            "x": 4.0,
+            "y": 13.0,
+            "w": 33.0,
+            "h": 25.0,
+            "color": "#F2EFE7",
+            "font": "serif",
+            "size": 5.2,
+            "align": "left",
+            "opacity": 1.0,
+            "label": ""
+          },
+          {
+            "kind": "body",
+            "x": 4.0,
+            "y": 45.0,
+            "w": 32.0,
+            "h": 28.0,
+            "color": "#F2EFE7",
+            "font": "sans",
+            "size": 1.9,
+            "align": "left",
+            "opacity": 1.0,
+            "label": ""
+          },
+          {
+            "kind": "rule",
+            "x": 4.0,
+            "y": 88.0,
+            "w": 92.0,
+            "h": 0.15,
+            "color": "#F2EFE7",
+            "font": "sans",
+            "size": 0.0,
+            "align": "left",
+            "opacity": 0.5,
+            "label": ""
+          },
+          {
+            "kind": "circle",
+            "x": 4.0,
+            "y": 83.0,
+            "w": 1.0,
+            "h": 1.5,
+            "color": "#C68B45",
+            "font": "sans",
+            "size": 0.0,
+            "align": "left",
+            "opacity": 1.0,
+            "label": ""
+          }
+        ]
+      },
+      "text": "Beyond the glass, each point of light holds a different history. To look out into the night is to look back in time."
+    }
+  ],
+  "model": "gpt-6.1-terra",
+  "effort": "medium",
+  "attempts": [
+    {
+      "model": "gpt-6.1-terra",
+      "input": 2717,
+      "output": 2297,
+      "estimate": 0.014202,
+      "status": "ready"
+    }
+  ],
+  "input": 2717,
+  "output": 2297,
+  "estimate": 0.014202,
+  "references": [
+    "citizen-09",
+    "413-04",
+    "guggenheim-03"
+  ]
+}

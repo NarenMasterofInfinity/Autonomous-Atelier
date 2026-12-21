@@ -1,0 +1,298 @@
+{
+  "publication": true,
+  "concept": "The Waiting Sky",
+  "direction": "Immersive night photography borrows the reference\u2019s cinematic scale; a horizon arc moves from launchpad to portrait and onward into deep space.",
+  "spreads": [
+    {
+      "role": "opening",
+      "heading": "Orbit",
+      "purpose": "Begin on the launchpad, in the stillness before ascent.",
+      "blocks": [
+        0
+      ],
+      "photos": [
+        0
+      ],
+      "text": "Before the roar, there is a peculiar stillness. The tower lights come on one by one. A machine built for the sky waits patiently on the ground.",
+      "scene": {
+        "name": "Before the roar",
+        "reason": "The rocket remains at the fold while the words occupy the dark sky beside it.",
+        "paper": "#101b31",
+        "layers": [
+          {
+            "kind": "photo",
+            "x": 0.0,
+            "y": 0.0,
+            "w": 100.0,
+            "h": 100.0,
+            "color": "#ffffff",
+            "font": "sans",
+            "size": 1.0,
+            "align": "left",
+            "opacity": 1.0,
+            "label": ""
+          },
+          {
+            "kind": "block",
+            "x": 0.0,
+            "y": 0.0,
+            "w": 100.0,
+            "h": 100.0,
+            "color": "#07101f",
+            "font": "sans",
+            "size": 1.0,
+            "align": "left",
+            "opacity": 0.28,
+            "label": ""
+          },
+          {
+            "kind": "block",
+            "x": 0.0,
+            "y": 0.0,
+            "w": 48.0,
+            "h": 100.0,
+            "color": "#07101f",
+            "font": "sans",
+            "size": 1.0,
+            "align": "left",
+            "opacity": 0.48,
+            "label": ""
+          },
+          {
+            "kind": "title",
+            "x": 5.0,
+            "y": 10.0,
+            "w": 39.0,
+            "h": 20.0,
+            "color": "#fffaf0",
+            "font": "serif",
+            "size": 9.0,
+            "align": "left",
+            "opacity": 1.0,
+            "label": ""
+          },
+          {
+            "kind": "body",
+            "x": 5.0,
+            "y": 43.0,
+            "w": 37.0,
+            "h": 27.0,
+            "color": "#fffaf0",
+            "font": "sans",
+            "size": 1.9,
+            "align": "left",
+            "opacity": 1.0,
+            "label": ""
+          },
+          {
+            "kind": "path",
+            "x": 58.0,
+            "y": 81.0,
+            "w": 35.0,
+            "h": 10.0,
+            "d": "M 0 85 Q 50 10 100 85",
+            "color": "#fff2cf",
+            "stroke": 1.5,
+            "filled": false,
+            "opacity": 0.8
+          }
+        ]
+      }
+    },
+    {
+      "role": "interior",
+      "heading": "From up here",
+      "purpose": "Move from the machine to the person who travels beyond home.",
+      "blocks": [
+        1
+      ],
+      "photos": [
+        1
+      ],
+      "text": "From up here, the horizon bends. Home becomes a wash of blue and white, close enough to touch and impossibly far away.",
+      "scene": {
+        "name": "Home at a distance",
+        "reason": "A quiet page turn brings the astronaut close, with her face safely away from the fold.",
+        "paper": "#101b31",
+        "layers": [
+          {
+            "kind": "photo",
+            "x": 52.0,
+            "y": 0.0,
+            "w": 48.0,
+            "h": 100.0,
+            "color": "#ffffff",
+            "font": "sans",
+            "size": 1.0,
+            "align": "left",
+            "opacity": 1.0,
+            "label": ""
+          },
+          {
+            "kind": "block",
+            "x": 50.0,
+            "y": 0.0,
+            "w": 2.0,
+            "h": 100.0,
+            "color": "#e8bd75",
+            "font": "sans",
+            "size": 1.0,
+            "align": "left",
+            "opacity": 1.0,
+            "label": ""
+          },
+          {
+            "kind": "title",
+            "x": 5.0,
+            "y": 12.0,
+            "w": 39.0,
+            "h": 22.0,
+            "color": "#fffaf0",
+            "font": "serif",
+            "size": 5.2,
+            "align": "left",
+            "opacity": 1.0,
+            "label": ""
+          },
+          {
+            "kind": "body",
+            "x": 5.0,
+            "y": 45.0,
+            "w": 38.0,
+            "h": 25.0,
+            "color": "#fffaf0",
+            "font": "sans",
+            "size": 1.9,
+            "align": "left",
+            "opacity": 1.0,
+            "label": ""
+          },
+          {
+            "kind": "path",
+            "x": 5.0,
+            "y": 81.0,
+            "w": 38.0,
+            "h": 12.0,
+            "d": "M 0 90 Q 50 0 100 90",
+            "color": "#e8bd75",
+            "stroke": 2.0,
+            "filled": false,
+            "opacity": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "role": "closing",
+      "heading": "Beyond the glass",
+      "purpose": "Turn outward from the traveler to the depth of the night sky.",
+      "blocks": [
+        2
+      ],
+      "photos": [
+        2
+      ],
+      "text": "Beyond the glass, each point of light holds a different history. To look out into the night is to look back in time.",
+      "scene": {
+        "name": "The long view",
+        "reason": "The deep field fills the spread, while a dark right-hand page holds the closing words. A broad, low arc leaves the ending open to the stars.",
+        "paper": "#101b31",
+        "layers": [
+          {
+            "kind": "photo",
+            "x": 0.0,
+            "y": 0.0,
+            "w": 100.0,
+            "h": 100.0,
+            "color": "#ffffff",
+            "font": "sans",
+            "size": 1.0,
+            "align": "left",
+            "opacity": 1.0,
+            "label": ""
+          },
+          {
+            "kind": "block",
+            "x": 52.0,
+            "y": 0.0,
+            "w": 48.0,
+            "h": 100.0,
+            "color": "#101b31",
+            "font": "sans",
+            "size": 1.0,
+            "align": "left",
+            "opacity": 0.94,
+            "label": ""
+          },
+          {
+            "kind": "title",
+            "x": 56.0,
+            "y": 12.0,
+            "w": 38.0,
+            "h": 22.0,
+            "color": "#fffaf0",
+            "font": "serif",
+            "size": 5.2,
+            "align": "left",
+            "opacity": 1.0,
+            "label": ""
+          },
+          {
+            "kind": "body",
+            "x": 56.0,
+            "y": 45.0,
+            "w": 38.0,
+            "h": 25.0,
+            "color": "#fffaf0",
+            "font": "sans",
+            "size": 1.9,
+            "align": "left",
+            "opacity": 1.0,
+            "label": ""
+          },
+          {
+            "kind": "path",
+            "x": 5.0,
+            "y": 78.0,
+            "w": 40.0,
+            "h": 19.0,
+            "d": "M 0 100 Q 50 -15 100 100",
+            "color": "#e8bd75",
+            "stroke": 2.0,
+            "filled": false,
+            "opacity": 0.9
+          }
+        ]
+      }
+    }
+  ],
+  "selected": 0,
+  "locked": 2,
+  "input": 6022,
+  "output": 4548,
+  "estimate": 0.028762000000000003,
+  "model": "gpt-6.1-terra",
+  "effort": "medium",
+  "attempts": [
+    {
+      "model": "gpt-6.1-terra",
+      "input": 3224,
+      "output": 4027,
+      "estimate": 0.023359,
+      "status": "ready"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "input": 2798,
+      "output": 521,
+      "estimate": 0.005403,
+      "status": "ready"
+    }
+  ],
+  "references": [
+    "citizen-09",
+    "413-04",
+    "guggenheim-03"
+  ],
+  "source": "1db1493305f07f5a28fccf83730ffbce6fdfaa6395274445171fa476c4d1e228"
+}
