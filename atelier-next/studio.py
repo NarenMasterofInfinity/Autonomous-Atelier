@@ -19,6 +19,7 @@ from refinement import refine
 from finishing import finish_print
 import feature
 import feature_art
+import magazine
 from exploration import explore, finish_direction, judge
 from proof import normalize, render, local_revision
 from director import propose, MODEL, FALLBACK, RATES, EFFORT, DesignFailure
@@ -29,6 +30,10 @@ HOME.mkdir(exist_ok=True, parents=True)
 DB = HOME / "atelier.sqlite"
 ORIGINAL = ROOT.parent / "data/projects"
 config = {**dotenv_values(ROOT.parent / ".env"), **os.environ}
+if config.get("ATELIER_OFFLINE") != "1":
+    photo_python = dotenv_values(ROOT / ".env.local").get("ATELIER_PHOTO_PYTHON")
+    if photo_python:
+        os.environ.setdefault("ATELIER_PHOTO_PYTHON", photo_python)
 KEY = config.get("OPENAI_API_KEY") or config.get("OPENAI_KEY")
 if config.get("MOMENTS_DISABLE_AI") == "1" or config.get("ATELIER_OFFLINE") == "1":
     KEY = None
@@ -202,9 +207,18 @@ def wonderla():
     return json.loads(row[0]) if row else None
 
 
+def supports_cutouts():
+    return bool(
+        os.environ.get("ATELIER_PHOTO_PYTHON")
+        and (ROOT.parent / "data/models/mobile_sam.pt").is_file()
+    )
+
+
 @app.get("/api/status")
 def status():
     return {
+        "portraitCutouts": supports_cutouts(),
+        "inkProof": True,
         "model": MODEL if KEY else None,
         "proof": True,
         "storyboard": True,
@@ -277,6 +291,7 @@ class Brief(BaseModel):
     note: str = Field(default="", max_length=360)
     print_review: bool = False
     photo_feature: bool = False
+    try_cutouts: bool = False
     typography: bool = False
     target: int | None = Field(default=None, ge=0, le=7)
     selection: int | None = Field(default=None, ge=0, le=2)
@@ -334,17 +349,17 @@ def design(brief: Brief):
 def print_assets(plan, book):
     """Generate 2x print derivatives only for low-sampling placements. Originals stay in the book."""
     python = os.environ.get("ATELIER_PHOTO_PYTHON")
-    if not python:
-        return
     for frame in plan["spreads"]:
         source = book["photos"][frame["photos"][0]]["url"]
         raw = photo_bytes(source)
         image = next(l for l in frame["scene"]["layers"] if l["kind"] == "photo")
         with Image.open(BytesIO(raw)) as im:
             w, h = im.size
+            if im.getexif().get(274) in (5, 6, 7, 8):
+                w, h = h, w
         ppi = min(w / (3 * image["w"]), h / (2 * image["h"])) * 25.4 / image["zoom"]
         frame["nativePpi"] = round(ppi)
-        if ppi >= 250:
+        if not python or ppi >= 250:
             continue
         key = "fsrcnn2-v1-" + hashlib.sha256(raw).hexdigest()
         with closing(sqlite3.connect(DB)) as db:
@@ -377,6 +392,131 @@ def print_assets(plan, book):
         frame["printPhoto"] = url
 
 
+def board_photos(boards):
+    for board in boards:
+        if not isinstance(board, dict) or not board.get("directed"):
+            continue
+        for layer in board.get("layers", []):
+            if layer.get("kind") == "image" or (
+                layer.get("kind") == "type" and layer.get("fillPhoto", -1) >= 0
+            ):
+                yield layer
+
+
+def local_images(images):
+    import base64
+
+    assets = {}
+    for image in images:
+        if image is None:
+            continue
+        if not isinstance(image, dict) or not isinstance(image.get("url"), str):
+            raise HTTPException(422, "Invalid photo.")
+        url = image["url"]
+        if url not in assets:
+            data = photo_bytes(url)
+            assets[url] = dict(
+                body=base64.b64encode(data).decode(),
+                mime=Image.MIME[Image.open(BytesIO(data)).format],
+            )
+    return assets
+
+
+def gallery(boards):
+    payload = dict(
+        snapshot=dict(boards=boards), assets=local_images(board_photos(boards))
+    )
+    try:
+        result = subprocess.run(
+            ["node", "render-proof.mjs", "--gallery", "--measure"],
+            cwd=ROOT,
+            input=json.dumps(payload).encode(),
+            capture_output=True,
+            timeout=90,
+            check=True,
+        )
+        reports = json.loads(result.stdout)
+        for board, report in zip(boards, reports, strict=True):
+            board.setdefault("observations", []).extend(report["notes"])
+            board["inkReview"] = report["ink"]
+            for change in report["ink"]:
+                board["layers"][change["layer"]]["color"] = change["to"]
+        return [r["jpeg"] for r in reports]
+    except subprocess.SubprocessError as exc:
+        raise RuntimeError("Gallery render failed") from exc
+
+
+def recent_compositions():
+    history = []
+    with closing(sqlite3.connect(DB)) as db:
+        for (raw,) in db.execute(
+            "SELECT json_extract(snapshot, '$.plan.feature.front') FROM versions WHERE json_extract(snapshot, '$.plan.feature.directed')=1 ORDER BY id DESC LIMIT 15"
+        ):
+            try:
+                sig = magazine.composition_signature(json.loads(raw))
+            except (KeyError, TypeError, ValueError, AttributeError, OverflowError):
+                continue
+            if sig and sig not in history:
+                history.append(sig)
+            if len(history) == 5:
+                break
+    return history
+
+
+def make_magazine(book, brief, pinned=(), version=None):
+    def progress(stage):
+        if version is not None:
+            with closing(sqlite3.connect(DB)) as db, db:
+                db.execute(
+                    "UPDATE jobs SET payload=? WHERE version=? AND state='running'",
+                    (json.dumps(dict(mode="book", progress=stage)), version),
+                )
+
+    plan = magazine.direct(
+        KEY,
+        book,
+        [ref_path(k).read_bytes() for k in brief.references],
+        photo_bytes,
+        gallery,
+        brief.print_review,
+        catalog=refs if brief.references else None,
+        pinned=[k for k in pinned if k in refs][:3],
+        reference=lambda k: ref_path(k).read_bytes(),
+        progress=progress,
+        history=recent_compositions() if brief.print_review else [],
+    )
+    progress("Preparing print images…")
+    covers = plan["feature"]
+    boards = [covers["front"], *[b["scene"] for b in plan["spreads"]], covers["back"]]
+    # Reuse the existing super-resolution cache for the largest use of each source.
+    uses = {}
+    for board in boards:
+        for layer in board_photos([board]):
+            index = layer["source"]
+            w = layer["w"] * (0.5 if board["cover"] else 1) * layer["zoom"]
+            h = layer["h"] * layer["zoom"]
+            old_w, old_h = uses.get(index, (0, 0))
+            uses[index] = (max(w, old_w), max(h, old_h))
+    frames = [
+        dict(photos=[i], scene=dict(layers=[dict(kind="photo", w=w, h=h, zoom=1)]))
+        for i, (w, h) in uses.items()
+    ]
+    print_assets(dict(spreads=frames), book)
+    enlarged = {f["photos"][0]: f["printPhoto"] for f in frames if f.get("printPhoto")}
+    for layer in board_photos(boards):
+        layer["url"] = enlarged.get(layer["source"], layer["url"])
+    plan["enlarged"] = len(enlarged)
+    plan["sampling"] = [
+        dict(
+            source=f["photos"][0],
+            native=f["nativePpi"],
+            effective=f["nativePpi"] * (2 if f.get("printPhoto") else 1),
+        )
+        for f in frames
+    ]
+    return plan
+
+
 def make_feature(book, brief):
     if brief.writing != "create":
         raise ValueError("Photo features write from notes.")
@@ -385,10 +525,7 @@ def make_feature(book, brief):
     )
     decision = None
     error = None
-    if (
-        os.environ.get("ATELIER_PHOTO_PYTHON")
-        and (ROOT.parent / "data/models/mobile_sam.pt").exists()
-    ):
+    if brief.try_cutouts and brief.print_review and supports_cutouts():
         try:
             art = feature_art.commission(KEY, book, direction, photo_bytes)
             if art:
@@ -430,6 +567,15 @@ def finish(version, brief):
                         typography=brief.typography,
                         target=brief.target,
                         note=brief.note,
+                    )
+                elif (
+                    brief.mode == "book"
+                    and brief.writing == "create"
+                    and snapshot["book"]["photos"]
+                    and not brief.photo_feature
+                ):
+                    result = make_magazine(
+                        snapshot["book"], brief, snapshot.get("pins", []), version
                     )
                 elif brief.mode == "book" and brief.photo_feature:
                     result = make_feature(snapshot["book"], brief)
@@ -474,7 +620,14 @@ def finish(version, brief):
         else:
             result = design(brief)
         state = "ready"
-        payload = {"result": {**result, "references": brief.references}}
+        payload = {
+            "result": {
+                **result,
+                "references": (
+                    result["references"] if result.get("identity") else brief.references
+                ),
+            }
+        }
     except HTTPException as exc:
         state = "failed"
         payload = {
@@ -520,30 +673,56 @@ def start(version: int, brief: Brief, tasks: BackgroundTasks):
     return job(version)
 
 
+@app.post("/api/ink-proof")
+def check_ink(plan: dict):
+    try:
+        boards = [
+            plan["feature"]["front"],
+            *[s["scene"] for s in plan["spreads"]],
+            plan["feature"]["back"],
+        ]
+        if len(boards) > 10 or not all(
+            b.get("directed") and isinstance(b["layers"], list) for b in boards
+        ):
+            raise ValueError
+        for b in boards:
+            # Legacy issues can be re-proofed as a separate, solid-ink draft.
+            for layer in b["layers"]:
+                if layer.get("kind") == "type" and layer.get("fillPhoto", -1) >= 0:
+                    for key in ("fillPhoto", "url", "source", "zoom"):
+                        layer.pop(key, None)
+                    layer["outline"] = False
+            b["observations"] = [
+                n for n in b.get("observations", []) if not n.startswith("Type layer ")
+            ]
+        gallery(boards)
+        return plan
+    except (ValueError, TypeError, KeyError, AttributeError, IndexError, RuntimeError):
+        raise HTTPException(422, "Could not proof this edition.")
+
+
 @app.post("/api/pdf")
 def download_pdf(snapshot: dict):
-    import base64
-
     pages = snapshot.get("pages")
-    if not isinstance(pages, list) or not pages:
+    if (
+        not isinstance(pages, list)
+        or not pages
+        or not all(isinstance(p, dict) for p in pages)
+    ):
         raise HTTPException(422, "Add a page before downloading.")
-    assets = {}
-    for page in pages:
-        if not isinstance(page, dict):
-            raise HTTPException(422, "Invalid page.")
-        for name in ("img", "second"):
-            image = page.get(name)
-            if image is None:
-                continue
-            if not isinstance(image, dict) or not isinstance(image.get("url"), str):
-                raise HTTPException(422, "Invalid photo.")
-            url = image["url"]
-            if url not in assets:
-                data = photo_bytes(url)
-                assets[url] = dict(
-                    body=base64.b64encode(data).decode(),
-                    mime=Image.MIME[Image.open(BytesIO(data)).format],
-                )
+    feature = snapshot.get("feature") or {}
+    boards = [
+        feature.get("front"),
+        feature.get("back"),
+        *[p.get("scene") for p in pages],
+    ]
+    images = [
+        p.get(k)
+        for p in pages
+        if not (p.get("scene") or {}).get("directed")
+        for k in ("img", "second")
+    ]
+    assets = local_images([*images, *board_photos(boards)])
     try:
         result = subprocess.run(
             ["node", "render-proof.mjs", "--book"],

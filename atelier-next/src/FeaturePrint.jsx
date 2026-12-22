@@ -1,7 +1,14 @@
+import { Artboard } from "./Artboard.jsx";
 import React from "react";
 
 // A continuous, variable-radius slide winding behind the cover type.
 function Cover({ feature: f, title, back = false }) {
+  if (f.directed)
+    return (
+      <div className="leaf">
+        <Artboard scene={back ? f.back : f.front} />
+      </div>
+    );
   const [lead, ...rest] = title.toUpperCase().split(/\s+/);
   const font = {
     poster: "Anton",

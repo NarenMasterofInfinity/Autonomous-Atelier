@@ -18,6 +18,21 @@ try {
   await page
     .getByText("Keep this sequence.")
     .waitFor({ state: "attached", timeout: 60000 });
+  // Inspect the request without invoking the PDF worker on fixture data.
+  let draft;
+  await page.route("**/api/pdf", async (route) => {
+    draft = route.request().postDataJSON();
+    await route.fulfill({ contentType: "application/pdf", body: "%PDF-test" });
+  });
+  const downloaded = page.waitForEvent("download");
+  await page
+    .getByRole("dialog")
+    .getByRole("button", { name: "Download PDF" })
+    .click();
+  await downloaded;
+  assert.equal(draft.pages.length, 3);
+  assert.ok(draft.pages.every((p) => p.scene?.layers.length));
+  await page.unroute("**/api/pdf");
   await click("Use this book");
   await page.locator(".activePlan").waitFor();
   const version = (await page.locator(".saveRow small").innerText()).split(

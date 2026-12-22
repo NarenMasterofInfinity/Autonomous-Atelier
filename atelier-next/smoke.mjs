@@ -27,7 +27,7 @@ try {
   if (!process.env.OFFLINE) {
     await click("Inspiration");
     await p.locator("article").first().waitFor();
-    assert.equal(await p.locator("article").count(), 20);
+    assert.ok(await p.locator("article").count() >= 20);
     await p.locator("article button").first().click();
     await click("Close");
   }

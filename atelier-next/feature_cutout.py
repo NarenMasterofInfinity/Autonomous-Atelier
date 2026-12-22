@@ -10,7 +10,7 @@ import torch
 from mobile_sam import sam_model_registry, SamPredictor
 
 
-def outline(predictor, raw, points):
+def outline(predictor, raw, points, depth=False):
     with Image.open(BytesIO(raw)) as im:
         image = np.asarray(ImageOps.exif_transpose(im).convert("RGB"))
     h, w = image.shape[:2]
@@ -37,7 +37,7 @@ def outline(predictor, raw, points):
     if not contours:
         return []
     c = max(contours, key=cv2.contourArea)
-    if cv2.contourArea(c) < 0.28 * w * h or any(
+    if cv2.contourArea(c) < (0.025 if depth else 0.28) * w * h or any(
         cv2.pointPolygonTest(c, (pt["x"] * w / 100, pt["y"] * h / 100), False) < 0
         for pt in points
     ):
@@ -62,5 +62,12 @@ if __name__ == "__main__":
 
         req = json.loads(line)
         print(
-            json.dumps(outline(predictor, base64.b64decode(req["photo"]), req["faces"]))
+            json.dumps(
+                outline(
+                    predictor,
+                    base64.b64decode(req["photo"]),
+                    req["faces"],
+                    req.get("depth", False),
+                )
+            )
         )

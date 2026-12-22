@@ -1,3 +1,4 @@
+import { Artboard } from "./Artboard.jsx";
 import { Lettering } from "./Lettering.jsx";
 import React from "react";
 
@@ -192,7 +193,14 @@ function typeFrames(layer, n, text, page) {
     );
   });
 }
-export function Scene({ scene, page, title }) {
+export function Scene(props) {
+  return props.scene.directed ? (
+    <Artboard scene={props.scene} />
+  ) : (
+    <ClassicScene {...props} />
+  );
+}
+function ClassicScene({ scene, page, title }) {
   const [, refresh] = React.useState(0);
   React.useEffect(() => {
     let live = true;

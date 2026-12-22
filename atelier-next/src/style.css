@@ -1191,3 +1191,20 @@ dialog .aiRow {
     overflow-x: clip;
   }
 }
+.artboard::after {display:none}
+@media print {
+  .reading .leaf .artboard {width:150mm;height:200mm}
+  .featurePrint .leaf > .artboard {width:156mm;height:208mm;top:-1mm}
+}
+.boardCovers {display:flex; gap:1rem; margin:1rem 0; justify-content:center}
+.boardCovers figure {margin:0; width:min(43%,260px)}
+.boardCovers figcaption {margin-top:.4rem;font-size:.8rem}
+.manualLayouts>summary {font-size:13px;color:#57574f}
+.manualLayouts[open] .choices{margin-top:10px}
+.designBook {width:100%; min-height:42px}
+.aiRow [role=status] {font-size:12px;color:#5a5954}
+.aiRow [role=status] details {margin:5px 0}
+.boardIntro>div:first-child {flex:1;min-width:0}
+@font-face {font-family:Newsreader;src:url("./fonts/Newsreader.ttf") format("truetype");font-style:normal;font-weight:200 800}
+@font-face {font-family:Newsreader;src:url("./fonts/Newsreader-Italic.ttf") format("truetype");font-style:italic;font-weight:200 800}
+.boardIntro small {display:block;line-height:1.45}

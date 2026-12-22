@@ -1,3 +1,4 @@
+import { Artboard } from "./Artboard.jsx";
 import { FeaturePrint } from "./FeaturePrint.jsx";
 import autoPlan from "./orbit-auto.json";
 import shortSample from "./orbit-short.json";
@@ -32,6 +33,7 @@ import {
 import "@fontsource-variable/dm-sans";
 import "@fontsource/anton/latin-400.css";
 import "@fontsource/dm-serif-display/latin-400.css";
+import "@fontsource/dm-serif-display/latin-400-italic.css";
 import "./style.css";
 import { Storyboard, plannedPages } from "./Storyboard.jsx";
 import {
@@ -150,6 +152,7 @@ function App() {
     [choices, choose] = useState({}),
     [runs, record] = useState({}),
     [busy, work] = useState(""),
+    [progress, setProgress] = useState(""),
     [notice, message] = useState(""),
     [saved, mark] = useState(""),
     [large, zoom] = useState(null);
@@ -215,6 +218,7 @@ function App() {
   const pages = plan ? plannedPages(book, plan) : paginate(book, style),
     index = Math.min(current, pages.length - 1);
   const title = book.title.trim() || "Untitled";
+  const designing = !!service?.model && !sample && book.photos.length > 0;
   const page = pages[index],
     heading = page.heading || (index === 0 ? title : num(index + 1));
   const bookRefs = shortlist(refs, pins, {
@@ -270,6 +274,7 @@ function App() {
       message(e.message);
       warn(e.message);
     } finally {
+      setProgress("");
       work("");
     }
   }
@@ -336,6 +341,7 @@ function App() {
   async function follow(id, spread, job) {
     while (job.state === "running") {
       work("Processing");
+      setProgress(job.progress || "");
       await new Promise((resolve) => setTimeout(resolve, 1100));
       job = await request("runs/" + id);
     }
@@ -405,7 +411,6 @@ function App() {
         note: ["explore", "redesign"].includes(mode) ? source.note : "",
         writing:
           mode === "explore" || mode === "book" ? source.writing : "original",
-        photo_feature: mode === "book" && !!source.feature,
         print_review: mode === "book" && source.review,
         typography: mode === "redesign" && !!source.typography,
         target: mode === "redesign" ? source.target : null,
@@ -600,14 +605,15 @@ function App() {
     }));
   }
   const spread = spreadRenderer(pages, title, style, choices);
-  async function download() {
+  async function download(draft = null) {
+    const sourcePages = draft ? plannedPages(book, draft) : pages;
     await run("Preparing PDF", async () => {
       const output = await Promise.all(
-        pages.map(async (page, i) => ({
+        sourcePages.map(async (page, i) => ({
           ...page,
           img: await uploadLocal(page.img),
           second: await uploadLocal(page.second),
-          scene: choices[i] || page.scene,
+          scene: draft ? page.scene : choices[i] || page.scene,
         })),
       );
       const res = await fetch("/api/pdf", {
@@ -617,7 +623,7 @@ function App() {
           title,
           style,
           pages: output,
-          feature: plan?.feature,
+          feature: (draft || plan)?.feature,
         }),
       });
       if (
@@ -675,7 +681,7 @@ function App() {
             {service && (
               <button
                 className="solid"
-                onClick={download}
+                onClick={() => download()}
                 disabled={!!busy}
                 aria-label="Download PDF"
               >
@@ -717,7 +723,7 @@ function App() {
           <label>
             Story
             <textarea
-              placeholder="A few notes or just photos are enough. Use Explore to draft the story."
+              placeholder="Add a memory or let the photos speak."
               value={book.story}
               onChange={(e) => update({ story: e.target.value })}
             />
@@ -754,41 +760,74 @@ function App() {
             ))}
           </div>
           {error && <p>{error}</p>}
-          <strong>Art direction</strong>
+
           {plan && (
             <small className="activePlan">
               {plan.concept} · Editing source material returns to manual layout.
               Your saved edition stays in Books.
             </small>
           )}
-          <div className="choices">
-            {styles.map((s) => (
-              <button
-                key={s}
-                aria-pressed={!plan && !choices[index] && style === s}
-                onClick={() => {
-                  if (plan) {
-                    setArt(null);
-                    setPlan(null);
-                    previewPlan(null);
-                  }
-                  if (plan || style === "Photo essay" || s === "Photo essay") {
-                    go(0);
-                    record({});
-                  }
-                  setStyle(s);
-                  choose({});
-                  dirty();
-                }}
-              >
-                <span aria-hidden="true" className={s.replace(" ", "")}>
-                  Aa
-                </span>
-                {s}
-                {!plan && !choices[index] && style === s && <Check />}
-              </button>
-            ))}
-          </div>
+          {designing && (
+            <button
+              className="solid designBook"
+              disabled={!!busy}
+              onClick={() => {
+                message("");
+                open("Storyboard");
+              }}
+            >
+              <Sparkles />
+              {plan ? "View book" : "Design book"}
+            </button>
+          )}
+          <details className="manualLayouts" open={!designing}>
+            <summary>Manual layouts</summary>
+            <div className="choices">
+              {styles.map((s) => (
+                <button
+                  key={s}
+                  aria-pressed={!plan && !choices[index] && style === s}
+                  onClick={() => {
+                    if (plan) {
+                      setArt(null);
+                      setPlan(null);
+                      previewPlan(null);
+                    }
+                    if (
+                      plan ||
+                      style === "Photo essay" ||
+                      s === "Photo essay"
+                    ) {
+                      go(0);
+                      record({});
+                    }
+                    setStyle(s);
+                    choose({});
+                    dirty();
+                  }}
+                >
+                  <span aria-hidden="true" className={s.replace(" ", "")}>
+                    Aa
+                  </span>
+                  {s}
+                  {!plan && !choices[index] && style === s && <Check />}
+                </button>
+              ))}
+            </div>
+            {designing && (
+              <div className="row">
+                <button
+                  onClick={() => {
+                    message("");
+                    open("Explore directions");
+                  }}
+                >
+                  Explore
+                </button>
+                <button onClick={compare}>Compare designs</button>
+              </div>
+            )}
+          </details>
           {choices[index] && (
             <div className="row">
               <strong>{choices[index].name}</strong>
@@ -820,10 +859,12 @@ function App() {
           <div className="tools row">
             <span>
               <BookOpen />
-              {pages.length * 2} pages
+              {designing && !plan
+                ? "Source preview"
+                : pages.length * 2 + (plan?.feature ? 2 : 0) + " pages"}
             </span>
             <div className="actions">
-              {(sample || trial || service?.explore) && (
+              {!designing && (sample || trial || service?.explore) && (
                 <button
                   className="compareBtn"
                   onClick={() => {
@@ -835,23 +876,27 @@ function App() {
                   Explore
                 </button>
               )}
-              {(service?.storyboard || plan || sample) && (
-                <button
-                  className="storyboardBtn"
-                  onClick={() => {
-                    message("");
-                    if (!service?.model && sample && !plan) previewPlan(orbit);
-                    open("Storyboard");
-                  }}
-                >
-                  <BookOpen />
-                  Storyboard
+              {(!designing || plan) &&
+                (service?.storyboard || plan || sample) && (
+                  <button
+                    className="storyboardBtn"
+                    onClick={() => {
+                      message("");
+                      if (!service?.model && sample && !plan)
+                        previewPlan(orbit);
+                      open("Storyboard");
+                    }}
+                  >
+                    <BookOpen />
+                    Storyboard
+                  </button>
+                )}
+              {!designing && (
+                <button className="storyboardBtn" onClick={compare}>
+                  <Columns2 />
+                  Compare designs
                 </button>
               )}
-              <button className="storyboardBtn" onClick={compare}>
-                <Columns2 />
-                Compare designs
-              </button>
               <button
                 aria-label={focus ? "Exit focus" : "Focus preview"}
                 onClick={() => expand(!focus)}
@@ -975,9 +1020,12 @@ function App() {
               sample && !plan && !pending ? () => previewPlan(orbit) : null
             }
             plan={pending || plan}
+            photoBook={designing}
+            progress={progress}
             active={!pending && !!plan}
             review={
-              art || demoReview || (service?.refine && service.model)
+              !(pending || plan)?.feature?.directed &&
+              (art || demoReview || (service?.refine && service.model))
                 ? () => open("Visual review")
                 : null
             }
@@ -989,12 +1037,28 @@ function App() {
               go(i);
               open("");
             }}
-            build={(writing, review, feature) =>
-              run("Planning", () =>
-                generate("book", { writing, review, feature }),
-              )
+            build={(writing, review) =>
+              run("Planning", () => generate("book", { writing, review }))
+            }
+            proofInk={
+              service?.inkProof
+                ? () =>
+                    run("Checking ink", async () => {
+                      const answer = await fetch("/api/ink-proof", {
+                        method: "POST",
+                        headers: {
+                          "X-Atelier": "studio",
+                          "Content-Type": "application/json",
+                        },
+                        body: JSON.stringify(pending || plan),
+                      });
+                      if (!answer.ok) throw Error("Could not check lettering.");
+                      previewPlan(await answer.json());
+                    })
+                : null
             }
             edit={previewPlan}
+            download={service ? () => download(pending) : null}
             apply={() => run("Saving", applyPlan)}
           />
         ) : panel === "Saved books" ? (
@@ -1157,7 +1221,7 @@ function App() {
                         Compose type
                       </button>
                     )}
-                    {service?.proof && (
+                    {service?.proof && !c.directed && (
                       <button
                         disabled={!!busy}
                         className="proofButton"
@@ -1173,7 +1237,10 @@ function App() {
                 );
               })}
             </div>
-            {large !== null && service?.proof && service?.model ? (
+            {large !== null &&
+            !concepts[large]?.directed &&
+            service?.proof &&
+            service?.model ? (
               <div className="aiRow">
                 <p>
                   Send this proof, spread content and reference previews to
@@ -1415,7 +1482,13 @@ function BookPrint({
 }
 const proof = window.atelierProof;
 createRoot(document.getElementById("root")).render(
-  window.atelierExport ? (
+  window.atelierBoards ? (
+    window.atelierBoards.map((scene, i) => (
+      <div key={i} style={{ width: scene.cover ? 600 : 1200 }}>
+        <Artboard scene={scene} />
+      </div>
+    ))
+  ) : window.atelierExport ? (
     <BookPrint {...window.atelierExport} reading />
   ) : proof ? (
     <Scene {...proof} />

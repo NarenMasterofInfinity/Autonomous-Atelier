@@ -258,5 +258,305 @@
       "headline",
       "overlap"
     ]
+  },
+  {
+    "id": "sight-and-sound-00",
+    "publication": "Sight and Sound",
+    "title": "Letterforms as windows",
+    "source_url": "https://www.pentagram.com/work/sight-and-sound",
+    "observation": "A tightly cropped face shares a black field with giant letter shapes. Align the counters with features.",
+    "credit": "Pentagram project gallery and original contributors",
+    "tags": [
+      "editorial",
+      "typography"
+    ]
+  },
+  {
+    "id": "sight-and-sound-02",
+    "publication": "Sight and Sound",
+    "title": "A signal colour",
+    "source_url": "https://www.pentagram.com/work/sight-and-sound",
+    "observation": "A single brilliant warm ink sets the hierarchy against monochrome photography.",
+    "credit": "Pentagram project gallery and original contributors",
+    "tags": [
+      "editorial",
+      "typography"
+    ]
+  },
+  {
+    "id": "sight-and-sound-04",
+    "publication": "Sight and Sound",
+    "title": "Change of axis",
+    "source_url": "https://www.pentagram.com/work/sight-and-sound",
+    "observation": "A narrow strip of inverted type changes reading direction across a dense grid.",
+    "credit": "Pentagram project gallery and original contributors",
+    "tags": [
+      "editorial",
+      "typography"
+    ]
+  },
+  {
+    "id": "sight-and-sound-05",
+    "publication": "Sight and Sound",
+    "title": "A hinge at the spine",
+    "source_url": "https://www.pentagram.com/work/sight-and-sound",
+    "observation": "A portrait fills one page. A headline of comparable visual mass anchors the other.",
+    "credit": "Pentagram project gallery and original contributors",
+    "tags": [
+      "editorial",
+      "typography"
+    ]
+  },
+  {
+    "id": "sight-and-sound-10",
+    "publication": "Sight and Sound",
+    "title": "Type through shadow",
+    "source_url": "https://www.pentagram.com/work/sight-and-sound",
+    "observation": "Light lettering traverses a dark face while the opposite page gives a single initial room.",
+    "credit": "Pentagram project gallery and original contributors",
+    "tags": [
+      "editorial",
+      "typography"
+    ]
+  },
+  {
+    "id": "sight-and-sound-11",
+    "publication": "Sight and Sound",
+    "title": "Echo a silhouette",
+    "source_url": "https://www.pentagram.com/work/sight-and-sound",
+    "observation": "A circular crop isolates one gesture beside a full-height scene.",
+    "credit": "Pentagram project gallery and original contributors",
+    "tags": [
+      "editorial",
+      "typography"
+    ]
+  },
+  {
+    "id": "sight-and-sound-12",
+    "publication": "Sight and Sound",
+    "title": "A layered masthead",
+    "source_url": "https://www.pentagram.com/work/sight-and-sound",
+    "observation": "The portrait interrupts the letter edges, preserving the recognisable shape of the title.",
+    "credit": "Pentagram project gallery and original contributors",
+    "tags": [
+      "editorial",
+      "typography"
+    ]
+  },
+  {
+    "id": "sight-and-sound-13",
+    "publication": "Sight and Sound",
+    "title": "Scale inversion",
+    "source_url": "https://www.pentagram.com/work/sight-and-sound",
+    "observation": "A tinted portrait faces a tightly framed circular detail surrounded by condensed type.",
+    "credit": "Pentagram project gallery and original contributors",
+    "tags": [
+      "editorial",
+      "typography"
+    ]
+  },
+  {
+    "id": "sight-and-sound-14",
+    "publication": "Sight and Sound",
+    "title": "Initial as architecture",
+    "source_url": "https://www.pentagram.com/work/sight-and-sound",
+    "observation": "One large initial anchors a column on tinted stock opposite a cinematic still.",
+    "credit": "Pentagram project gallery and original contributors",
+    "tags": [
+      "editorial",
+      "typography"
+    ]
+  },
+  {
+    "id": "sight-and-sound-17",
+    "publication": "Sight and Sound",
+    "title": "Intervals of black",
+    "source_url": "https://www.pentagram.com/work/sight-and-sound",
+    "observation": "Four stills read as a sequence through offset alignment and broad dark intervals.",
+    "credit": "Pentagram project gallery and original contributors",
+    "tags": [
+      "editorial",
+      "typography"
+    ]
+  },
+  {
+    "id": "sight-and-sound-18",
+    "publication": "Sight and Sound",
+    "title": "A word as a grid",
+    "source_url": "https://www.pentagram.com/work/sight-and-sound",
+    "observation": "Single characters alternate with frames, so the word unfolds across several cells.",
+    "credit": "Pentagram project gallery and original contributors",
+    "tags": [
+      "editorial",
+      "typography"
+    ]
+  },
+  {
+    "id": "sight-and-sound-19",
+    "publication": "Sight and Sound",
+    "title": "The fold as a pause",
+    "source_url": "https://www.pentagram.com/work/sight-and-sound",
+    "observation": "A tall photograph interrupts the column grid. Small captions align to its edges.",
+    "credit": "Pentagram project gallery and original contributors",
+    "tags": [
+      "editorial",
+      "typography"
+    ]
+  },
+  {
+    "id": "circular-22-03",
+    "publication": "Circular 22",
+    "title": "Punctuation in colour",
+    "source_url": "https://www.pentagram.com/work/circular-22",
+    "observation": "A typographic fragment carries the weight of a photograph at the foot of the page.",
+    "credit": "Pentagram project gallery and original contributors",
+    "tags": [
+      "editorial",
+      "typography"
+    ]
+  },
+  {
+    "id": "circular-22-06",
+    "publication": "Circular 22",
+    "title": "Overscale letter detail",
+    "source_url": "https://www.pentagram.com/work/circular-22",
+    "observation": "A cropped orange glyph extends beyond trim beside a cluster of small photographs.",
+    "credit": "Pentagram project gallery and original contributors",
+    "tags": [
+      "editorial",
+      "typography"
+    ]
+  },
+  {
+    "id": "circular-22-09",
+    "publication": "Circular 22",
+    "title": "Transparent intersections",
+    "source_url": "https://www.pentagram.com/work/circular-22",
+    "observation": "Layered ink and enlarged numerals connect small photographic fragments across the gutter.",
+    "credit": "Pentagram project gallery and original contributors",
+    "tags": [
+      "editorial",
+      "typography"
+    ]
+  },
+  {
+    "id": "circular-22-10",
+    "publication": "Circular 22",
+    "title": "Type as texture",
+    "source_url": "https://www.pentagram.com/work/circular-22",
+    "observation": "A dense uppercase passage becomes a continuous tonal field interrupted by the fold.",
+    "credit": "Pentagram project gallery and original contributors",
+    "tags": [
+      "editorial",
+      "typography"
+    ]
+  },
+  {
+    "id": "circular-22-12",
+    "publication": "Circular 22",
+    "title": "A drawn numeral",
+    "source_url": "https://www.pentagram.com/work/circular-22",
+    "observation": "A thin calligraphic gesture crosses a quiet page in contrast to dense printing.",
+    "credit": "Pentagram project gallery and original contributors",
+    "tags": [
+      "editorial",
+      "typography"
+    ]
+  },
+  {
+    "id": "the-baffler-02",
+    "publication": "The Baffler",
+    "title": "Turn the corner",
+    "source_url": "https://www.pentagram.com/work/the-baffler",
+    "observation": "Rotated characters surround a central void. The negative space is the main shape.",
+    "credit": "Pentagram project gallery and original contributors",
+    "tags": [
+      "editorial",
+      "typography"
+    ]
+  },
+  {
+    "id": "the-baffler-04",
+    "publication": "The Baffler",
+    "title": "Dense and open",
+    "source_url": "https://www.pentagram.com/work/the-baffler",
+    "observation": "A typographic maze opposite an illustration gives the two sides equal visual weight.",
+    "credit": "Pentagram project gallery and original contributors",
+    "tags": [
+      "editorial",
+      "typography"
+    ]
+  },
+  {
+    "id": "the-baffler-06",
+    "publication": "The Baffler",
+    "title": "Matched axes",
+    "source_url": "https://www.pentagram.com/work/the-baffler",
+    "observation": "A small type composition centres on the same axis as a large vertical illustration.",
+    "credit": "Pentagram project gallery and original contributors",
+    "tags": [
+      "editorial",
+      "typography"
+    ]
+  },
+  {
+    "id": "the-baffler-07",
+    "publication": "The Baffler",
+    "title": "Two voices",
+    "source_url": "https://www.pentagram.com/work/the-baffler",
+    "observation": "Loose hand lettering on dark ink answers restrained serif type on the opposite page.",
+    "credit": "Pentagram project gallery and original contributors",
+    "tags": [
+      "editorial",
+      "typography"
+    ]
+  },
+  {
+    "id": "the-baffler-11",
+    "publication": "The Baffler",
+    "title": "A colour break",
+    "source_url": "https://www.pentagram.com/work/the-baffler",
+    "observation": "A nearly empty field of colour slows the reader after dense editorial passages.",
+    "credit": "Pentagram project gallery and original contributors",
+    "tags": [
+      "editorial",
+      "typography"
+    ]
+  },
+  {
+    "id": "nyt-00",
+    "publication": "The New York Times Magazine",
+    "title": "Make the object monumental",
+    "source_url": "https://magculture.com/blogs/journal/the-new-york-times-magazine",
+    "observation": "A close detail occupies nearly the entire cover. Small typography leaves the silhouette intact.",
+    "credit": "The New York Times Magazine via magCulture",
+    "tags": [
+      "editorial",
+      "typography"
+    ]
+  },
+  {
+    "id": "nyt-01",
+    "publication": "The New York Times Magazine",
+    "title": "A title inside the article",
+    "source_url": "https://magculture.com/blogs/journal/the-new-york-times-magazine",
+    "observation": "Handmade display lettering expands vertically between narrow text columns.",
+    "credit": "The New York Times Magazine via magCulture",
+    "tags": [
+      "editorial",
+      "typography"
+    ]
+  },
+  {
+    "id": "nyt-02",
+    "publication": "The New York Times Magazine",
+    "title": "A photographic interruption",
+    "source_url": "https://magculture.com/blogs/journal/the-new-york-times-magazine",
+    "observation": "A full-bleed photograph offers a sudden shift of scale. Repeating lines carry the eye across the spine.",
+    "credit": "The New York Times Magazine via magCulture",
+    "tags": [
+      "editorial",
+      "typography"
+    ]
   }
 ]

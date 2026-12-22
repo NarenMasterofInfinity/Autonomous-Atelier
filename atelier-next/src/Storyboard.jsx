@@ -15,23 +15,61 @@ export function plannedPages(book, plan) {
     second: book.photos[photos[1]],
   }));
 }
+function Copy({ scene, active, onEdit }) {
+  if (!scene.layers.some((l) => l.kind === "type")) return null;
+  return (
+    <details className="editCopy">
+      <summary>{active ? "Read copy" : "Edit copy"}</summary>
+      {scene.layers.map(
+        (l, k) =>
+          l.kind === "type" &&
+          (active ? (
+            <p key={k}>{l.text}</p>
+          ) : (
+            <textarea
+              maxLength={450}
+              aria-label={"Text " + (k + 1)}
+              key={k}
+              value={l.text}
+              onChange={(e) => {
+                const layers = scene.layers.map((item, j) =>
+                  j === k ? { ...item, text: e.target.value } : item,
+                );
+                onEdit(
+                  { ...scene, layers },
+                  layers
+                    .filter((item) => item.kind === "type")
+                    .map((item) => item.text)
+                    .join("\n"),
+                );
+              }}
+            />
+          )),
+      )}
+    </details>
+  );
+}
 export function Storyboard({
   book,
   example,
   plan,
   active,
+  photoBook,
+  progress,
   refs,
   service,
   busy,
   build,
   edit,
   apply,
+  download,
+  proofInk,
   visit,
   choices,
   review,
 }) {
   const [writing, setWriting] = useState(
-    () => plan?.writing || initialMode(book),
+    () => plan?.writing || (photoBook ? "create" : initialMode(book)),
   );
   const authored = plan?.writing && plan.writing !== "original";
   const revise = (i, patch) =>
@@ -39,14 +77,9 @@ export function Storyboard({
       ...plan,
       spreads: plan.spreads.map((s, j) => (i === j ? { ...s, ...patch } : s)),
     });
-  const [featureMode, setFeatureMode] = useState(!!plan?.feature);
-  const showFeature =
-    service?.photoFeature &&
-    writing === "create" &&
-    book.photos.length > 0 &&
-    book.photos.length <= 8;
-  const feature = showFeature && featureMode;
+  const directed = plan?.feature?.directed;
   const [polish, setPolish] = useState(true);
+  const creative = writing === "create" && book.photos.length > 0;
   const [focus, setFocus] = useState(null);
   const pages = plan ? plannedPages(book, plan) : [];
   const valid = !!book.story.trim() || book.photos.length > 0;
@@ -77,6 +110,20 @@ export function Storyboard({
                 </small>
               )}
             </div>
+            {directed && proofInk && (
+              <button disabled={!!busy} onClick={proofInk}>
+                {busy === "Checking ink" ? "Checking…" : "Check lettering"}
+              </button>
+            )}
+            {download && (
+              <button
+                type="button"
+                disabled={!!busy || plan.spreads.some((b) => !b.heading.trim())}
+                onClick={download}
+              >
+                {busy === "Preparing PDF" ? "Preparing…" : "Download PDF"}
+              </button>
+            )}
             {active ? (
               review ? (
                 <button className="solid" onClick={review} disabled={!!busy}>
@@ -116,6 +163,28 @@ export function Storyboard({
               </div>
             </div>
           )}
+          {directed && focus === null && (
+            <div className="boardCovers">
+              {["front", "back"].map((side) => (
+                <figure key={side}>
+                  <Scene scene={plan.feature[side]} />
+                  <figcaption>
+                    {side === "front" ? "Front" : "Back"} cover
+                  </figcaption>
+                  <Copy
+                    scene={plan.feature[side]}
+                    active={active}
+                    onEdit={(scene) =>
+                      edit({
+                        ...plan,
+                        feature: { ...plan.feature, [side]: scene },
+                      })
+                    }
+                  />
+                </figure>
+              ))}
+            </div>
+          )}
           <div className="boards">
             {pages.map((page, i) => {
               const frame = plan.spreads[i];
@@ -143,7 +212,13 @@ export function Storyboard({
                       </button>
                     )}
                   </div>
-                  {authored ? (
+                  {directed ? (
+                    <Copy
+                      active={active}
+                      scene={page.scene}
+                      onEdit={(scene, text) => revise(i, { scene, text })}
+                    />
+                  ) : authored ? (
                     <details className="editCopy">
                       <summary>{active ? "Read copy" : "Edit copy"}</summary>
                       {active ? (
@@ -234,7 +309,127 @@ export function Storyboard({
                 </p>
               </>
             )}
-            {plan.feature && (
+            {plan.identity && (
+              <>
+                <p>{plan.identity.typography}</p>
+                <p>{plan.identity.gesture}</p>
+                <details>
+                  <summary>
+                    {plan.identity.proofs
+                      ? "Compare cover studies"
+                      : "Art direction proposals"}
+                  </summary>
+                  {plan.identity.proofs && (
+                    <>
+                      <div
+                        style={{
+                          display: "grid",
+                          gridTemplateColumns: "repeat(3, minmax(0,1fr))",
+                          gap: "8px",
+                        }}
+                      >
+                        {plan.identity.proofs.map((url, i) => (
+                          <img
+                            key={i}
+                            style={{
+                              width: "100%",
+                              outline:
+                                i === plan.identity.selected
+                                  ? "2px solid currentColor"
+                                  : "none",
+                            }}
+                            src={url}
+                            alt={"Cover study " + (i + 1)}
+                          />
+                        ))}
+                      </div>
+                      <p>{plan.identity.assessment}</p>
+                    </>
+                  )}
+                  {plan.identity.proposals.map((t, i) => (
+                    <p key={i}>
+                      {i === plan.identity.selected ? "Selected · " : ""}
+                      {t}
+                    </p>
+                  ))}
+                </details>
+              </>
+            )}
+            {plan.designReview && (
+              <>
+                <p>{plan.designReview.assessment}</p>
+                {plan.designReview.compared?.length > 0 && (
+                  <p>
+                    Compared {plan.designReview.compared.length} alternative
+                    layouts · selected {plan.designReview.selected.length}
+                  </p>
+                )}
+                <p>
+                  Redesigned ·{" "}
+                  {plan.designReview.changed
+                    .map((i) =>
+                      i === 0
+                        ? "Front cover"
+                        : i > pages.length
+                          ? "Back cover"
+                          : "Spread " + i,
+                    )
+                    .join(", ") || "No changes"}
+                </p>
+              </>
+            )}
+            {directed && (
+              <p>
+                Local 2× enlargements · {plan.enlarged} of {book.photos.length}
+              </p>
+            )}
+            {plan.sampling && (
+              <details>
+                <summary>Print detail</summary>
+                {[
+                  plan.feature.front,
+                  ...plan.spreads.map((s) => s.scene),
+                  plan.feature.back,
+                ].map((board, i) => {
+                  const changes = board.inkReview?.filter(
+                    (r) => r.from !== r.to,
+                  );
+                  return changes?.length ? (
+                    <details key={i}>
+                      <summary>
+                        {board.name} · {changes.length} contrast{" "}
+                        {changes.length === 1 ? "adjustment" : "adjustments"}
+                      </summary>
+                      {changes.map((r) => (
+                        <p key={r.layer}>
+                          “{board.layers[r.layer].text.slice(0, 42)}” ·
+                          low-contrast strokes {r.before}% → {r.after}%
+                        </p>
+                      ))}
+                    </details>
+                  ) : null;
+                })}
+                {plan.sampling.map((s) => (
+                  <p key={s.source}>
+                    Photo {s.source + 1} · {s.native} ppi at largest use
+                    {s.effective !== s.native &&
+                      ` · ${s.effective} ppi after enlargement`}
+                  </p>
+                ))}
+                {[
+                  plan.feature.front,
+                  ...plan.spreads.map((s) => s.scene),
+                  plan.feature.back,
+                ].map((b, i) =>
+                  b.observations?.length ? (
+                    <p key={i}>
+                      {b.name} · {b.observations.join(" · ")}
+                    </p>
+                  ) : null,
+                )}
+              </details>
+            )}
+            {plan.feature && !directed && (
               <p>
                 Local 2× enlargements ·{" "}
                 {plan.spreads.filter((s) => s.printPhoto).length} of{" "}
@@ -266,10 +461,11 @@ export function Storyboard({
       )}
       {!plan && (
         <>
-          <h3>One direction for the whole book</h3>
+          <h3>{book.title || "Your book"}</h3>
           <p>
-            Plan the sequence, match photos to passages and design every spread
-            together. Preview the result before replacing your layouts.
+            {creative
+              ? "Atelier will design both covers and compose the spreads around your photos."
+              : "Preview the sequence before replacing your layouts."}
           </p>
         </>
       )}
@@ -280,42 +476,43 @@ export function Storyboard({
       )}
       {service?.model && service?.storyboard ? (
         <div className="aiRow">
-          <Writing mode={writing} change={setWriting} />
-          {showFeature && (
+          <details>
+            <summary>Design settings</summary>
+            <Writing mode={writing} change={setWriting} />
+            {creative ? (
+              <p>
+                Atelier selects up to three references, including your pins.
+              </p>
+            ) : (
+              <div className="refRow">
+                {refs.map((r) => (
+                  <img
+                    key={r.id}
+                    title={r.title}
+                    alt={r.title}
+                    src={"/api/references/" + r.id}
+                  />
+                ))}
+              </div>
+            )}
             <label className="row">
               <input
                 type="checkbox"
+                checked={polish}
+                onChange={(e) => setPolish(e.target.checked)}
                 disabled={!!busy}
-                checked={featureMode}
-                onChange={(e) => setFeatureMode(e.target.checked)}
-              />
-              Photo feature · One spread per photo with original graphics
+              />{" "}
+              Review photos and typography automatically
             </label>
-          )}
-          <div className="refRow">
-            {refs.map((r) => (
-              <img
-                key={r.id}
-                title={r.title}
-                alt={r.title}
-                src={"/api/references/" + r.id}
-              />
-            ))}
-          </div>
-          <label className="row">
-            <input
-              type="checkbox"
-              checked={polish}
-              onChange={(e) => setPolish(e.target.checked)}
-              disabled={!!busy}
-            />{" "}
-            Review photos and typography automatically
-          </label>
-          <p role="status">
+          </details>
+          <div role="status">
             {busy ? (
-              busy === "Saving" ? (
+              busy === "Preparing PDF" ? (
+                "Preparing PDF…"
+              ) : busy === "Saving" ? (
                 "Saving a new version…"
               ) : (
+                progress ||
                 "Designing the book… Reopen this version in Books to resume."
               )
             ) : !valid ? (
@@ -324,39 +521,40 @@ export function Storyboard({
               "Use up to 16 photos and 3,600 characters."
             ) : (
               <>
-                Send the full story, {book.photos.length} photo previews and{" "}
-                {refs.length} references to OpenAI.{" "}
-                {polish
-                  ? feature
-                    ? "Compares two proofs per photo with the originals. "
-                    : "Includes a second pass on rendered proofs. "
-                  : ""}
-                {service.model} · up to 8 spreads · up to $
-                {(
-                  (service.outputRate *
-                    (feature
-                      ? polish
-                        ? 11000
-                        : 8000
-                      : polish
-                        ? 22000
-                        : 10000)) /
-                  1e6
-                ).toFixed(2)}{" "}
-                for output plus input.
+                OpenAI · {book.photos.length} photos ·{" "}
+                {creative ? "Visual index and up to 3" : refs.length} references
+                · {polish ? "With visual review" : "First draft"}
+                <details>
+                  <summary>Model and cost</summary>
+                  Your notes, image previews and references go to{" "}
+                  {service.model}.{" "}
+                  {polish && "Review includes rendered proofs."} Up to $
+                  {(
+                    (service.outputRate *
+                      (creative
+                        ? polish
+                          ? 37450
+                          : 25000
+                        : polish
+                          ? 22000
+                          : 10000)) /
+                    1e6
+                  ).toFixed(3)}{" "}
+                  for output plus input.
+                </details>
               </>
             )}
-          </p>
+          </div>
           <button
             className="solid"
             disabled={!!busy || !canPlan}
             onClick={() => {
               setFocus(null);
-              build(writing, polish, feature);
+              build(writing, polish);
             }}
           >
             <Sparkles />
-            {plan ? "Plan again" : "Design book"}
+            {plan ? "Design again" : photoBook ? "Create draft" : "Design book"}
           </button>
         </div>
       ) : (

@@ -13,6 +13,7 @@ try {
   await p.goto(base, { waitUntil: "networkidle" });
   assert.equal((await p.request.get(base + "/fixture-only")).status(), 204);
   await p.locator("aside textarea").fill("A night above the earth.");
+  await p.getByText("Manual layouts", { exact: true }).click();
   await click("Explore");
   assert.equal(await p.locator(".writing select").inputValue(), "create");
   await click("Generate directions");

@@ -5,6 +5,7 @@ const uri = (file) =>
   "data:" +
   {
     woff2: "font/woff2",
+    ttf: "font/ttf",
     woff: "font/woff",
     jpg: "image/jpeg",
     png: "image/png",

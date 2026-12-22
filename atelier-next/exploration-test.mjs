@@ -46,6 +46,8 @@ try {
   await page.reload({ waitUntil: "networkidle" });
   await click("Books");
   await page.getByText("Orbit · v" + version, { exact: true }).click();
+  await page.locator(".activePlan").waitFor();
+  await page.getByText("Manual layouts", { exact: true }).click();
   await click("Explore");
   await click("Choose Launch Tower Press");
   await click("Preview book");
@@ -95,6 +97,7 @@ try {
   assert.equal(final.plan.spreads[2].scene.name, "Night without edge");
   assert.equal(final.plan.spreads[2].text, edited.plan.spreads[2].text);
   await page.locator("aside textarea").fill("New story");
+  await page.getByText("Manual layouts", { exact: true }).click();
   await click("Explore");
   assert.equal(await page.locator(".concepts").count(), 0);
   console.log(

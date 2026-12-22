@@ -11,6 +11,27 @@ from fastapi.responses import Response
 studio.KEY="test-fixture"
 def stub(*args,**kwargs):
     kind=kwargs["json"]["text"]["format"]["name"]
+    if kind=="covertrial":
+        schema=kwargs["json"]["text"]["format"]["schema"]
+        assert "fillPhoto" not in schema["$defs"]["Letter"]["properties"]
+        assert all(obj.get("additionalProperties")==False for obj in [schema,*schema["$defs"].values()] if obj.get("type")=="object")
+    if kind=="identity":
+        return fake(dict(proposals=["Halo","Triptych","Ink"],selected=1,typography="Lyrical",gesture="A contrasting diptych",references=["citizen-09"]))
+    if kind=="coverdecision":
+        ballot=kwargs["json"]["input"][0]["content"]
+        assert sum(x["type"]=="input_image" for x in ballot)==3
+        assert all("Approach" not in x.get("text","") for x in ballot)
+        return fake(dict(selected=1,assessment="Second",carry="Contrast"))
+    if kind in ("covertrial","issueinterior","critique"):
+        def frame(name,*ids):
+            return dict(name=name,reason="Optical balance",paper="#eeeeee",layers=[dict(kind="rect",x=0,y=0,w=50,h=30,color="#eeeeee",stroke=0,opacity=1,d=""),dict(kind="type",text="CHECK",face="bold",size=6,x=1,y=1,w=20,h=9,angle=0,tracking=0,color="#eeeeee",align="left",bend=0,outline=False),dict(kind="type",text="TEST",face="bold",size=12,x=8,y=10,w=38,h=24,angle=0,tracking=0,color="#000000",align="center",bend=22,outline=True)],images=[dict(kind="image",afterInk=0,source=k,x=100*i/len(ids),y=0,w=100/len(ids),h=100,focusX=50,focusY=50,shape="rect",window="M0 0 L100 0 L95 100 L0 100 Z",tone="natural",zoom=1,fade="left",feather=18,blend="normal") for i,k in enumerate(ids)])
+        if kind=="covertrial":
+            return fake(dict(directions=[dict(study=kwargs["json"]["text"]["format"]["schema"]["$defs"]["Direction"]["properties"]["study"]["enum"][0],idea="Approach",typography="Bold",cover=frame("First",0)) for i in range(3)]))
+        if kind=="issueinterior":
+            return fake(dict(concept="Cosmos",vision="Blue",back=frame("Last",1),spreads=[frame("Middle",0,1)],alternatives=[dict(index=2,canvas=frame("Other",1)),dict(index=1,canvas=frame("Second",1,0))]))
+        assert len([v for v in kwargs["json"]["input"][0]["content"] if v["type"]=="input_image"])==9
+        assert any('"before": 100, "after": 0' in v.get("text","") for v in kwargs["json"]["input"][0]["content"])
+        return fake(dict(assessment="Bring forward",preferAlternative=[],redesigns=[dict(index=2,canvas=frame("Replacement",1))]))
     if kind in ("writtenexploration","verdict"):
         import json
         trial=json.load(open("src/orbit-short.json"))["trial"]
@@ -69,6 +90,7 @@ trap 'kill "$pid" 2>/dev/null || true' EXIT
 sleep 1
 kill -0 "$pid"
 node generation-test.mjs
+node magazine-test.mjs
 node proof-test.mjs
 node storyboard-test.mjs
 node exploration-test.mjs

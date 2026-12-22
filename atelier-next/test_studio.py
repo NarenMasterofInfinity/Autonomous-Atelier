@@ -135,6 +135,287 @@ class Studio(TestCase):
             )
         render.assert_called_once()
 
+    @mock.patch("studio.gallery")
+    def test_legacy_ink_proof_uses_solid_ink(self, gallery):
+        text = dict(
+            kind="type",
+            fillPhoto=0,
+            url="/sample/rocket.jpg",
+            color="#000000",
+            outline=True,
+        )
+        cover = dict(directed=True, layers=[text])
+        plan = dict(feature=dict(front=cover, back=cover), spreads=[])
+        response = self.client.post("/api/ink-proof", json=plan)
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(
+            response.json()["feature"]["front"]["layers"][0],
+            dict(kind="type", color="#000000", outline=False),
+        )
+        self.assertEqual(text["fillPhoto"], 0)
+
+    def test_cover_history_is_geometry_only(self):
+        import magazine
+
+        photo = dict(kind="image", url="/private.jpg", x=0, y=45, w=100, h=55)
+        title = dict(kind="type", text="personal", face="editorial", x=5, y=10, size=20)
+        sig = magazine.composition_signature(dict(layers=[photo, title]))
+        self.assertNotIn("private", json.dumps(sig))
+        self.assertNotIn("personal", json.dumps(sig))
+        self.assertTrue(magazine.repeats(dict(sig, photoBox=[0, 50, 100, 50]), [sig]))
+        self.assertFalse(magazine.repeats(dict(sig, photoBox=[0, 0, 100, 100]), [sig]))
+
+    def test_magazine_interior_requires_photography_and_plain_ink(self):
+        import magazine
+
+        schema = magazine.IssueInterior.model_json_schema()["$defs"]
+        self.assertNotIn("fillPhoto", schema["Letter"]["properties"])
+        self.assertEqual(schema["PhotoSpread"]["properties"]["images"]["minItems"], 1)
+        self.assertFalse(schema["Letter"]["additionalProperties"])
+
+    def test_competing_turns_recover_unique_source_match_only(self):
+        from types import SimpleNamespace
+        import magazine
+
+        def spread(i):
+            return SimpleNamespace(images=[SimpleNamespace(source=i)], layers=[])
+
+        alt = SimpleNamespace(index=1, canvas=spread(2))
+        issue = SimpleNamespace(
+            front=spread(0),
+            spreads=[spread(1), spread(2)],
+            back=spread(3),
+            alternatives=[alt],
+        )
+        self.assertEqual(magazine.competing_turns(issue), {2: alt.canvas})
+        issue.spreads.append(spread(2))
+        self.assertEqual(magazine.competing_turns(issue), {})
+        alt.index = 2
+        self.assertEqual(magazine.competing_turns(issue), {2: alt.canvas})
+
+    def test_reference_shortlist_tracks_the_album_and_respects_pins(self):
+        from photo_map import study_selection
+        from PIL import Image
+        from io import BytesIO
+
+        def patch(v):
+            buf = BytesIO()
+            Image.new("RGB", (60, 42), (v, v, v)).save(buf, format="PNG")
+            return buf.getvalue()
+
+        catalog = {str(v): ("Publication", patch(v)) for v in range(0, 256, 25)}
+        catalog["other"] = ("Another", patch(150))
+        first = study_selection(catalog, [patch(0)], ["125"])
+        last = study_selection(catalog, [patch(250)], ["125"])
+        self.assertTrue({"0", "25", "125", "other"} <= set(first))
+        self.assertTrue({"225", "250", "125", "other"} <= set(last))
+        self.assertNotEqual(set(first), set(last))
+        self.assertEqual(first, study_selection(catalog, [patch(0)], ["125"]))
+
+    def test_composition_observations_are_advisory(self):
+        import magazine
+
+        photo = dict(
+            kind="image",
+            source=0,
+            x=0,
+            y=0,
+            w=50,
+            h=100,
+            shape="rect",
+            window="",
+            zoom=1,
+            blend="normal",
+            fade="none",
+        )
+        title = dict(kind="type", x=55, y=10, w=40, h=20, size=15)
+        board = dict(layers=[photo, title], observations=[])
+        self.assertEqual(len(magazine.observations(board, board)), 2)
+        self.assertEqual(board["observations"], [])
+        title["x"] = 40
+        self.assertFalse(magazine.observations(board, None))
+
+    def test_negative_space_avoids_face_regions(self):
+        from PIL import Image
+        from photo_map import regions
+
+        data = regions(Image.new("RGB", (160, 80), "#223344"), [[0, 0, 52, 100]])
+        self.assertEqual(data["palette"], ["#223344"])
+        self.assertTrue(data["quiet"])
+        self.assertTrue(all(q[0] >= 52 for q in data["quiet"]))
+
+    def test_contour_maps_to_the_same_cropped_photo(self):
+        import magazine
+
+        canvas = magazine.Canvas(
+            name="test",
+            paper="#ffffff",
+            reason="geometry",
+            images=[
+                dict(
+                    kind="image",
+                    afterInk=0,
+                    x=0,
+                    y=0,
+                    w=50,
+                    h=100,
+                    source=0,
+                    zoom=1.5,
+                    focusX=25,
+                    focusY=50,
+                    shape="rect",
+                    window="",
+                    tone="natural",
+                    blend="normal",
+                    fade="none",
+                    feather=0,
+                ),
+            ],
+            layers=[
+                dict(kind="foreground", imageLayer=0, pointX=40, pointY=30),
+            ],
+        )
+        args = ([dict(url="/sample/rocket.jpg")], False)
+        maps = [dict(aspect=1.5, faces=[[24, 35, 50, 60]])]
+        board = magazine.scene(
+            canvas, *args, {(0, 40, 30): [[25, 50], [50, 60], [50, 20]]}, maps
+        )
+        self.assertEqual(board["layers"][1]["clip"], [[25, 50], [75, 60], [75, 20]])
+        self.assertTrue(magazine.scene(canvas, *args, {}, maps)["observations"])
+
+    @mock.patch("studio.gallery")
+    @mock.patch("director.httpx.post")
+    def test_complete_magazine_job(self, post, gallery):
+        book = dict(
+            title="Orbit",
+            story="An afternoon",
+            photos=[dict(url="/sample/rocket.jpg"), dict(url="/sample/astronaut.png")],
+        )
+
+        def canvas(name, *sources):
+            return dict(
+                name=name,
+                reason="A view",
+                paper="#ffffff",
+                layers=[],
+                images=[
+                    dict(
+                        kind="image",
+                        afterInk=0,
+                        source=i,
+                        x=n * 100 / len(sources),
+                        y=0,
+                        w=100 / len(sources),
+                        h=100,
+                        focusX=50,
+                        focusY=50,
+                        zoom=1,
+                        shape="rect",
+                        window="",
+                        tone="natural",
+                        fade="none",
+                        feather=0,
+                        blend="normal",
+                    )
+                    for n, i in enumerate(sources)
+                ],
+            )
+
+        draft = dict(
+            concept="An afternoon",
+            vision="Cosmic",
+            front=canvas("Front", 0),
+            back=canvas("Back", 1),
+            spreads=[canvas("Together", 0, 1)],
+            alternatives=[
+                dict(index=0, canvas=canvas("Alt", 0)),
+                dict(index=1, canvas=canvas("Reversed", 1, 0)),
+            ],
+        )
+        critique = dict(
+            assessment="Change front",
+            preferAlternative=[1],
+            redesigns=[dict(index=0, canvas=canvas("New cover", 1))],
+        )
+        gallery.return_value = ["a", "b", "c", "d", "e"]
+        invalid = dict(draft, spreads=[canvas("Missing", 0)], back=canvas("Back", 0))
+        post.side_effect = [fake(invalid), fake(draft), fake(critique)]
+        version = studio.save(dict(book=book, current=0))["id"]
+        with (
+            mock.patch.object(studio, "KEY", "fixture"),
+            mock.patch.dict(os.environ, {"ATELIER_PHOTO_PYTHON": ""}),
+        ):
+            r = self.client.post(
+                "/api/runs/" + str(version),
+                json=dict(
+                    title="Orbit",
+                    text="",
+                    mode="book",
+                    writing="create",
+                    references=[],
+                    print_review=True,
+                ),
+            )
+        self.assertEqual(r.status_code, 202)
+        response = self.client.get("/api/runs/" + str(version)).json()
+        self.assertEqual(response["state"], "ready", response)
+        result = response["result"]
+        self.assertEqual(result["feature"]["front"]["name"], "New cover")
+        self.assertEqual(result["spreads"][0]["photos"], [1, 0])
+        self.assertEqual(
+            [c["cover"] for c in gallery.call_args_list[0].args[0]],
+            [True, False, True, True, False],
+        )
+        self.assertEqual(gallery.call_count, 2)
+        self.assertEqual(len(gallery.call_args.args[0]), 1)
+        self.assertEqual(result["designReview"]["changed"], [0, 1])
+        self.assertEqual(result["input"], 3000)
+        self.assertEqual(post.call_count, 3)
+
+    @mock.patch("studio.subprocess.run")
+    def test_download_collects_cover_and_nested_photo_assets(self, render):
+        render.return_value.stdout = b"%PDF-test"
+
+        def art(url):
+            return dict(directed=True, layers=[dict(kind="image", url=url)])
+
+        snapshot = dict(
+            feature=dict(
+                front=art("/sample/rocket.jpg"), back=art("/sample/astronaut.png")
+            ),
+            pages=[dict(scene=art("/sample/hubble_deep_field.jpg"))],
+        )
+        self.assertEqual(self.client.post("/api/pdf", json=snapshot).status_code, 200)
+        self.assertEqual(len(json.loads(render.call_args.kwargs["input"])["assets"]), 3)
+        snapshot["feature"]["front"] = art("https://example.invalid/image")
+        self.assertEqual(self.client.post("/api/pdf", json=snapshot).status_code, 422)
+        render.assert_called_once()
+
+    @mock.patch("director.httpx.post")
+    def test_visual_commission_references(self, post):
+        import magazine
+
+        response = dict(
+            proposals=["One", "Two", "Three"],
+            selected=1,
+            typography="Silk",
+            gesture="Arch",
+            references=["other"],
+        )
+        catalog = {k: dict(title=k, observation="Study") for k in ["pinned", "other"]}
+        post.return_value = fake(response)
+        result = magazine.commission("test", [], catalog, ["pinned"])
+        self.assertEqual(result["identity"]["references"], ["pinned", "other"])
+        schema = post.call_args.kwargs["json"]["text"]["format"]["schema"]
+        self.assertEqual(schema["properties"]["references"]["minItems"], 1)
+        self.assertEqual(
+            set(schema["properties"]["references"]["items"]["enum"]), set(catalog)
+        )
+        for unknown in [[], ["missing"]]:
+            post.return_value = fake(dict(response, references=unknown))
+            with self.assertRaises(studio.DesignFailure):
+                magazine.commission("test", [], catalog, [])
+
     def test_versions(self):
         raw = studio.photo_bytes(self.brief["photo"])
         urls = [
@@ -436,6 +717,42 @@ class Studio(TestCase):
                     pic = next(l for l in scene["layers"] if l["kind"] == "photo")
                     self.assertIn("focusX", pic)
                     self.assertIn("focusY", pic)
+
+                    self.assertNotIn("contour", pic)
+            portrait = dict(marks=[], contour=[[0, 0], [100, 0], [100, 100], [0, 100]])
+            for variant in (0, 1):
+                scene = feature.layout(f, 1, 1.78, variant, portrait)
+                self.assertEqual(
+                    any("contour" in layer for layer in scene["layers"]), bool(variant)
+                )
+
+    @mock.patch("studio.supports_cutouts", return_value=True)
+    @mock.patch("studio.feature_art.commission", return_value=None)
+    def test_portrait_processing_requires_consent_and_review(
+        self, commission, available
+    ):
+        brief = studio.Brief(
+            title="Trip",
+            text="",
+            references=[],
+            writing="create",
+            photo_feature=True,
+            print_review=True,
+        )
+        with (
+            mock.patch("studio.feature.direct", return_value={}),
+            mock.patch("studio.feature.compare", return_value=None),
+            mock.patch("studio.feature.select_feature", return_value={"spreads": []}),
+        ):
+            studio.make_feature({}, brief)
+            commission.assert_not_called()
+            brief.try_cutouts = True
+            brief.print_review = False
+            studio.make_feature({}, brief)
+            commission.assert_not_called()
+            brief.print_review = True
+            studio.make_feature({}, brief)
+            commission.assert_called_once()
 
     def test_body_spacing_uses_printed_lines(self):
         from finishing import space_passage
